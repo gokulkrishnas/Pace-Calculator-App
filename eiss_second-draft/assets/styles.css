@@ -685,3 +685,166 @@ body {
 .card:nth-child(6) {
   animation-delay: 0.35s;
 }
+/* ==== EISC Chatbot - Balanced Electric Blue Theme ==== */
+#chatbot-container {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 1050;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Floating Button - ✨ Updated */
+.chatbot-btn {
+  background: radial-gradient(circle at 30% 30%, #6ea8ff 0%, #4b6cb7 70%, #1d2f64 100%);
+  border: 1px solid rgba(100, 160, 255, 0.5);
+  border-radius: 50%;
+  width: 62px;
+  height: 62px;
+  color: #eaf3ff;
+  font-size: 1.6rem;
+  cursor: pointer;
+  box-shadow:
+    0 0 12px rgba(90, 160, 255, 0.6),
+    0 0 25px rgba(75, 130, 255, 0.3) inset;
+  transition: transform 0.3s ease, box-shadow 0.4s ease, background 0.4s ease;
+}
+
+.chatbot-btn:hover {
+  transform: scale(1.12);
+  box-shadow:
+    0 0 25px rgba(100, 170, 255, 0.8),
+    0 0 40px rgba(80, 160, 255, 0.4);
+  color: #fff;
+  background: radial-gradient(circle at 40% 40%, #82b7ff 0%, #4b6cb7 70%, #24356e 100%);
+}
+
+/* Subtle electric pulse animation */
+@keyframes pulseBlue {
+  0%, 100% {
+    box-shadow:
+      0 0 12px rgba(90, 160, 255, 0.5),
+      0 0 20px rgba(75, 130, 255, 0.3) inset;
+  }
+  50% {
+    box-shadow:
+      0 0 25px rgba(110, 180, 255, 0.9),
+      0 0 30px rgba(90, 160, 255, 0.4) inset;
+  }
+}
+.chatbot-btn {
+  animation: pulseBlue 3s infinite ease-in-out;
+}
+
+/* Chatbot Window */
+.chatbot-window {
+  display: none;
+  position: absolute;
+  bottom: 80px;
+  right: 0;
+  width: 340px;
+  height: 430px;
+  background: linear-gradient(165deg, rgba(35, 45, 80, 0.97), rgba(20, 25, 45, 0.96));
+  border: 1px solid rgba(110, 170, 255, 0.3);
+  border-radius: 16px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  color: #f2f6ff;
+  animation: fadeInUp 0.3s ease;
+  box-shadow: 0 0 25px rgba(110, 170, 255, 0.25);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Header */
+.chatbot-header {
+  background: linear-gradient(90deg, #3f74e0, #2a3c74);
+  padding: 12px 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(120, 180, 255, 0.25);
+  color: #fff;
+}
+
+.chatbot-close {
+  background: none;
+  border: none;
+  color: #cfe2ff;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: color 0.2s ease;
+}
+.chatbot-close:hover { color: #fff; }
+
+/* Message Area */
+.chatbot-messages {
+  height: 300px;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.bot-message, .user-message {
+  padding: 10px 14px;
+  border-radius: 10px;
+  max-width: 80%;
+  line-height: 1.4;
+  font-size: 0.9rem;
+}
+
+.bot-message {
+  background: rgba(100, 150, 255, 0.15);
+  border-left: 3px solid #4b6cb7;
+  color: #e3edff;
+  align-self: flex-start;
+}
+
+.user-message {
+  background: linear-gradient(135deg, #5d87ff, #2c3f84);
+  color: #fff;
+  font-weight: 500;
+  align-self: flex-end;
+}
+
+/* Input Area */
+.chatbot-input-area {
+  display: flex;
+  padding: 10px;
+  background: rgba(40, 50, 80, 0.9);
+  border-top: 1px solid rgba(120, 180, 255, 0.2);
+}
+
+#chatbot-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #f2f6ff;
+  padding: 6px 8px;
+}
+
+#chatbot-input::placeholder {
+  color: rgba(200, 220, 255, 0.5);
+}
+
+#chatbot-send {
+  background: none;
+  border: none;
+  color: #5d87ff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.3s ease;
+}
+
+#chatbot-send:hover {
+  transform: scale(1.2);
+  color: #84a9ff;
+}
