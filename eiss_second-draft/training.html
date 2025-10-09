@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Marathon Training Overview</title>
+
+    <!-- Bootstrap CSS for structure and utility classes -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons for visual elements -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Your existing custom styles -->
+    <link href="assets/styles.css" rel="stylesheet">
+</head>
+<body class="bg-body text-body">
+
+    <!-- Training Content -->
+    <main class="container my-5">
+        <header class="mb-5">
+            <h1 class="display-5 fw-bold text-brand">Marathon Training Overview</h1>
+            <p class="lead text-secondary">A comprehensive guide covering the types of runs and essential tips for completing your 26.2-mile goal.</p>
+        </header>
+
+        <!-- Personalized Resources & Suggestions (MOVED TO TOP) -->
+        <section class="mb-5" id="personalized-content">
+            <h2 class="h4 mb-4 fw-bold text-brand"><i class="bi bi-star-fill me-2"></i> Personalized Resources & Inspiration</h2>
+
+            <!-- Personalized Greeting Mockup -->
+            <div class="alert alert-success bg-success-subtle border-success" role="alert">
+                <h4 class="alert-heading h5">Hello Jane Runner, based on your goal time of 4:00:00!</h4>
+                <p class="mb-0">These resources are selected to match your current training phase and target pace. (Note: This is dummy information for demonstration.)</p>
+            </div>
+
+            <!-- Suggested Videos (Dummy) -->
+            <div class="row row-cols-1 row-cols-md-2 g-4 mt-3">
+                <div class="col">
+                    <div class="card bg-card h-100">
+                        <div class="card-body">
+                            <span class="badge text-bg-warning mb-2">Pacing Focus</span>
+                            <h5 class="card-title text-brand">Video: Mastering the Negative Split</h5>
+                            <p class="card-text small text-secondary">A detailed breakdown of how to run the second half of your marathon faster than the first, perfect for achieving your goal time.</p>
+                            <a href="#" class="btn btn-sm btn-outline-brand"><i class="bi bi-play-circle me-2"></i>Watch Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card bg-card h-100">
+                        <div class="card-body">
+                            <span class="badge text-bg-info mb-2">Injury Prevention</span>
+                            <h5 class="card-title text-brand">Video: Core Strength for Runners (10 min)</h5>
+                            <p class="card-text small text-secondary">Follow along with this short, simple routine to strengthen the key muscle groups (glutes, hips, core) that prevent runner's knee and shin splints.</p>
+                            <a href="#" class="btn btn-sm btn-outline-brand"><i class="bi bi-play-circle me-2"></i>Watch Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="h4 mb-3 fw-bold border-bottom pb-2">Training Core Components</h2>
+            <p>Training for a marathon typically lasts **16 to 20 weeks** and is built around three core types of runs:</p>
+
+            <!-- Long Run -->
+            <div class="card bg-light-card p-4 mb-3">
+                <h3 class="h5 fw-bold text-brand">The Long Run (LR)</h3>
+                <p>The most critical session. Done once a week (usually on the weekend), it gradually increases in distance, peaking around **20 miles (32 km)** three weeks before the race. The primary goal is time on your feet to build **endurance**, psychological strength, and practice your fueling/hydration strategy.</p>
+            </div>
+
+            <!-- Easy/Recovery Runs -->
+            <div class="card bg-light-card p-4 mb-3">
+                <h3 class="h5 fw-bold text-brand">Easy/Recovery Runs</h3>
+                <p>Short, conversational-paced runs done multiple times per week. Their purpose is to increase overall mileage (**volume is king**), maintain aerobic fitness, and aid recovery from the harder sessions.</p>
+            </div>
+
+            <!-- Speed/Threshold Work -->
+            <div class="card bg-light-card p-4">
+                <h3 class="h5 fw-bold text-brand">Speed/Threshold Work</h3>
+                <p>Runs focused on increasing speed and efficiency. These include **tempo runs** (sustained effort close to 10K or half-marathon pace) or **interval sessions** (short bursts of fast running with recovery jogs). These are vital for improving your body's ability to clear lactate and sustain your marathon pace.</p>
+            </div>
+        </section>
+
+        <!-- Slidable Tips Section (Carousel) -->
+        <section class="mb-5">
+            <h2 class="h4 mb-4 fw-bold border-bottom pb-2">Essential Marathon Training Tips & Tricks</h2>
+
+            <div id="tipsCarousel" class="carousel slide" data-bs-ride="false"> <!-- data-bs-ride="false" prevents auto-sliding -->
+                <!-- Indicators -->
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#tipsCarousel" data-bs-slide-to="0" class="active bg-brand" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#tipsCarousel" data-bs-slide-to="1" class="bg-brand" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#tipsCarousel" data-bs-slide-to="2" class="bg-brand" aria-label="Slide 3"></button>
+                </div>
+
+                <!-- Carousel Inner (The Slides) -->
+                <div class="carousel-inner p-4 border border-secondary-subtle rounded-3 bg-card shadow-eisc">
+                    
+                    <!-- Slide 1: Training Execution -->
+                    <div class="carousel-item active">
+                        <h3 class="h5 text-brand mb-3">🏃 Training Execution</h3>
+                        <ul class="list-group list-group-flush mb-0">
+                            <li class="list-group-item bg-transparent"><strong>Follow a Plan:</strong> Consistency is more important than any single perfect workout. Do not try to "cram" by adding extra runs if you miss a day; doing so leads to injury.</li>
+                            <li class="list-group-item bg-transparent"><strong>The 10% Rule:</strong> Never increase your total weekly mileage by more than 10% from one week to the next to prevent overuse injuries.</li>
+                            <li class="list-group-item bg-transparent"><strong>Alternate Hard/Easy:</strong> Never run two hard sessions (long run, speed work, or a very long easy run) on consecutive days. Give your body a rest day or an easy run in between.</li>
+                            <li class="list-group-item bg-transparent"><strong>Tapering:</strong> In the last 2–3 weeks before the race, gradually reduce your mileage and intensity to allow your body to fully recover and store energy (glycogen). This is where you gain fitness, not lose it.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Slide 2: Fueling and Hydration -->
+                    <div class="carousel-item">
+                        <h3 class="h5 text-brand mb-3">🍎 Fueling and Hydration</h3>
+                        <ul class="list-group list-group-flush mb-0">
+                            <li class="list-group-item bg-transparent"><strong>Practice Fuelling:</strong> Test your in-run fueling (gels, chews, sports drinks) during your long runs. Aim for at least 30–60 grams of carbohydrates per hour of running, starting early.</li>
+                            <li class="list-group-item bg-transparent"><strong>Hydrate Constantly:</strong> Drink water and electrolytes throughout the day, not just during runs. Check your fluid loss by weighing yourself before and after long runs.</li>
+                            <li class="list-group-item bg-transparent"><strong>Carb Loading:</strong> In the 2–3 days before the race, increase your intake of complex carbohydrates to maximize glycogen stores.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Slide 3: Strength and Recovery -->
+                    <div class="carousel-item">
+                        <h3 class="h5 text-brand mb-3">💪 Strength and Recovery</h3>
+                        <ul class="list-group list-group-flush mb-0">
+                            <li class="list-group-item bg-transparent"><strong>Strength Training:</strong> Incorporate strength training (especially core, glutes, and hips) 1–2 times per week. This prevents injury and improves running form when fatigue sets in.</li>
+                            <li class="list-group-item bg-transparent"><strong>Prioritize Sleep:</strong> Recovery happens when you sleep. Treat **sleep** as an integral part of your training plan.</li>
+                            <li class="list-group-item bg-transparent"><strong>Listen to Your Body:</strong> Differentiate between normal muscle soreness ("good pain") and sharp, persistent pain ("bad pain"). Take a rest day if you feel a potential injury developing.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#tipsCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#tipsCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Race Day Golden Rule (Separated for prominence) -->
+        <section class="mt-4 mb-5">
+            <h3 class="h5 text-brand mt-4">🏁 Race Day Golden Rule</h3>
+            <p class="border border-warning p-3 bg-dark-warning rounded">
+                <strong>Nothing New on Race Day:</strong> Use only the shoes, socks, clothes, fueling, and hydration products that you have successfully tested during your long training runs. Do not open a new box of gels or wear brand new shoes.
+            </p>
+        </section>
+
+        
+        <footer class="mt-5 pt-3 border-top text-center text-secondary small">
+            <p>Ready to hit the roads!</p>
+        </footer>
+    </main>
+
+    <!-- Bootstrap JavaScript Bundle (REQUIRED FOR CAROUSEL) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
