@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EISC Pace Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #FF6B35;
+            --secondary-color: #F7931E;
+            --accent-color: #4ECDC4;
+            --dark-bg: #0F1419;
+            --card-bg: #1A1F26;
+            --border-color: #2D3748;
+            --text-primary: #E2E8F0;
+            --text-secondary: #A0AEC0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0F1419 0%, #1A1F26 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0F1419 0%, #1A1F26 50%, #0F1419 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            border-radius: 50%;
+        }
+
+        .login-container::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(78, 205, 196, 0.1) 0%, transparent 70%);
+            bottom: -100px;
+            left: -100px;
+            border-radius: 50%;
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color);
+            max-width: 450px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-logo i {
+            font-size: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .login-logo h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-top: 15px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .login-logo p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .form-control {
+            background: var(--dark-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 12px 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            background: var(--dark-bg);
+            border-color: var(--primary-color);
+            color: var(--text-primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .form-label {
+            color: var(--text-primary);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            padding: 12px;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+        }
+
+        /* Main Dashboard Styles */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 24px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+            margin: 0 10px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .stats-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .stats-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .stats-icon.orange {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2), rgba(247, 147, 30, 0.2));
+            color: var(--primary-color);
+        }
+
+        .stats-icon.teal {
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.2), rgba(78, 205, 196, 0.2));
+            color: var(--accent-color);
+        }
+
+        .stats-icon.purple {
+            background: linear-gradient(135deg, rgba(155, 81, 224, 0.2), rgba(155, 81, 224, 0.2));
+            color: #9B51E0;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card-header {
+            background: transparent;
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 25px;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--border-color);
+            z-index: 0;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--dark-bg);
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            transition: all 0.3s ease;
+        }
+
+        .step.active .step-circle {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-color: var(--primary-color);
+        }
+
+        .step.completed .step-circle {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .step-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .step.active .step-label {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 10px 30px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-outline-custom {
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            background: transparent;
+            font-weight: 600;
+            padding: 10px 30px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-custom:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            background: rgba(255, 107, 53, 0.1);
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        .race-history-item {
+            background: var(--dark-bg);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+        }
+
+        .result-summary {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(247, 147, 30, 0.1));
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid var(--primary-color);
+            text-align: center;
+        }
+
+        .pace-display {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 20px 0;
+        }
+
+        .badge-custom {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .elevation-chart {
+            background: var(--dark-bg);
+            padding: 20px;
+            border-radius: 10px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .login-card {
+                padding: 30px;
+                margin: 20px;
+            }
+
+            .step-indicator {
+                flex-wrap: wrap;
+            }
+
+            .pace-display {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-card">
+            <div class="login-logo">
+                <i class="fas fa-running"></i>
+                <h1>EISC Pace Calculator</h1>
+                <p>Elevation-Intelligent Race Pacing</p>
+            </div>
+            <form id="loginForm">
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" class="form-control" id="email" placeholder="runner@example.com" required>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" placeholder="••••••••" required>
+                </div>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="rememberMe">
+                    <label class="form-check-label" for="rememberMe" style="color: var(--text-secondary);">
+                        Remember me
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 mb-3">Sign In</button>
+                <div class="text-center">
+                    <a href="#" style="color: var(--primary-color); text-decoration: none;">Forgot password?</a>
+                    <span style="color: var(--text-secondary);"> | </span>
+                    <a href="#" style="color: var(--primary-color); text-decoration: none;">Create account</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="dashboard">
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="#"><i class="fas fa-running"></i> EISC Pace</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" onclick="showSection('home')">
+                                <i class="fas fa-home"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showSection('calculator')">
+                                <i class="fas fa-calculator"></i> Calculator
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="fas fa-history"></i> History
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <div class="user-profile">
+                                <div class="user-avatar">JD</div>
+                                <span>John Doe</span>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Dashboard Home -->
+        <div id="homeSection" class="container mt-4">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h2>Welcome back, John! 👋</h2>
+                    <p class="text-secondary">Ready to crush your next race? Let's calculate your optimal pace.</p>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="row mb-4">
+                <div class="col-md-4 mb-3">
+                    <div class="stats-card">
+                        <div class="stats-icon orange">
+                            <i class="fas fa-route"></i>
+                        </div>
+                        <h3 class="h5">Total Calculations</h3>
+                        <p class="h2 mb-0">12</p>
+                        <small class="text-secondary">Across 8 marathons</small>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="stats-card">
+                        <div class="stats-icon teal">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3 class="h5">Races Completed</h3>
+                        <p class="h2 mb-0">5</p>
+                        <small class="text-secondary">Personal best: 3:24:15</small>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="stats-card">
+                        <div class="stats-icon purple">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3 class="h5">Avg Pace Accuracy</h3>
+                        <p class="h2 mb-0">94%</p>
+                        <small class="text-secondary">Based on completed races</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Start -->
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-bolt"></i> Quick Start
+                        </div>
+                        <div class="card-body">
+                            <h5>Calculate Your Race Pace</h5>
+                            <p class="text-secondary">Get elevation-adjusted pace recommendations for any of the top 30 marathons worldwide.</p>
+                            <button class="btn btn-gradient" onclick="showSection('calculator')">
+                                <i class="fas fa-calculator"></i> Start Calculator
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card mt-4">
+                        <div class="card-header">
+                            <i class="fas fa-history"></i> Recent Calculations
+                        </div>
+                        <div class="card-body">
+                            <div class="race-history-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="mb-1">Boston Marathon 2025</h6>
+                                        <small class="text-secondary">Target: 3:30:00 | Recommended: 5:02/km</small>
+                                    </div>
+                                    <span class="badge-custom">2 days ago</span>
+                                </div>
+                            </div>
+                            <div class="race-history-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="mb-1">Berlin Marathon 2025</h6>
+                                        <small class="text-secondary">Target: 3:20:00 | Recommended: 4:44/km</small>
+                                    </div>
+                                    <span class="badge-custom">1 week ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-fire"></i> Popular Marathons
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Boston</span>
+                                    <span class="text-secondary">Apr 2025</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>London</span>
+                                    <span class="text-secondary">Apr 2025</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Berlin</span>
+                                    <span class="text-secondary">Sep 2025</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Chicago</span>
+                                    <span class="text-secondary">Oct 2025</span>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span>New York City</span>
+                                    <span class="text-secondary">Nov 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mt-3">
+                        <div class="card-header">
+                            <i class="fas fa-lightbulb"></i> Training Tip
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-0"><small>Practice your target pace on similar terrain to your race course. Elevation changes significantly impact your energy expenditure!</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calculator Section -->
+        <div id="calculatorSection" class="container mt-4" style="display: none;">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-calculator"></i> Race Pace Calculator
+                        </div>
+                        <div class="card-body">
+                            <!-- Step Indicator -->
+                            <div class="step-indicator">
+                                <div class="step active" data-step="1">
+                                    <div class="step-circle">
+                                        <i class="fas fa-map-marked-alt"></i>
+                                    </div>
+                                    <div class="step-label">Select Marathon</div>
+                                </div>
+                                <div class="step" data-step="2">
+                                    <div class="step-circle">
+                                        <i class="fas fa-history"></i>
+                                    </div>
+                                    <div class="step-label">Race History</div>
+                                </div>
+                                <div class="step" data-step="3">
+                                    <div class="step-circle">
+                                        <i class="fas fa-bullseye"></i>
+                                    </div>
+                                    <div class="step-label">Target Time</div>
+                                </div>
+                                <div class="step" data-step="4">
+                                    <div class="step-circle">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div class="step-label">Results</div>
+                                </div>
+                            </div>
+
+                            <!-- Step 1: Select Marathon -->
+                            <div class="form-step active" data-step="1">
+                                <h5 class="mb-4">Select Your Marathon</h5>
+                                <div class="mb-3">
+                                    <label for="marathonSelect" class="form-label">Choose from Top 30 Marathons</label>
+                                    <select class="form-control" id="marathonSelect">
+                                        <option value="">Select a marathon...</option>
+                                        <option value="boston">Boston Marathon (April 2025)</option>
+                                        <option value="london">London Marathon (April 2025)</option>
+                                        <option value="berlin">Berlin Marathon (September 2025)</option>
+                                        <option value="chicago">Chicago Marathon (October 2025)</option>
+                                        <option value="nyc">New York City Marathon (November 2025)</option>
+                                        <option value="tokyo">Tokyo Marathon (March 2025)</option>
+                                        <option value="paris">Paris Marathon (April 2025)</option>
+                                        <option value="amsterdam">Amsterdam Marathon (October 2025)</option>
+                                    </select>
+                                </div>
+                                <div class="alert" style="background: rgba(78, 205, 196, 0.1); border: 1px solid var(--accent-color); color: var(--accent-color);" role="alert">
+                                    <i class="fas fa-info-circle"></i> We use official GPX data with precise elevation profiles for accurate pace calculations.
+                                </div>
+                                <div class="text-end mt-4">
+                                    <button class="btn btn-gradient" onclick="nextStep(2)">
+                                        Next <i class="fas fa-arrow-right ms-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Race History -->
+                            <div class="form-step" data-step="2">
+                                <h5 class="mb-4">Your Race History</h5>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="priorRace" class="form-label">Previous Race Distance</label>
+                                        <select class="form-control" id="priorRace">
+                                            <option value="">Select distance...</option>
+                                            <option value="5k">5K</option>
+                                            <option value="10k">10K</option>
+                                            <option value="half">Half Marathon</option>
+                                            <option value="full">Full Marathon</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="weatherPreference" class="form-label">Expected Weather Conditions</label>
+                                    <select class="form-control" id="weatherPreference">
+                                        <option value="auto">Auto-detect (from race date)</option>
+                                        <option value="ideal">Ideal Conditions</option>
+                                        <option value="warm">Warm Day</option>
+                                        <option value="hot">Hot Day</option>
+                                        <option value="cold">Cold Day</option>
+                                        <option value="rainy">Rainy Conditions</option>
+                                    </select>
+                                </div>
+                                <div class="alert" style="background: rgba(255, 107, 53, 0.1); border: 1px solid var(--primary-color); color: var(--primary-color);" role="alert">
+                                    <i class="fas fa-lightbulb"></i> Our algorithm will adjust your pace based on elevation changes, climate data, and your training history.
+                                </div>
+                                <div class="text-end mt-4">
+                                    <button class="btn btn-outline-custom me-2" onclick="prevStep(2)">
+                                        <i class="fas fa-arrow-left me-2"></i> Back
+                                    </button>
+                                    <button class="btn btn-gradient" onclick="calculatePace()">
+                                        Calculate Pace <i class="fas fa-chart-line ms-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Step 4: Results -->
+                            <div class="form-step" data-step="4">
+                                <h5 class="mb-4">Your Personalized Race Plan</h5>
+                                
+                                <!-- Summary Result -->
+                                <div class="result-summary mb-4">
+                                    <h6 class="text-uppercase mb-2" style="color: var(--text-secondary); letter-spacing: 1px;">Recommended Pace</h6>
+                                    <div class="pace-display" id="recommendedPace">5:02/km</div>
+                                    <p class="mb-0" style="color: var(--text-secondary);">Average pace adjusted for elevation & climate</p>
+                                </div>
+
+                                <!-- Race Details -->
+                                <div class="row mb-4">
+                                    <div class="col-md-4 text-center mb-3">
+                                        <div style="background: var(--dark-bg); padding: 20px; border-radius: 10px;">
+                                            <i class="fas fa-mountain" style="font-size: 24px; color: var(--primary-color);"></i>
+                                            <div class="h4 mt-2 mb-0">+342m</div>
+                                            <small class="text-secondary">Total Elevation Gain</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-center mb-3">
+                                        <div style="background: var(--dark-bg); padding: 20px; border-radius: 10px;">
+                                            <i class="fas fa-temperature-high" style="font-size: 24px; color: var(--accent-color);"></i>
+                                            <div class="h4 mt-2 mb-0">18°C</div>
+                                            <small class="text-secondary">Expected Temperature</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-center mb-3">
+                                        <div style="background: var(--dark-bg); padding: 20px; border-radius: 10px;">
+                                            <i class="fas fa-flag-checkered" style="font-size: 24px; color: var(--secondary-color);"></i>
+                                            <div class="h4 mt-2 mb-0">3:30:00</div>
+                                            <small class="text-secondary">Target Finish Time</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Elevation Profile Chart -->
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <i class="fas fa-chart-area"></i> Elevation Profile & Pace Strategy
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="elevation-chart">
+                                            <div class="text-center">
+                                                <i class="fas fa-chart-line" style="font-size: 48px; opacity: 0.3;"></i>
+                                                <p class="mt-3">Elevation profile visualization will be rendered here<br>
+                                                <small>(Integration with Chart.js/D3.js for production)</small></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Kilometer-by-Kilometer Breakdown -->
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <i class="fas fa-list-ol"></i> Kilometer-by-Kilometer Pace Guide
+                                    </div>
+                                    <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+                                        <table class="table table-dark table-hover">
+                                            <thead style="position: sticky; top: 0; background: var(--card-bg);">
+                                                <tr>
+                                                    <th>KM</th>
+                                                    <th>Elevation</th>
+                                                    <th>Recommended Pace</th>
+                                                    <th>Notes</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="paceBreakdown">
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td><span style="color: var(--accent-color);">-5m</span></td>
+                                                    <td><strong>4:58/km</strong></td>
+                                                    <td><small class="text-secondary">Slight downhill - conserve energy</small></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>2</td>
+                                                    <td><span style="color: var(--text-secondary);">+2m</span></td>
+                                                    <td><strong>5:02/km</strong></td>
+                                                    <td><small class="text-secondary">Flat section - maintain rhythm</small></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>3</td>
+                                                    <td><span style="color: var(--primary-color);">+15m</span></td>
+                                                    <td><strong>5:18/km</strong></td>
+                                                    <td><small class="text-secondary">Uphill - reduce effort</small></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>4</td>
+                                                    <td><span style="color: var(--primary-color);">+12m</span></td>
+                                                    <td><strong>5:15/km</strong></td>
+                                                    <td><small class="text-secondary">Continued climb</small></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>5</td>
+                                                    <td><span style="color: var(--accent-color);">-8m</span></td>
+                                                    <td><strong>4:52/km</strong></td>
+                                                    <td><small class="text-secondary">Recovery downhill</small></td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="4" class="text-center text-secondary">
+                                                        <small><i class="fas fa-ellipsis-h"></i> Full breakdown for all 42.2km available</small>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <!-- Race Strategy Tips -->
+                                <div class="alert" style="background: rgba(78, 205, 196, 0.1); border: 1px solid var(--accent-color); color: var(--text-primary);">
+                                    <h6 style="color: var(--accent-color);"><i class="fas fa-lightbulb"></i> Race Strategy Tips</h6>
+                                    <ul class="mb-0" style="padding-left: 20px;">
+                                        <li>Start conservatively - aim for 5-10 seconds slower per km in the first 5km</li>
+                                        <li>The major climb occurs between km 16-21 - reduce pace by 15-20 seconds/km</li>
+                                        <li>Stay hydrated at every station; expected warm conditions will increase sweat rate</li>
+                                        <li>Push in the final 5km if you're feeling strong - downhill finish allows for faster pace</li>
+                                    </ul>
+                                </div>
+
+                                <div class="text-end mt-4">
+                                    <button class="btn btn-outline-custom me-2" onclick="prevStep(3)">
+                                        <i class="fas fa-arrow-left me-2"></i> Adjust Settings
+                                    </button>
+                                    <button class="btn btn-gradient me-2" onclick="savePaceResults()">
+                                        <i class="fas fa-save me-2"></i> Save Plan
+                                    </button>
+                                    <button class="btn btn-gradient" onclick="exportPDF()">
+                                        <i class="fas fa-file-pdf me-2"></i> Export PDF
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Login Handler
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple validation (in production, this would connect to backend)
+            if (email && password) {
+                // Hide login page
+                document.getElementById('loginPage').style.display = 'none';
+                // Show dashboard
+                document.getElementById('dashboard').style.display = 'block';
+            }
+        });
+
+        // Logout Handler
+        function logout() {
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('loginForm').reset();
+        }
+
+        // Section Navigation
+        function showSection(section) {
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Show appropriate section
+            if (section === 'home') {
+                document.getElementById('homeSection').style.display = 'block';
+                document.getElementById('calculatorSection').style.display = 'none';
+            } else if (section === 'calculator') {
+                document.getElementById('homeSection').style.display = 'none';
+                document.getElementById('calculatorSection').style.display = 'block';
+                resetCalculator();
+            }
+        }
+
+        // Step Navigation Functions
+        function nextStep(stepNumber) {
+            // Validate current step (basic validation)
+            const currentStep = document.querySelector('.form-step.active').dataset.step;
+            
+            if (currentStep === '1' && !document.getElementById('marathonSelect').value) {
+                alert('Please select a marathon');
+                return;
+            }
+            
+            // Hide current step
+            document.querySelectorAll('.form-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            
+            // Show next step
+            document.querySelector(`.form-step[data-step="${stepNumber}"]`).classList.add('active');
+            
+            // Update step indicator
+            document.querySelectorAll('.step').forEach(step => {
+                const stepNum = parseInt(step.dataset.step);
+                if (stepNum < stepNumber) {
+                    step.classList.add('completed');
+                    step.classList.remove('active');
+                } else if (stepNum === stepNumber) {
+                    step.classList.add('active');
+                    step.classList.remove('completed');
+                } else {
+                    step.classList.remove('active', 'completed');
+                }
+            });
+            
+            // Scroll to top of card
+            document.querySelector('.card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function prevStep(stepNumber) {
+            nextStep(stepNumber);
+        }
+
+        function calculatePace() {
+            // In production, this would call the backend API
+            // For now, simulate calculation with timeout
+            
+            const targetTime = document.getElementById('targetTime').value;
+            if (!targetTime) {
+                alert('Please enter a target time');
+                return;
+            }
+            
+            // Show loading state (optional)
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Calculating...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                nextStep(4);
+                
+                // Update results based on input (mock data)
+                updateResults();
+            }, 1500);
+        }
+
+        function updateResults() {
+            // This would be populated by backend calculation
+            // Currently shows mock data
+            const marathon = document.getElementById('marathonSelect').value;
+            const marathonNames = {
+                'boston': 'Boston Marathon',
+                'london': 'London Marathon',
+                'berlin': 'Berlin Marathon',
+                'chicago': 'Chicago Marathon',
+                'nyc': 'New York City Marathon'
+            };
+            
+            // You could update the recommended pace based on calculations
+            // document.getElementById('recommendedPace').textContent = calculatedPace;
+        }
+
+        function resetCalculator() {
+            // Reset form
+            document.getElementById('marathonSelect').value = '';
+            document.getElementById('priorRace').value = '';
+            document.getElementById('priorTime').value = '';
+            document.getElementById('targetTime').value = '';
+            
+            // Reset to step 1
+            document.querySelectorAll('.form-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            document.querySelector('.form-step[data-step="1"]').classList.add('active');
+            
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active', 'completed');
+            });
+            document.querySelector('.step[data-step="1"]').classList.add('active');
+        }
+
+        function savePaceResults() {
+            // In production, save to database
+            alert('Race plan saved successfully! You can access it from your History.');
+        }
+
+        function exportPDF() {
+            // In production, generate PDF using library like jsPDF
+            alert('PDF export feature - would generate detailed race plan PDF');
+        }
+
+        // Auto-fill demo data for testing (optional - remove in production)
+        function fillDemoData() {
+            document.getElementById('email').value = 'john@example.com';
+            document.getElementById('password').value = 'demo123';
+        }
+    </script>
+</body>
+</html></div>
+                                    <div class="col-md-6">
+                                        <label for="priorTime" class="form-label">Finish Time (HH:MM:SS)</label>
+                                        <input type="text" class="form-control" id="priorTime" placeholder="01:45:30">
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="raceDate" class="form-label">Race Date</label>
+                                        <input type="date" class="form-control" id="raceDate">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="raceConditions" class="form-label">Race Conditions</label>
+                                        <select class="form-control" id="raceConditions">
+                                            <option value="ideal">Ideal (15-18°C, low humidity)</option>
+                                            <option value="good">Good (12-20°C)</option>
+                                            <option value="warm">Warm (20-25°C)</option>
+                                            <option value="hot">Hot (25°C+)</option>
+                                            <option value="cold">Cold (Below 10°C)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="raceElevation" class="form-label">Course Elevation Profile</label>
+                                    <select class="form-control" id="raceElevation">
+                                        <option value="flat">Flat (< 50m elevation gain)</option>
+                                        <option value="rolling">Rolling (50-200m)</option>
+                                        <option value="hilly">Hilly (200-500m)</option>
+                                        <option value="mountainous">Mountainous (500m+)</option>
+                                    </select>
+                                </div>
+                                <div class="text-end mt-4">
+                                    <button class="btn btn-outline-custom me-2" onclick="prevStep(1)">
+                                        <i class="fas fa-arrow-left me-2"></i> Back
+                                    </button>
+                                    <button class="btn btn-gradient" onclick="nextStep(3)">
+                                        Next <i class="fas fa-arrow-right ms-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Target Time -->
+                            <div class="form-step" data-step="3">
+                                <h5 class="mb-4">Set Your Target</h5>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="targetTime" class="form-label">Target Finish Time (HH:MM:SS)</label>
+                                        <input type="text" class="form-control" id="targetTime" placeholder="03:30:00">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="trainingLevel" class="form-label">Current Training Level</label>
+                                        <select class="form-control" id="trainingLevel">
+                                            <option value="peak">Peak Condition</option>
+                                            <option value="good">Good Shape</option>
+                                            <option value="moderate">Moderate Training</option>
+                                            <option value="base">Base Building</option>
+                                        </select>
+                                    
