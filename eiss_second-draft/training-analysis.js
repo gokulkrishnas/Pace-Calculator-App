@@ -43,30 +43,35 @@ const marathonData = {
     }
 };
 
-
-// Video recommendations based on experience level
+// Calculate which skill runner is using videos
 const videoRecommendations = {
     beginner: [
         {
-            title: "Marathon Training for Complete Beginners",
+            title: "Training For My First Marathon",
             channel: "The Running Channel",
             duration: "15:42",
-            thumbnail: "https://via.placeholder.com/300x180/1a1a1a/6366f1?text=Beginner+Training",
-            description: "Essential tips for your first marathon"
+            videoId: "mYtSr7sdpSE",
+            url: "https://www.youtube.com/watch?v=mYtSr7sdpSE",
+            thumbnail: "https://i.ytimg.com/vi/mYtSr7sdpSE/mqdefault.jpg",
+            description: "Essential tips and guidance for complete beginners starting their marathon journey"
         },
         {
-            title: "How to Build Running Endurance",
+            title: "How to Run Fast at a Low Heart Rate",
             channel: "Ben Parkes",
             duration: "12:30",
-            thumbnail: "https://via.placeholder.com/300x180/1a1a1a/6366f1?text=Build+Endurance",
-            description: "Progressive mileage building strategies"
+            videoId: "H9Nr-KrY7xQ",
+            url: "https://www.youtube.com/watch?v=H9Nr-KrY7xQ",
+            thumbnail: "https://i.ytimg.com/vi/H9Nr-KrY7xQ/mqdefault.jpg",
+            description: "Learn to build endurance efficiently with proper pacing and heart rate management"
         },
         {
-            title: "Marathon Pacing Strategies for Beginners",
-            channel: "Marathon Training Academy",
+            title: "MARATHON RACE PACE STRATEGY FOR ALL RUNNERS",
+            channel: "Sage Running",
             duration: "18:15",
-            thumbnail: "https://via.placeholder.com/300x180/1a1a1a/6366f1?text=Pacing+Guide",
-            description: "Learn to pace yourself effectively"
+            videoId: "4Ho6FslBCVQ",
+            url: "https://www.youtube.com/watch?v=4Ho6FslBCVQ",
+            thumbnail: "https://i.ytimg.com/vi/4Ho6FslBCVQ/mqdefault.jpg",
+            description: "Master even pacing and race strategy for your best marathon performance"
         }
     ],
     intermediate: [
@@ -74,49 +79,60 @@ const videoRecommendations = {
             title: "The 3 Marathon Training Runs That Matter Most",
             channel: "Ben Parkes",
             duration: "10:03",
-            thumbnail: "https://via.placeholder.com/300x180/1a1a1a/6366f1?text=Key+Workouts",
-            description: "Long runs, easy runs, and speed work"
+            videoId: "5tabss1Iye0",
+            url: "https://www.youtube.com/watch?v=5tabss1Iye0",
+            thumbnail: "https://i.ytimg.com/vi/5tabss1Iye0/mqdefault.jpg",
+            description: "Focus on long runs, easy runs, and speed work to maximize training efficiency"
         },
         {
-            title: "Marathon Training: Speed Work Essentials",
-            channel: "Running Channel",
+            title: "Want A Faster Half Marathon? Try THIS Workout",
+            channel: "The Running Channel",
             duration: "14:22",
-            thumbnail: "https://via.placeholder.com/300x180/1a1a1a/6366f1?text=Speed+Training",
-            description: "Interval training for faster times"
+            videoId: "CJKclgzp2-0",
+            url: "https://www.youtube.com/watch?v=CJKclgzp2-0",
+            thumbnail: "https://i.ytimg.com/vi/CJKclgzp2-0/mqdefault.jpg",
+            description: "Hill workouts and speed training essentials for faster race times"
         },
         {
-            title: "Breaking Your Marathon PR",
-            channel: "Sage Running",
+            title: "3 Quick Tips to Run a Faster Marathon",
+            channel: "Sage Running (Higher Running)",
             duration: "16:45",
-            thumbnail: "https://via.placeholder.com/300x180/1a1a1a/6366f1?text=PR+Breakthrough",
-            description: "Advanced techniques for personal records"
+            videoId: "featured",
+            url: "https://higherrunning.com/3-quick-tips-to-run-a-faster-marathon/",
+            thumbnail: "https://i.ytimg.com/vi/featured/mqdefault.jpg",
+            description: "Advanced techniques including mileage building, speed work, and recovery optimization"
         }
     ],
     advanced: [
         {
-            title: "Advanced Marathon Training Strategies",
+            title: "Evidence Backed Approach to Marathon Training",
+            channel: "Dr Will O'Connor",
+            duration: "21:08",
+            videoId: "sLTPDP1RGmE",
+            url: "https://www.youtube.com/watch?v=sLTPDP1RGmE",
+            thumbnail: "https://i.ytimg.com/vi/sLTPDP1RGmE/mqdefault.jpg",
+            description: "Science-based periodization covering base, build, preparation and race phases"
+        },
+        {
+            title: "The Smartest Way to Run a Faster Marathon (Science Explained)",
             channel: "Running Explained",
-            duration: "22:30",
-            thumbnail: "https://via.placeholder.com/300x180/1a1a1a/6366f1?text=Advanced+Strategy",
-            description: "Elite training methods and periodisation"
-        },
-        {
-            title: "Marathon Tempo Runs and Lactate Threshold",
-            channel: "Science of Running",
             duration: "19:12",
-            thumbnail: "https://via.placeholder.com/300x180/1a1a1a/6366f1?text=Tempo+Training",
-            description: "Optimise your lactate threshold training"
+            videoId: "QEtIxBL497U",
+            url: "https://www.youtube.com/watch?v=QEtIxBL497U",
+            thumbnail: "https://i.ytimg.com/vi/QEtIxBL497U/mqdefault.jpg",
+            description: "Training intensity distribution, periodization and lactate threshold optimization"
         },
         {
-            title: "Race Day Execution: Sub-3 Hour Marathon",
-            channel: "Marathon Training",
+            title: "8 Race Day Execution Steps for a Sub-3 Marathon",
+            channel: "All In Running",
             duration: "17:55",
-            thumbnail: "https://via.placeholder.com/300x180/1a1a1a/6366f1?text=Race+Execution",
-            description: "Pro strategies for race day success"
+            videoId: "u6i_NGlOmws",
+            url: "https://www.youtube.com/watch?v=u6i_NGlOmws",
+            thumbnail: "https://i.ytimg.com/vi/u6i_NGlOmws/mqdefault.jpg",
+            description: "Pro strategies for pacing, fueling and mental execution on race day"
         }
     ]
 };
-
 
 // Generate weekly schedule based on target pace
 function generateWeeklySchedule(targetPaceSeconds, trainingDays) {
@@ -125,7 +141,6 @@ function generateWeeklySchedule(targetPaceSeconds, trainingDays) {
     const tempoPace = formatPace(targetPaceSeconds - 15);
     const intervalPace = formatPace(targetPaceSeconds - 30);
     const longRunPace = formatPace(targetPaceSeconds + 45);
-
 
     const schedules = {
         3: [
@@ -166,10 +181,8 @@ function generateWeeklySchedule(targetPaceSeconds, trainingDays) {
         ]
     };
 
-
     return schedules[days] || schedules[5];
 }
-
 
 // Generate 16-week training progression
 function generate16WeekPlan(startingMileage, trainingDays) {
@@ -213,7 +226,6 @@ function generate16WeekPlan(startingMileage, trainingDays) {
             keyWorkout = week === 16 ? "26.2 Miles!" : week === 15 ? "3 mi Shakeout" : "Reduced Speed Work";
         }
 
-
         plan.push({
             week: week,
             focus: focus,
@@ -225,7 +237,6 @@ function generate16WeekPlan(startingMileage, trainingDays) {
     
     return plan;
 }
-
 
 // Helper function to calculate pace in seconds from time string
 function calculatePaceSeconds(targetTime) {
@@ -240,14 +251,12 @@ function calculatePaceSeconds(targetTime) {
     return Math.round(pacePerMile);
 }
 
-
 // Helper function to format pace
 function formatPace(seconds) {
     const mins = Math.floor(seconds / 60);
     const secs = Math.round(seconds % 60);
     return `${mins}:${secs.toString().padStart(2, '0')} /mile`;
 }
-
 
 // Calculate weeks until race
 function calculateWeeksUntilRace(raceDate) {
@@ -260,7 +269,6 @@ function calculateWeeksUntilRace(raceDate) {
     return diffWeeks > 0 ? diffWeeks : 16;
 }
 
-
 // Determine experience level based on target time
 function determineExperience(targetTime, weeklyMileage) {
     if (!targetTime) {
@@ -272,7 +280,6 @@ function determineExperience(targetTime, weeklyMileage) {
     if (hours < 4) return "intermediate";
     return "beginner";
 }
-
 
 // Form submission handler
 document.getElementById('trainingForm').addEventListener('submit', function(e) {
@@ -298,14 +305,14 @@ document.getElementById('trainingForm').addEventListener('submit', function(e) {
     document.getElementById('displayTargetPace').textContent = formatPace(targetPaceSeconds);
     document.getElementById('displayWeeks').textContent = `${weeksUntilRace} weeks`;
     
-    // Populate video recommendations
+    // Populate video recommendations - NOW CLICKABLE
     const videos = videoRecommendations[experience];
     const videoContainer = document.getElementById('videoRecommendations');
     videoContainer.innerHTML = '';
     videos.forEach(video => {
         videoContainer.innerHTML += `
             <div class="col-md-4">
-                <div class="card bg-dark border-secondary h-100">
+                <div class="card bg-dark border-secondary h-100" onclick="window.open('${video.url}', '_blank')" style="cursor: pointer;">
                     <img src="${video.thumbnail}" class="card-img-top" alt="${video.title}">
                     <div class="card-body">
                         <h6 class="card-title text-light">${video.title}</h6>
