@@ -1,4 +1,5 @@
-
+:root {
+}
 
 .primary-table {
 	padding: 0.5rem;
@@ -7,7 +8,11 @@
 }
 
 .table-section {
-	padding-top: 12px;
+	position: relative;
+	align-content: center;
+}
+
+.pace-pdf-viewer {
 	position: relative;
 	align-content: center;
 }
