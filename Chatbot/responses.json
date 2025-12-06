@@ -3,7 +3,7 @@
 
   "about_website": "🌐 This is your all-in-one running dashboard! Calculate your pace 📊, track your progress over time 📈, and get weather insights ⛅ to plan your runs better. It's designed to help marathon athletes train smarter 🧠 with pace history, weather data, and training tools all in one place 🎯.",
 
-  "basic_help": "🛠️ I'd be happy to guide you! The heart of this site is the <b>Pace Calculator</b> in the Dashboard 📊. Just pop in your run's distance and your finish time ⏱️, and it will instantly tell you your pace 🚀.<br><br><a href='/pace-calculator' class='chatbot-btn'>Go to Pace Calculator ⚡</a>",
+  "basic_help": "🛠️ I'd be happy to guide you! The heart of this site is the <b>Pace Calculator</b> in the Dashboard 📊. Just pop in your run's distance and your finish time ⏱️, and it will instantly tell you your pace 🚀.<br><br><a href='/pace-calculator' class='chatbot-link-btn'>Go to Pace Calculator ⚡</a>",
 
   "goodbye": "👋 Thanks for stopping by! Wishing you happy miles 🏃‍♂️ and strong finishes 🏁. Can't wait to hear about your next run 📣. See you soon! ✨",
 
@@ -11,7 +11,7 @@
 
   "motivation": "💫 Remember why you started! 🔥 That burning feeling in your lungs proves you're pushing your limits 🚀. The sweat 💧 is your hard work leaving your body 💪. Every single run, no matter how slow 🐢, makes you better than the version of you who didn't run at all 📈. You are stronger than you think 💪. Now go crush it! 🎯",
 
-  "pace_calculation": "📊 To find your magic number ✨, I just need two things: how far you ran 🏃‍♂️ and how long it took ⏱️. For the most precise result, use the <b>Pace Calculator</b> in the Dashboard—it's lightning fast! ⚡<br><br><a href='/pace-calculator' class='chatbot-btn'>Open Pace Calculator 🚀</a>",
+  "pace_calculation": "📊 To find your magic number ✨, I just need two things: how far you ran 🏃‍♂️ and how long it took ⏱️. For the most precise result, use the <b>Pace Calculator</b> in the Dashboard—it's lightning fast! ⚡<br><br><a href='/pace-calculator' class='chatbot-link-btn'>Open Pace Calculator 🚀</a>",
 
   "training_tips": "🎯 A great training plan mixes things up! 🔄 Here's the golden trio:\n1) ⚡ Interval Training (short, fast bursts) to build speed 🚀\n2) 🏃‍♂️ Tempo Runs (a 'comfortably hard' pace) to increase your lactate threshold 📈\n3) 🛣️ Long Slow Runs to build endurance and mental strength 💪\nDon't forget rest days 😴—they're when your body gets stronger! 🌟"
 }
