@@ -1,0 +1,31 @@
+Name,Category,Venue,Date,Country,Weather,Temperature,Average Temperature,Conditions
+Tokyo Marathon,"Marathon, 10K",Tokyo,1 March 2026,Japan,Cool,6-13°C,9.5,Dry
+Barcelona Marathon,"Marathon, 10K",Barcelona,15 March 2026,Spain,Mild,10-17°C,13.5,Partly Cloudy
+Rome Marathon,"Marathon, Half Marathon, 10K",Rome,16 March 2025,Italy,Mild,8-16°C,12,Cloudy
+Seville Marathon,"Marathon, Half Marathon",Seville,15 February 2026,Spain,Cool,7-17°C,12,Sunny
+Paris Marathon,"Marathon, 10K",Paris,6 April 2025,France,Cool,6-15°C,10.5,Cloudy
+Boston Marathon,Marathon,Boston,20 April 2026,United States,Cool,5-13°C,9,Cloudy
+London Marathon,Marathon,London,26 April 2026,United Kingdom,Cool,8-15°C,11.5,Cloudy
+Brighton Marathon,"Marathon, 10K",Brighton,12 April 2026,United Kingdom,Cool,7-14°C,10.5,Partly Cloudy
+Manchester Marathon,"Marathon, Half Marathon",Manchester,19 April 2026,United Kingdom,Cool,7-15°C,11,Cloudy
+Berlin Marathon,Marathon,Berlin,21 September 2025,Germany,Mild,11-19°C,15,Sunny
+Great Wall Marathon,"Marathon, Half Marathon, 10K, 5K","Huangyaguan, Tianjin",17 May 2025,China,Warm,15-25°C,20,Sunny
+Stockholm Marathon,"Marathon, Half Marathon, 10K",Stockholm,31 May 2025,Sweden,Mild,10-19°C,14.5,Partly Cloudy
+Prague Marathon,"Marathon, Half Marathon",Prague,4 May 2025,Czech Republic,Mild,10-20°C,15,Partly Cloudy
+Amsterdam Marathon,"Marathon, Half Marathon",Amsterdam,19 October 2025,Netherlands,Cool,12-17°C,14.5,Cloudy
+Sydney Marathon,Marathon,Sydney,30 August 2025,Australia,Cool,11-19°C,15,Partly Cloudy
+Chicago Marathon,"Marathon, Half Marathon, 5K",Chicago,12 October 2025,United States,Cool to Mild,9-17°C,13,Sunny
+New York City Marathon,Marathon,New York City,2 November 2025,United States,Cool,7-14°C,10.5,Cloudy
+Athens Marathon,"Marathon, 10K, 5K",Athens,9 November 2025,Greece,Mild,13-19°C,16,Sunny
+Dublin Marathon,"Marathon, Half Marathon",Dublin,26 October 2025,Ireland,Cool,8-14°C,11,Cloudy
+Valencia Marathon,"Marathon, Half Marathon, 10K",Valencia,7 December 2025,Spain,Cool,10-18°C,14,Sunny
+Rotterdam Marathon,"Marathon, Half Marathon, 10K",Rotterdam,13 April 2026,Netherlands,Cool,7-15°C,11,Cloudy
+Milan Marathon,Marathon,Milan,12 April 2026,Italy,Cool to Mild,8-16°C,12,Partly Cloudy
+Toronto Marathon,"Marathon, Half Marathon, 10K, 5K",Toronto,4 May 2025,Canada,Mild,12-20°C,16,Sunny
+Mexico City Marathon,"Marathon, Half Marathon, 10K",Mexico City,31 August 2025,Mexico,Warm,16-24°C,20,Cloudy
+Lisbon Marathon,"Marathon, Half Marathon",Lisbon,25 October 2025,Portugal,Mild,14-20°C,17,Cloudy
+Venice Marathon,"Marathon, 10K",Venice,26 October 2025,Italy,Cool to Mild,12-17°C,14.5,Cloudy
+Comrades Marathon,Ultramarathon (90km),Durban/Pietermaritzburg,8 June 2025,South Africa,Cool,10-20°C,15,Cloudy
+Gold Coast Marathon,"Marathon, Half Marathon, 10K",Gold Coast,6 July 2025,Australia,Cool to Mild,12-21°C,16.5,Sunny
+Reykjavik Marathon,"Marathon, Half Marathon, 10K",Reykjavik,23 August 2025,Iceland,Cool,9-15°C,12,Cloudy
+Geneva Marathon,"Marathon, Half Marathon",Geneva,11 May 2025,Switzerland,Mild,12-20°C,16,Partly Cloudy
