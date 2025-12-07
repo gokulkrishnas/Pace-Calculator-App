@@ -1,14 +1,18 @@
-import gradio as gr
-import json, re, torch
-from transformers import DistilBertTokenizer, DistilBertForSequenceClassification
+from fastapi import FastAPI
+from pydantic import BaseModel
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
 from textblob import TextBlob
+import torch
+import json
+import re
 
 # -----------------------------
 # Load model & tokenizer
 # -----------------------------
-MODEL_PATH = "pace_chatbot_model"
-tokenizer = DistilBertTokenizer.from_pretrained(MODEL_PATH)
-model = DistilBertForSequenceClassification.from_pretrained(MODEL_PATH)
+MODEL_PATH = "Afzal12345/pace_chatbot_model"
+
+tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH)
+model = AutoModelForSequenceClassification.from_pretrained(MODEL_PATH)
 model.eval()
 
 # -----------------------------
@@ -24,16 +28,27 @@ with open("responses.json", "r", encoding="utf-8") as f:
     responses_dict = json.load(f)
 
 # -----------------------------
-# Chatbot logic
+# FastAPI setup
 # -----------------------------
-def get_response(user_msg: str):
-    if not user_msg.strip():
-        return "Please type something so I can assist you 🙂"
+app = FastAPI(title="Pace Chatbot API")
 
-    user_msg = user_msg.strip().lower()
+class Query(BaseModel):
+    text: str
+
+@app.get("/")
+def root():
+    return {"message": "🚀 Pace Chatbot FastAPI is live!"}
+
+@app.post("/predict")
+def predict(query: Query):
+    user_msg = query.text.strip()
+    if not user_msg:
+        return {"response": "Please type something so I can assist you 🙂"}
+
+    user_msg = user_msg.lower()
 
     if user_msg == "help":
-        return (
+        return {"response": (
             "I can help you with various running-related topics! Here are some examples:\n\n"
             "📊 Pace & Calculations\n"
             "- Calculate my pace for 5km in 25 minutes\n"
@@ -50,7 +65,7 @@ def get_response(user_msg: str):
             "🔍 Website Help\n"
             "- Where can I find the pace calculator?\n"
             "- How do I track my running history?"
-        )
+        )}
 
     # Protect numeric tokens
     protected = {}
@@ -61,6 +76,7 @@ def get_response(user_msg: str):
         protected[key] = token
         return key
     temp_msg = pattern.sub(replacer, user_msg)
+
     corrected = str(TextBlob(temp_msg).correct())
     for key, token in protected.items():
         corrected = corrected.replace(key, token)
@@ -83,6 +99,7 @@ def get_response(user_msg: str):
     intent = intent_labels[pred_idx]
     confidence = probs[0][pred_idx].item()
 
+    # Select response
     if confidence > 0.7:
         reply = responses_dict.get(intent, "I'm not sure about that one. Try asking about pace calculation, training tips, or marathon advice!")
         if intent == "pace_calculation":
@@ -97,17 +114,8 @@ def get_response(user_msg: str):
             "• How to train for 10k?"
         )
 
-    return reply
+    return {"intent": intent, "confidence": round(confidence, 3), "response": reply}
 
-# -----------------------------
-# Expose API only
-# -----------------------------
-iface = gr.Interface(
-    fn=get_response,
-    inputs=gr.Textbox(),
-    outputs="text"
-)
-
-# Only launch API, no frontend
 if __name__ == "__main__":
-    iface.launch(server_name="0.0.0.0", server_port=7860, share=True, inbrowser=False)
+    import uvicorn
+    uvicorn.run("app:app", host="0.0.0.0", port=7860)
