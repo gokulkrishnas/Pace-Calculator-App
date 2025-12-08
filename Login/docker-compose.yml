@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  auth:
+    build: ./backend
+    container_name: backend
+    ports:
+      - "5000:5000"
+    environment:
+      JWT_SECRET: "dev-jwt-secret"
+      FRONTEND_URL: "http://localhost:8080"
+
+      DB_HOST: "eiss-project-db.chms2auquqh2.eu-north-1.rds.amazonaws.com"
+      DB_PORT: 5432
+      DB_USER: "eiss_user"
+      DB_PASS: "password123"
+      DB_NAME: "eiss_db"
+
+    networks:
+      - appnet
+
+  frontend:
+    build: ./frontend
+    container_name: frontend_service
+    ports:
+      - "8080:80"
+    networks:
+      - appnet
+    depends_on:
+      - auth
+
+networks:
+  appnet:
