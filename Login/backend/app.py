@@ -137,7 +137,7 @@ def me():
     cur = conn.cursor(cursor_factory=psycopg2.extras.DictCursor)
 
     cur.execute("""
-        SELECT id, first_name, last_name, email, mobile, gender, dob
+        SELECT id, first_name, last_name, email, mobile, gender, dob, user_role
         FROM users_table
         WHERE email = %s
     """, (email,))
@@ -150,16 +150,93 @@ def me():
         return jsonify({"success": False, "message": "User not found"}), 404
 
     return jsonify({
+    "success": True,
+    "user": {
+        "id": user["id"],
+        "first_name": user["first_name"],
+        "last_name": user["last_name"],
+        "email": user["email"],
+        "mobile": user["mobile"],
+        "gender": user["gender"],
+        "dob": user["dob"],
+        "role": user["user_role"]   # ✅ IMPORTANT
+    }
+    })
+
+
+def parse_categories(pg_value):
+    """
+    Converts Postgres TEXT[] or string literal
+    to UI labels: 42K, 21K, 10K, 5K
+    """
+    if not pg_value:
+        return []
+
+    # If psycopg2 already returns list
+    if isinstance(pg_value, list):
+        cats = [c.lower() for c in pg_value]
+    else:
+        # Handle "{marathon,10k}"
+        s = str(pg_value).strip("{}")
+        cats = [c.strip().lower().replace('"', '') for c in s.split(",")]
+
+    out = []
+    if "marathon" in cats:
+        out.append("42K")
+    if "half" in cats or "half marathon" in cats:
+        out.append("21K")
+    if "10k" in cats:
+        out.append("10K")
+    if "5k" in cats:
+        out.append("5K")
+    return out
+
+# ============================================
+#   EVENTS LIST (Public)
+# ============================================
+@app.get("/events")
+def list_events():
+    conn = get_db()
+    cur = conn.cursor(cursor_factory=psycopg2.extras.DictCursor)
+
+    cur.execute("""
+        SELECT
+            id,
+            slug,
+            name,
+            venue,
+            city,
+            country_code,
+            event_date,
+            race_categories
+        FROM public.events
+        WHERE is_deleted = false
+          AND status = 'published'
+        ORDER BY id ASC
+    """)
+
+    rows = cur.fetchall()
+    cur.close()
+    conn.close()
+
+    events = []
+    index = 1
+
+    for row in rows:
+        events.append({
+            "id": row["id"],
+            "index": f"{index:02d}",
+            "name": row["name"],
+            "city": row["city"],
+            "country": row["country_code"],
+            "event_date": row["event_date"].strftime("%d %b %Y") if row["event_date"] else "",
+            "categories": parse_categories(row["race_categories"])
+        })
+        index += 1
+
+    return jsonify({
         "success": True,
-        "user": {
-            "id": user["id"],
-            "first_name": user["first_name"],
-            "last_name": user["last_name"],
-            "email": user["email"],
-            "mobile": user["mobile"],
-            "gender": user["gender"],
-            "dob": user["dob"]
-        }
+        "events": events
     })
 
 

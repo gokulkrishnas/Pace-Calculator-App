@@ -106,7 +106,7 @@ body {
 /* Forms */
 .form-control,
 .form-select {
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color:black;
   border-color: rgba(255, 255, 255, 0.1);
   color: var(--text);
 }

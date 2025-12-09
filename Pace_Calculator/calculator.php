@@ -5,6 +5,28 @@ require __DIR__ . '/db.php';
 function h($s){ return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 function fmtDate($d){ return $d ? date('d M Y', strtotime($d)) : ''; }
 
+/* -------- logged-in user via cookie (from Login microservice) -------- */
+$user = null;
+$firstName = '';
+$lastName  = '';
+$email     = '';
+
+if (!empty($_COOKIE['eiss_user'])) {
+  $raw = $_COOKIE['eiss_user'];
+
+  // auth.js used encodeURIComponent(JSON.stringify(user))
+  $json = urldecode($raw);
+
+  $decoded = json_decode($json, true);
+  if (is_array($decoded)) {
+    $user = $decoded;
+    $firstName = $user['first_name'] ?? '';
+    $lastName  = $user['last_name'] ?? '';
+    $email     = $user['email'] ?? '';
+  }
+}
+
+
 /**
  * Convert a PostgreSQL TEXT[] literal like {marathon,10k} or {"half","10k"}
  * into a simple PHP array of lowercase strings.
@@ -126,6 +148,10 @@ $cat_label = $cat ? niceCat($cat) : '—';
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= h($ev_title) ?> – Pace Computation Engine</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="/assets/styles.css" rel="stylesheet">
+
   <style>
     body{ background:#0e0f13; color:#e7e9ee; }
     .card{ background:#16191f; border:1px solid #232733; }
@@ -140,6 +166,50 @@ $cat_label = $cat ? niceCat($cat) : '—';
   </style>
 </head>
 <body>
+<header>
+  <nav class="navbar navbar-expand-lg navbar-dark border-bottom border-secondary bg-nav-opaque">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center" href="/index.html">
+        <i class="bi bi-runner me-2" aria-hidden="true"></i>
+        <span><span class="text-brand">EISS</span> Pace Calculator</span>
+      </a>
+
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navMain"
+              aria-controls="navMain"
+              aria-expanded="false"
+              aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="/index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/my-events.html">Events</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/profile.html">Profile</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/training.html">Training</a>
+          </li>
+        </ul>
+
+        <!-- auth.js will rewrite this -->
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-light" href="/login.html">Login</a>
+          <a class="btn btn-brand" href="/signup.html">Sign Up</a>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+</header>
+
 <div class="container-lg py-4">
   <header class="mb-3">
     <div class="d-flex flex-wrap align-items-end justify-content-between gap-2">
@@ -181,19 +251,34 @@ $cat_label = $cat ? niceCat($cat) : '—';
         <div class="card-body">
           <h2 class="h6 mb-3">Runner Information</h2>
 
-          <!-- Profile placeholders; auto-fill from session later -->
+          <!-- Profile; auto-filled from eiss_user cookie if logged in -->
           <div class="mb-2">
             <label class="form-label">First name</label>
-            <input class="form-control" id="firstName" placeholder="(auto-fill later)">
+            <input
+              class="form-control"
+              id="firstName"
+              value="<?= h($firstName) ?>"
+              placeholder="First name">
           </div>
+
           <div class="mb-2">
             <label class="form-label">Last name</label>
-            <input class="form-control" id="lastName" placeholder="(auto-fill later)">
+            <input
+              class="form-control"
+              id="lastName"
+              value="<?= h($lastName) ?>"
+              placeholder="Last name">
           </div>
+
           <div class="mb-3">
             <label class="form-label">Email</label>
-            <input class="form-control" id="email" placeholder="(auto-fill later)">
+            <input
+              class="form-control"
+              id="email"
+              value="<?= h($email) ?>"
+              placeholder="Email address">
           </div>
+
 
           <hr class="my-3">
           <h3 class="h6">Previous Race</h3>
@@ -318,6 +403,9 @@ document.getElementById('catPicker')?.addEventListener('change', (e)=>{
 // ---------- Data from PHP ----------
 const eventTitle = <?= json_encode($ev_title) ?>;
 const eventSplits = <?= json_encode($splits ?: []) ?>; // [{idx,start_km,end_km,dist_km,elevation_m,...}]
+const currentUser = <?= json_encode($user ?? null) ?>;
+const eventId     = <?= (int)$event_id ?>;
+const raceCategory = <?= json_encode($cat) ?>;  // '5k','10k','half','marathon' or null
 const courseDistance = eventSplits.length ? eventSplits.reduce((s,r)=>s+Number(r.dist_km||0),0) : 0;
 document.getElementById('totDist').textContent = courseDistance ? courseDistance.toFixed(3)+" km" : "—";
 
@@ -450,6 +538,51 @@ document.getElementById('calcBtn').addEventListener('click', ()=>{
   document.getElementById('totalElevation').textContent =
       `${posElev>0?'+':''}${Math.round(posElev)}m / ${Math.round(negElev)}m`;
 
+
+    // ----- SAVE SUMMARY TO BACKEND (pace_calculations) -----
+  const summaryPayload = {
+    user_id:    currentUser ? currentUser.id : null,
+    user_email: currentUser ? currentUser.email : null,
+    event_id:   eventId,
+    race_category: raceCategory,
+
+    prev_event_name: document.getElementById('prevEvent').value || null,
+    prev_distance_km: prevKm,
+    prev_time_seconds: baseSec,
+
+    predicted_total_seconds: Math.round(cumul),
+    predicted_total_time: fmtTime(cumul),
+
+    avg_pace_seconds_per_km: (cumul / courseDistance),
+    avg_pace_str: fmtPace(cumul / courseDistance),
+    distance_km: courseDistance,
+
+    temperature_c: T_event,
+    weather_summary: weatherSummary || conditionsEnum || '',
+    weather_factor: weatherFactor,
+
+    total_elev_up_m: Math.round(posElev),
+    total_elev_down_m: Math.round(negElev)
+  };
+
+  fetch('save_pace_run.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(summaryPayload)
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (!data.success) {
+      console.warn('Failed to save pace run:', data.message || data);
+    } else {
+      console.log('Pace run saved, id =', data.id);
+    }
+  })
+  .catch(err => {
+    console.error('Error saving pace run:', err);
+  });
+
+
   // enable CSV
   const dl = document.getElementById('downloadBtn');
   dl.disabled = false;
@@ -472,5 +605,8 @@ document.getElementById('calcBtn').addEventListener('click', ()=>{
   };
 });
 </script>
+<script src="/auth.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

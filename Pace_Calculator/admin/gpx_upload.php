@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/db.php';
+require __DIR__ . '/../db.php';
 
 /**
  * Convert a PostgreSQL TEXT[] literal like:
@@ -50,14 +50,61 @@ function catsToArray($pgArray){
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Attach GPX to Event</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="/assets/styles.css" rel="stylesheet">
+
   <style>
-    body { padding: 24px; }
+    /* body { padding: 24px; }
     .monospace { font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace; }
     .table thead th { position: sticky; top: 0; background: var(--bs-body-bg); }
-    .badge-cat { background:#233; border:1px solid #345; }
+    .badge-cat { background:#233; border:1px solid #345; } */
   </style>
 </head>
 <body>
+<header>
+  <nav class="navbar navbar-expand-lg navbar-dark border-bottom border-secondary bg-nav-opaque">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center" href="/index.html">
+        <i class="bi bi-runner me-2" aria-hidden="true"></i>
+        <span><span class="text-brand">EISS</span> Pace Calculator</span>
+      </a>
+
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navMain"
+              aria-controls="navMain"
+              aria-expanded="false"
+              aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="/index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/my-events.html">Events</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/profile.html">Profile</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/training.html">Training</a>
+          </li>
+        </ul>
+
+        <!-- auth.js will rewrite this -->
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-light" href="/login.html">Login</a>
+          <a class="btn btn-brand" href="/signup.html">Sign Up</a>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+</header>
+
 <div class="container-lg">
   <h1 class="h4 mb-3">Attach GPX to Event (store per-km elevation)</h1>
 
@@ -67,7 +114,7 @@ function catsToArray($pgArray){
       <div class="row g-3">
         <div class="col-lg-5">
           <label class="form-label">Event</label>
-          <select name="event_id" id="eventSelect" class="form-select" required>
+          <select name="event_id" id="eventSelect" class="form-select" background-color="black;" required>
             <option value="" disabled selected>Choose an event…</option>
             <?php foreach ($events as $ev):
               $cats = catsToArray($ev['race_categories']);
@@ -104,7 +151,7 @@ function catsToArray($pgArray){
       <div class="mt-3 d-flex gap-2">
         <button type="button" id="parseBtn" class="btn btn-primary">Parse GPX</button>
         <button type="submit" id="saveBtn" class="btn btn-success" disabled>Save to Database</button>
-        <a href="index.php" class="btn btn-outline-light">Back</a>
+        <a href="/index.html" class="btn btn-outline-light">Back</a>
       </div>
     </div>
 
@@ -316,5 +363,8 @@ document.getElementById('parseBtn').addEventListener('click', async ()=>{
   }
 });
 </script>
+<script src="/auth.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

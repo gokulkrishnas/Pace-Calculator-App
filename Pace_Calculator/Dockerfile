@@ -6,8 +6,13 @@ RUN a2enmod rewrite \
     > /etc/apache2/conf-available/allow-override.conf \
  && a2enconf allow-override
 
-# PHP extensions (PDO MySQL, mysqli). Add more here if needed later (gd, zip, intl, etc.)
-RUN docker-php-ext-install pdo pdo_mysql mysqli
+# Install system libs needed for Postgres, then PHP extensions
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends libpq-dev \
+  # PHP extensions: Postgres + (optional) MySQL support
+  && docker-php-ext-install pdo_pgsql pgsql pdo_mysql mysqli \
+  # cleanup
+  && rm -rf /var/lib/apt/lists/*
 
 # Sensible PHP limits (helps CSV/GPX uploads)
 RUN { \
@@ -21,6 +26,7 @@ RUN { \
 RUN docker-php-ext-enable opcache || true
 
 WORKDIR /var/www/html
+
 # Keep COPY so the image can run even without a bind mount
 COPY . /var/www/html
 
