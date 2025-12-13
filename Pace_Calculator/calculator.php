@@ -381,9 +381,12 @@ $cat_label = $cat ? niceCat($cat) : '—';
               <tbody id="paceTableBody"></tbody>
             </table>
           </div>
-          <div class="mt-3 d-flex justify-content-end">
+          <div class="mt-3 d-flex justify-content-end gap-2 flex-wrap">
             <button class="btn btn-outline-light" id="downloadBtn" disabled>📥 Download CSV</button>
+            <button class="btn btn-outline-info" id="downloadPdfBtn" disabled>📄 Download PDF</button>
+            <button class="btn btn-outline-warning" id="emailPdfBtn" disabled>✉️ Email PDF</button>
           </div>
+
         </div>
       </div>
     </div>
@@ -471,6 +474,8 @@ function elevAdjSec(elev, distKm){
   return (elev/10)*6*0.55*distKm; // negative number
 }
 
+let lastPdfPayload = null;
+
 document.getElementById('calcBtn').addEventListener('click', ()=>{
   if (!eventSplits.length){
     alert('No splits found for this event. Please upload a GPX course first.');
@@ -499,7 +504,7 @@ document.getElementById('calcBtn').addEventListener('click', ()=>{
   let cumul = 0, posElev=0, negElev=0;
   const tbody = document.getElementById('paceTableBody');
   tbody.innerHTML = '';
-
+  const pdfRows = [];
   eventSplits.forEach((seg)=>{
     const dist = Number(seg.dist_km);
     const elev = Number(seg.elevation_m); // net
@@ -508,6 +513,17 @@ document.getElementById('calcBtn').addEventListener('click', ()=>{
     const segTime = baseSeg + elevDelta; // sec
 
     cumul += segTime;
+    pdfRows.push({
+    km: seg.idx,
+    range: `${Number(seg.start_km).toFixed(1)}–${Number(seg.end_km).toFixed(1)} km`,
+    distance_km: dist.toFixed(3),
+    elevation_m: `${elev>0?'+':''}${elev}`,
+    type: (elev>2 ? 'Uphill' : (elev<-2 ? 'Downhill' : 'Flat')),
+    target_pace: `${fmtPace(segTime/dist)}/km`,
+    split_time: fmtTime(segTime),
+    cumulative_time: fmtTime(cumul)
+  });
+
     if (elev>0) posElev += elev; else negElev += elev;
 
     let badge='<span class="elevation-indicator flat">→ Flat</span>';
@@ -537,6 +553,80 @@ document.getElementById('calcBtn').addEventListener('click', ()=>{
   document.getElementById('weatherImpact').textContent = `${sign}${weatherPct}%`;
   document.getElementById('totalElevation').textContent =
       `${posElev>0?'+':''}${Math.round(posElev)}m / ${Math.round(negElev)}m`;
+  
+  const pdfBtn = document.getElementById('downloadPdfBtn');
+const emailBtn = document.getElementById('emailPdfBtn');
+
+pdfBtn.disabled = false;
+emailBtn.disabled = false;
+
+pdfBtn.onclick = async () => {
+  if (!lastPdfPayload) return;
+
+  const res = await fetch('generate_pace_pdf.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(lastPdfPayload)
+  });
+
+  if (!res.ok) { alert('PDF generation failed'); return; }
+
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${eventTitle.replace(/\s+/g,'_').toLowerCase()}_pace_plan.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  URL.revokeObjectURL(url);
+  a.remove();
+};
+
+emailBtn.onclick = async () => {
+  if (!lastPdfPayload) return;
+
+  const toEmail = (document.getElementById('email').value || '').trim();
+  if (!toEmail) { alert('Email is empty'); return; }
+
+  const res = await fetch('email_pace_pdf.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...lastPdfPayload, email_to: toEmail })
+  });
+
+  const data = await res.json();
+  if (!data.success) {
+    alert('Email failed: ' + (data.message || 'Unknown error'));
+    return;
+  }
+
+  alert('✅ PDF emailed successfully!');
+};
+
+  lastPdfPayload = {
+  event: {
+    title: eventTitle,
+    place: <?= json_encode($ev_place) ?>,
+    date: <?= json_encode($ev_date) ?>,
+    category: raceCategory,
+    temperature_c: T_event,
+    weather_summary: weatherSummary || conditionsEnum || ''
+  },
+  runner: {
+    first_name: document.getElementById('firstName').value || '',
+    last_name: document.getElementById('lastName').value || '',
+    email: document.getElementById('email').value || ''
+  },
+  summary: {
+    total_distance_km: courseDistance.toFixed(3),
+    predicted_time: fmtTime(cumul),
+    avg_pace: `${fmtPace(cumul / courseDistance)}/km`,
+    weather_impact_pct: `${sign}${weatherPct}%`,
+    total_elevation: `${posElev>0?'+':''}${Math.round(posElev)}m / ${Math.round(negElev)}m`
+  },
+  rows: pdfRows
+};
 
 
     // ----- SAVE SUMMARY TO BACKEND (pace_calculations) -----

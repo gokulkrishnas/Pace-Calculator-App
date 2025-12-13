@@ -1,20 +1,27 @@
 FROM php:8.2-apache
 
-# Enable Apache rewrite + allow .htaccess
 RUN a2enmod rewrite \
  && printf "<Directory /var/www/html>\n\tAllowOverride All\n\tRequire all granted\n</Directory>\n" \
     > /etc/apache2/conf-available/allow-override.conf \
  && a2enconf allow-override
 
-# Install system libs needed for Postgres, then PHP extensions
-RUN apt-get update \
-  && apt-get install -y --no-install-recommends libpq-dev \
-  # PHP extensions: Postgres + (optional) MySQL support
-  && docker-php-ext-install pdo_pgsql pgsql pdo_mysql mysqli \
-  # cleanup
-  && rm -rf /var/lib/apt/lists/*
+# System deps for composer + dompdf + ✅ Postgres headers (libpq-dev)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git unzip zip libzip-dev \
+    libpng-dev libjpeg62-turbo-dev libfreetype6-dev \
+    libpq-dev \
+ && docker-php-ext-configure gd --with-freetype --with-jpeg \
+ && docker-php-ext-install gd zip \
+ && rm -rf /var/lib/apt/lists/*
 
-# Sensible PHP limits (helps CSV/GPX uploads)
+# ✅ Postgres driver for RDS Postgres
+# (pdo is already included in PHP; no need to install pdo explicitly)
+RUN docker-php-ext-install pdo_pgsql pgsql
+
+# Optional but ok
+RUN docker-php-ext-enable opcache || true
+
+# PHP limits
 RUN { \
   echo "upload_max_filesize=16M"; \
   echo "post_max_size=16M"; \
@@ -22,12 +29,13 @@ RUN { \
   echo "memory_limit=256M"; \
 } > /usr/local/etc/php/conf.d/uploads.ini
 
-# (Optional) Enable opcache (faster in prod; safe for dev too)
-RUN docker-php-ext-enable opcache || true
+# Composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
-
-# Keep COPY so the image can run even without a bind mount
 COPY . /var/www/html
+
+# Install PHP deps
+RUN composer install --no-dev --prefer-dist --no-interaction
 
 EXPOSE 80
