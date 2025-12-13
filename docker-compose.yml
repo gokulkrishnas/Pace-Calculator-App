@@ -7,9 +7,9 @@ services:
       context: ./Login/backend
     container_name: auth-backend
     env_file:
-      - ./Login/backend/.env      # DB_HOST, DB_USER, DB_PASS, DB_NAME, JWT_SECRET, etc.
+      - ./Login/backend/.env
     expose:
-      - "5000"                    # only visible inside docker network
+      - "5000"
     networks:
       - eiss-net
 
@@ -21,21 +21,33 @@ services:
       context: ./Login/frontend
     container_name: auth-frontend
     expose:
-      - "80"                      # nginx will talk to this
+      - "80"
     networks:
       - eiss-net
     depends_on:
       - auth-backend
 
   # ===========================
-  # Pace Calculator (PHP + Apache/Nginx in that Dockerfile)
+  # Pace Calculator (PHP + Apache)
   # ===========================
   pace-calculator:
     build:
       context: ./Pace_Calculator
     container_name: pace-calculator
     expose:
-      - "80"                      # nginx will talk to this
+      - "80"
+    networks:
+      - eiss-net
+
+  # ===========================
+  # Chatbot frontend (static nginx)
+  # ===========================
+  chatbot:
+    build:
+      context: ./Chatbot
+    container_name: chatbot
+    expose:
+      - "80"
     networks:
       - eiss-net
 
@@ -46,13 +58,14 @@ services:
     image: nginx:alpine
     container_name: eiss-nginx
     ports:
-      - "8080:80"                 # you open http://localhost:8080 in browser
+      - "8080:80"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
       - auth-frontend
       - auth-backend
       - pace-calculator
+      - chatbot
     networks:
       - eiss-net
 
