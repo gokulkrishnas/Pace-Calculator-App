@@ -14,7 +14,7 @@
   <div class="bg-glow"></div>
 
   <header>
-    <nav class="navbar navbar-expand-lg navbar-dark border-bottom border-secondary bg-nav-opaque">
+    <nav class="navbar navbar-expand-lg navbar-dark border-bottom border-secondary bg-nav-opaque" style="min-height:72px;padding-top:12px;padding-bottom:12px; position:relative; z-index:99999;">
       <div class="container">
         <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
           <i class="bi bi-runner me-2" aria-hidden="true"></i>
@@ -46,6 +46,128 @@
   </header>
 
   <main>
+
+      <!-- Hero Banner Section -->
+<section class="hero-banner"
+  style="position: relative; z-index: 1; background-image: url('assets/hero-image.jpg');
+         background-size: cover; background-position: center; background-repeat: no-repeat;
+         min-height: 100vh; overflow: hidden;">
+
+  <div
+    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+           background-color: rgba(0, 0, 0, 0.646); z-index: -1;">
+  </div>
+
+    <div class="container hero-content">
+      <div class="text-center">
+        <i class="bi bi-lightning-charge-fill hero-icon-large"></i>
+        <h1 class="hero-title">
+          Elevation-Intelligent<br>Race Pacing
+        </h1>
+        <p class="hero-subtitle">
+          Transform your race strategy with AI-powered, elevation-adjusted pace planning for the world's top marathons.
+          Get personalized km-by-km guidance tailored to your fitness level.
+        </p>
+
+        <!-- Feature Pills -->
+        <div class="feature-pills">
+          <div class="feature-pill">
+            <i class="bi bi-graph-up"></i>
+            Elevation Analysis
+          </div>
+          <div class="feature-pill">
+            <i class="bi bi-speedometer2"></i>
+            Smart Pacing
+          </div>
+          <div class="feature-pill">
+            <i class="bi bi-pin-map-fill"></i>
+            30+ Global Events
+          </div>
+          <div class="feature-pill">
+            <i class="bi bi-trophy-fill"></i>
+            PR Optimized
+          </div>
+        </div>
+
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <a class="btn btn-brand btn-lg px-5" href="signup.html">
+            <i class="bi bi-rocket-takeoff me-2"></i>Get Started Free
+          </a>
+          <a class="btn btn-outline-light btn-lg px-5" href="#events-section">
+            <i class="bi bi-collection me-2"></i>Browse Events
+          </a>
+        </div>
+
+        <div class="scroll-indicator mt-4">
+          <i class="bi bi-chevron-down"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="py-4">
+    <!-- Stats Section -->
+      <!-- Stats Section with Video Background -->
+      <section class="stats-video-section">
+        <!-- Add video element -->
+        <video autoplay muted loop playsinline class="stats-bg-video">
+          <source src="assets/runner-video.mp4" type="video/mp4">
+        </video>
+
+        <!-- Add overlay for text readability -->
+        <div class="stats-video-overlay"></div>
+
+        <!-- Centered stats content -->
+        <div class="stats-content-wrapper">
+          <div class="container">
+            <div class="stats-section">
+              <div class="row">
+                <div class="col-6 col-md-4">
+                  <div class="stat-item">
+                    <span class="stat-number">30</span>
+                    <span class="stat-label">World Marathons</span>
+                  </div>
+                </div>
+
+                <div class="col-6 col-md-4">
+                  <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Elevation Aware</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="stat-item">
+                    <span class="stat-number">AI</span>
+                    <span class="stat-label">Powered Insights</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Additional suggested content -->
+              <div class="stats-cta-section">
+                <h3 class="stats-tagline">Trusted by Runners Worldwide</h3>
+                <p class="stats-description">Join thousands of athletes who've achieved their personal best with
+                  elevation-intelligent pacing</p>
+                <div class="stats-badges">
+                  <div class="trust-badge">
+                    <i class="bi bi-shield-check"></i>
+                    <span>Race Verified</span>
+                  </div>
+                  <div class="trust-badge">
+                    <i class="bi bi-award"></i>
+                    <span>Expert Approved</span>
+                  </div>
+                  <div class="trust-badge">
+                    <i class="bi bi-graph-up-arrow"></i>
+                    <span>Performance Proven</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     <section class="container mb-5"></section>
 
     <!-- Events Section -->
