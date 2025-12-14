@@ -1,17 +1,18 @@
 {
   "about_marathon": "🏃‍♂️ A marathon is a classic long-distance race with an official distance of 42.195 kilometers (or 26.2 miles) 📏. It's a test of endurance 🏋️, mind 🧠, and spirit 💫! Many runners start with a 5K, then a 10K, progress to a half-marathon (21.1 km) 🥈, and finally take on the full marathon 🥇. The key to success is a consistent training plan 📊 that gradually builds your mileage. You've got this! 💪",
 
-  "about_website": "🌐 This is your all-in-one running dashboard! Calculate your pace 📊, track your progress over time 📈, and get weather insights ⛅ to plan your runs better. It's designed to help marathon athletes train smarter 🧠 with pace history, weather data, and training tools all in one place 🎯.",
+  "about_website": "🌐 This is your all-in-one running dashboard! Track events 🏅, analyze your pace 📊, view progress over time 📈, and download performance reports 📝. The platform helps marathon athletes train smarter 🧠 by connecting events, pace history, and training insights all in one place 🎯.",
 
-  "basic_help": "🛠️ I'd be happy to guide you! The heart of this site is the <b>Pace Calculator</b> in the Dashboard 📊. Just pop in your run's distance and your finish time ⏱️, and it will instantly tell you your pace 🚀.<br><br><a href='/pace-calculator' class='chatbot-link-btn'>Go to Pace Calculator ⚡</a>",
+  "basic_help": "🛠️ I'd be happy to guide you! Start from the Home Page by selecting an event 🏅. Once an event is chosen, enter your previous run details like distance 🏃‍♂️ and finish time ⏱️. Your pace and performance summary will be calculated automatically 📊, and you can download the report 📝 for future reference.",
 
   "goodbye": "👋 Thanks for stopping by! Wishing you happy miles 🏃‍♂️ and strong finishes 🏁. Can't wait to hear about your next run 📣. See you soon! ✨",
 
-  "greeting": "👋 Hello and welcome, runner! 🏃‍♂️ I'm here to be your pacing partner 🤝. Whether you want to calculate your latest run's pace 📊, learn about marathons 🏅, or need some training tips 💡, I've got your back 🛡️. What's on your mind today? 💭",
+  "greeting": "👋 Hello and welcome, runner! 🏃‍♂️ I'm here to be your pacing partner 🤝. Whether you want to analyze an event 🏅, calculate your pace 📊, or get training tips 💡, I've got your back 🛡️. What’s on your mind today? 💭",
 
-  "motivation": "💫 Remember why you started! 🔥 That burning feeling in your lungs proves you're pushing your limits 🚀. The sweat 💧 is your hard work leaving your body 💪. Every single run, no matter how slow 🐢, makes you better than the version of you who didn't run at all 📈. You are stronger than you think 💪. Now go crush it! 🎯",
+  "motivation": "💫 Remember why you started! 🔥 That burning feeling in your lungs proves you're pushing your limits 🚀. The sweat 💧 is your hard work leaving your body 💪. Every run, no matter how slow 🐢, moves you forward 📈. You are stronger than you think 💪. Go crush it! 🎯",
 
-  "pace_calculation": "📊 To find your magic number ✨, I just need two things: how far you ran 🏃‍♂️ and how long it took ⏱️. For the most precise result, use the <b>Pace Calculator</b> in the Dashboard—it's lightning fast! ⚡<br><br><a href='/pace-calculator' class='chatbot-link-btn'>Open Pace Calculator 🚀</a>",
+  "pace_calculation": "📊 Pace calculation is event-based ✨. First, select an event 🏅 from the Home Page. Then enter your run distance 🏃‍♂️ and total time ⏱️. Your pace is calculated instantly 📈, helping you review performance and download a detailed report 📝 for tracking progress.",
 
-  "training_tips": "🎯 A great training plan mixes things up! 🔄 Here's the golden trio:\n1) ⚡ Interval Training (short, fast bursts) to build speed 🚀\n2) 🏃‍♂️ Tempo Runs (a 'comfortably hard' pace) to increase your lactate threshold 📈\n3) 🛣️ Long Slow Runs to build endurance and mental strength 💪\nDon't forget rest days 😴—they're when your body gets stronger! 🌟"
+  "training_tips": "🎯 A great training plan mixes things up! 🔄 Try this trio:\n1) ⚡ Interval Training to build speed 🚀\n2) 🏃‍♂️ Tempo Runs for sustained effort 📈\n3) 🛣️ Long Slow Runs for endurance 💪\nAnd don’t skip rest days 😴—they help you grow stronger 🌟"
 }
+
