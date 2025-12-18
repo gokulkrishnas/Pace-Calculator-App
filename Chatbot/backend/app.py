@@ -7,7 +7,6 @@ import json
 import re
 
 # Load model & tokenizer
-
 MODEL_PATH = "Afzal12345/pace_chatbot_model"
 
 tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH)
@@ -15,7 +14,6 @@ model = AutoModelForSequenceClassification.from_pretrained(MODEL_PATH)
 model.eval()
 
 # Intent labels & responses
-
 intent_labels = [
     "about_marathon", "about_website", "basic_help",
     "goodbye", "greeting", "motivation",
@@ -26,7 +24,6 @@ with open("responses.json", "r", encoding="utf-8") as f:
     responses_dict = json.load(f)
 
 # FastAPI setup
-
 app = FastAPI(title="Pace Chatbot API")
 
 class Query(BaseModel):
