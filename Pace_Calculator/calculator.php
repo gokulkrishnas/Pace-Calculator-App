@@ -394,6 +394,36 @@ $cat_label = $cat ? niceCat($cat) : '—';
 </div>
 
 <script>
+
+
+
+// ===== PDF Converter endpoint (same server) =====
+const PDF_CONVERTER_ENDPOINT = '/PDF_converter/receive_pace_payload.php';
+
+async function sendPayloadToPdfConverter(payload){
+  try {
+    const res = await fetch(PDF_CONVERTER_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    // If converter returns non-JSON or fails, don't break calculator
+    const data = await res.json().catch(() => null);
+
+    if (!res.ok || !data || !data.success) {
+      console.warn('PDF_converter payload save failed:', data || res.status);
+      return null;
+    }
+
+    console.log('✅ PDF_converter payload saved:', data);
+    return data; // {success:true, id, file}
+  } catch (err) {
+    console.warn('PDF_converter not reachable:', err);
+    return null;
+  }
+}
+
 // ---------- Category picker -> reload ----------
 document.getElementById('catPicker')?.addEventListener('change', (e)=>{
   const sel = e.target.value;
@@ -627,6 +657,10 @@ emailBtn.onclick = async () => {
   },
   rows: pdfRows
 };
+
+// Fire-and-forget: save JSON in PDF_converter (doesn't affect existing flow)
+sendPayloadToPdfConverter(lastPdfPayload);
+
 
 
     // ----- SAVE SUMMARY TO BACKEND (pace_calculations) -----

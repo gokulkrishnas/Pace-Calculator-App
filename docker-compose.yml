@@ -40,6 +40,19 @@ services:
       - eiss-net
 
   # ===========================
+  # PDF Converter (PHP + Apache)
+  # ===========================
+  pdf-converter:
+    image: php:8.2-apache
+    container_name: pdf-converter
+    volumes:
+      - ./PDF_converter:/var/www/html/PDF_converter
+    expose:
+      - "80"
+    networks:
+      - eiss-net
+
+  # ===========================
   # Chatbot frontend (static nginx)
   # ===========================
   chatbot:
@@ -65,6 +78,7 @@ services:
       - auth-frontend
       - auth-backend
       - pace-calculator
+      - pdf-converter
       - chatbot
     networks:
       - eiss-net
