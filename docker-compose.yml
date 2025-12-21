@@ -65,6 +65,27 @@ services:
       - eiss-net
 
   # ===========================
+  # 🆕 Training Plan backend (Flask / Python)
+  # ===========================
+  training-plan-backend:
+    build:
+      context: ./Training_Plan
+    container_name: training-plan-backend
+    expose:
+      - "5000"
+    environment:
+      DB_HOST: eiss-project-db.chms2auquqh2.eu-north-1.rds.amazonaws.com
+      DB_PORT: 5432
+      DB_NAME: eiss_db
+      DB_USER: eiss_user
+      DB_PASS: password123
+    networks:
+      - eiss-net
+    depends_on:
+      - auth-backend
+
+
+  # ===========================
   # NGINX reverse proxy (public entry point)
   # ===========================
   nginx:
