@@ -1,7 +1,6 @@
 <?php
 require __DIR__ . '/db.php';
 
-/* ---------------- helpers ---------------- */
 function h($s){ return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 function fmtDate($d){ return $d ? date('d M Y', strtotime($d)) : ''; }
 
