@@ -1,4 +1,4 @@
-# EISC Pace Calculator Platform
+# EISS Pace Calculator Platform
 
 ## 📌 Project Overview
 This repository contains a **microservices-based web platform** developed as part of a university group project.
