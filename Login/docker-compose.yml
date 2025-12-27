@@ -10,11 +10,11 @@ services:
       JWT_SECRET: "dev-jwt-secret"
       FRONTEND_URL: "http://localhost:8080"
 
-      DB_HOST: "eiss-project-db.chms2auquqh2.eu-north-1.rds.amazonaws.com"
+      DB_HOST: "eiss-database.cpu0yoyaol10.eu-north-1.rds.amazonaws.com"
       DB_PORT: 5432
-      DB_USER: "eiss_user"
-      DB_PASS: "password123"
-      DB_NAME: "eiss_db"
+      DB_USER: "eiss_postgres_db"
+      DB_PASS: "eisspassword"
+      DB_NAME: "postgres"
 
     networks:
       - appnet
