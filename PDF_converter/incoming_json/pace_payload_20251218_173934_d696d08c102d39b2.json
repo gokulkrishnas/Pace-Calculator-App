@@ -1,0 +1,454 @@
+{
+    "event": {
+        "title": "Tokyo Marathon",
+        "place": "Tokyo, JP",
+        "date": "2026-03-01",
+        "category": "marathon",
+        "temperature_c": 9.5,
+        "weather_summary": "Dry"
+    },
+    "runner": {
+        "first_name": "VINO MOHANDAS",
+        "last_name": "NEDUMPULLY",
+        "email": "vinomohan301999@gmail.com"
+    },
+    "summary": {
+        "total_distance_km": "42.291",
+        "predicted_time": "10:21:56",
+        "avg_pace": "14:42/km",
+        "weather_impact_pct": "0.0%",
+        "total_elevation": "+63m / -85m"
+    },
+    "rows": [
+        {
+            "km": 1,
+            "range": "0.0\u20131.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "-19",
+            "type": "Downhill",
+            "target_pace": "14:36/km",
+            "split_time": "00:14:36",
+            "cumulative_time": "00:14:36"
+        },
+        {
+            "km": 2,
+            "range": "1.0\u20132.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "+15",
+            "type": "Uphill",
+            "target_pace": "14:51/km",
+            "split_time": "00:14:51",
+            "cumulative_time": "00:29:27"
+        },
+        {
+            "km": 3,
+            "range": "2.0\u20133.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "-1",
+            "type": "Flat",
+            "target_pace": "14:42/km",
+            "split_time": "00:14:42",
+            "cumulative_time": "00:44:09"
+        },
+        {
+            "km": 4,
+            "range": "3.0\u20134.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "-7",
+            "type": "Downhill",
+            "target_pace": "14:40/km",
+            "split_time": "00:14:40",
+            "cumulative_time": "00:58:49"
+        },
+        {
+            "km": 5,
+            "range": "4.0\u20135.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "-13",
+            "type": "Downhill",
+            "target_pace": "14:38/km",
+            "split_time": "00:14:38",
+            "cumulative_time": "01:13:27"
+        },
+        {
+            "km": 6,
+            "range": "5.0\u20136.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "-3",
+            "type": "Downhill",
+            "target_pace": "14:41/km",
+            "split_time": "00:14:41",
+            "cumulative_time": "01:28:08"
+        },
+        {
+            "km": 7,
+            "range": "6.0\u20137.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "-2",
+            "type": "Flat",
+            "target_pace": "14:42/km",
+            "split_time": "00:14:42",
+            "cumulative_time": "01:42:50"
+        },
+        {
+            "km": 8,
+            "range": "7.0\u20138.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "-1",
+            "type": "Flat",
+            "target_pace": "14:42/km",
+            "split_time": "00:14:42",
+            "cumulative_time": "01:57:31"
+        },
+        {
+            "km": 9,
+            "range": "8.0\u20139.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "0",
+            "type": "Flat",
+            "target_pace": "14:42/km",
+            "split_time": "00:14:42",
+            "cumulative_time": "02:12:14"
+        },
+        {
+            "km": 10,
+            "range": "9.0\u201310.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "0",
+            "type": "Flat",
+            "target_pace": "14:42/km",
+            "split_time": "00:14:42",
+            "cumulative_time": "02:26:56"
+        },
+        {
+            "km": 11,
+            "range": "10.0\u201311.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "-1",
+            "type": "Flat",
+            "target_pace": "14:42/km",
+            "split_time": "00:14:42",
+            "cumulative_time": "02:41:38"
+        },
+        {
+            "km": 12,
+            "range": "11.0\u201312.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "-1",
+            "type": "Flat",
+            "target_pace": "14:42/km",
+            "split_time": "00:14:42",
+            "cumulative_time": "02:56:19"
+        },
+        {
+            "km": 13,
+            "range": "12.0\u201313.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "+6",
+            "type": "Uphill",
+            "target_pace": "14:46/km",
+            "split_time": "00:14:46",
+            "cumulative_time": "03:11:05"
+        },
+        {
+            "km": 14,
+            "range": "13.0\u201314.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "-2",
+            "type": "Flat",
+            "target_pace": "14:42/km",
+            "split_time": "00:14:42",
+            "cumulative_time": "03:25:47"
+        },
+        {
+            "km": 15,
+            "range": "14.0\u201315.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "-9",
+            "type": "Downhill",
+            "target_pace": "14:39/km",
+            "split_time": "00:14:39",
+            "cumulative_time": "03:40:26"
+        },
+        {
+            "km": 16,
+            "range": "15.0\u201316.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "0",
+            "type": "Flat",
+            "target_pace": "14:42/km",
+            "split_time": "00:14:42",
+            "cumulative_time": "03:55:08"
+        },
+        {
+            "km": 17,
+            "range": "16.0\u201317.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "-2",
+            "type": "Flat",
+            "target_pace": "14:42/km",
+            "split_time": "00:14:42",
+            "cumulative_time": "04:09:50"
+        },
+        {
+            "km": 18,
+            "range": "17.0\u201318.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "+2",
+            "type": "Flat",
+            "target_pace": "14:43/km",
+            "split_time": "00:14:43",
+            "cumulative_time": "04:24:33"
+        },
+        {
+            "km": 19,
+            "range": "18.0\u201319.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "+6",
+            "type": "Uphill",
+            "target_pace": "14:46/km",
+            "split_time": "00:14:46",
+            "cumulative_time": "04:39:19"
+        },
+        {
+            "km": 20,
+            "range": "19.0\u201320.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "-9",
+            "type": "Downhill",
+            "target_pace": "14:39/km",
+            "split_time": "00:14:39",
+            "cumulative_time": "04:53:58"
+        },
+        {
+            "km": 21,
+            "range": "20.0\u201321.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "-2",
+            "type": "Flat",
+            "target_pace": "14:42/km",
+            "split_time": "00:14:42",
+            "cumulative_time": "05:08:40"
+        },
+        {
+            "km": 22,
+            "range": "21.0\u201322.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "-1",
+            "type": "Flat",
+            "target_pace": "14:42/km",
+            "split_time": "00:14:42",
+            "cumulative_time": "05:23:22"
+        },
+        {
+            "km": 23,
+            "range": "22.0\u201323.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "0",
+            "type": "Flat",
+            "target_pace": "14:42/km",
+            "split_time": "00:14:42",
+            "cumulative_time": "05:38:04"
+        },
+        {
+            "km": 24,
+            "range": "23.0\u201324.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "-1",
+            "type": "Flat",
+            "target_pace": "14:42/km",
+            "split_time": "00:14:42",
+            "cumulative_time": "05:52:46"
+        },
+        {
+            "km": 25,
+            "range": "24.0\u201325.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "0",
+            "type": "Flat",
+            "target_pace": "14:42/km",
+            "split_time": "00:14:42",
+            "cumulative_time": "06:07:28"
+        },
+        {
+            "km": 26,
+            "range": "25.0\u201326.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "0",
+            "type": "Flat",
+            "target_pace": "14:42/km",
+            "split_time": "00:14:42",
+            "cumulative_time": "06:22:10"
+        },
+        {
+            "km": 27,
+            "range": "26.0\u201327.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "0",
+            "type": "Flat",
+            "target_pace": "14:42/km",
+            "split_time": "00:14:42",
+            "cumulative_time": "06:36:52"
+        },
+        {
+            "km": 28,
+            "range": "27.0\u201328.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "-2",
+            "type": "Flat",
+            "target_pace": "14:42/km",
+            "split_time": "00:14:42",
+            "cumulative_time": "06:51:34"
+        },
+        {
+            "km": 29,
+            "range": "28.0\u201329.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "+3",
+            "type": "Uphill",
+            "target_pace": "14:44/km",
+            "split_time": "00:14:44",
+            "cumulative_time": "07:06:18"
+        },
+        {
+            "km": 30,
+            "range": "29.0\u201330.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "+3",
+            "type": "Uphill",
+            "target_pace": "14:44/km",
+            "split_time": "00:14:44",
+            "cumulative_time": "07:21:02"
+        },
+        {
+            "km": 31,
+            "range": "30.0\u201331.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "+1",
+            "type": "Flat",
+            "target_pace": "14:43/km",
+            "split_time": "00:14:43",
+            "cumulative_time": "07:35:45"
+        },
+        {
+            "km": 32,
+            "range": "31.0\u201332.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "+9",
+            "type": "Uphill",
+            "target_pace": "14:48/km",
+            "split_time": "00:14:48",
+            "cumulative_time": "07:50:32"
+        },
+        {
+            "km": 33,
+            "range": "32.0\u201333.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "0",
+            "type": "Flat",
+            "target_pace": "14:42/km",
+            "split_time": "00:14:42",
+            "cumulative_time": "08:05:14"
+        },
+        {
+            "km": 34,
+            "range": "33.0\u201334.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "-4",
+            "type": "Downhill",
+            "target_pace": "14:41/km",
+            "split_time": "00:14:41",
+            "cumulative_time": "08:19:55"
+        },
+        {
+            "km": 35,
+            "range": "34.0\u201335.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "+1",
+            "type": "Flat",
+            "target_pace": "14:43/km",
+            "split_time": "00:14:43",
+            "cumulative_time": "08:34:38"
+        },
+        {
+            "km": 36,
+            "range": "35.0\u201336.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "-4",
+            "type": "Downhill",
+            "target_pace": "14:41/km",
+            "split_time": "00:14:41",
+            "cumulative_time": "08:49:19"
+        },
+        {
+            "km": 37,
+            "range": "36.0\u201337.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "+7",
+            "type": "Uphill",
+            "target_pace": "14:46/km",
+            "split_time": "00:14:46",
+            "cumulative_time": "09:04:05"
+        },
+        {
+            "km": 38,
+            "range": "37.0\u201338.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "+2",
+            "type": "Flat",
+            "target_pace": "14:43/km",
+            "split_time": "00:14:43",
+            "cumulative_time": "09:18:49"
+        },
+        {
+            "km": 39,
+            "range": "38.0\u201339.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "0",
+            "type": "Flat",
+            "target_pace": "14:42/km",
+            "split_time": "00:14:42",
+            "cumulative_time": "09:33:31"
+        },
+        {
+            "km": 40,
+            "range": "39.0\u201340.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "0",
+            "type": "Flat",
+            "target_pace": "14:42/km",
+            "split_time": "00:14:42",
+            "cumulative_time": "09:48:13"
+        },
+        {
+            "km": 41,
+            "range": "40.0\u201341.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "-1",
+            "type": "Flat",
+            "target_pace": "14:42/km",
+            "split_time": "00:14:42",
+            "cumulative_time": "10:02:55"
+        },
+        {
+            "km": 42,
+            "range": "41.0\u201342.0 km",
+            "distance_km": "1.000",
+            "elevation_m": "+1",
+            "type": "Flat",
+            "target_pace": "14:43/km",
+            "split_time": "00:14:43",
+            "cumulative_time": "10:17:38"
+        },
+        {
+            "km": 43,
+            "range": "42.0\u201342.3 km",
+            "distance_km": "0.291",
+            "elevation_m": "+7",
+            "type": "Uphill",
+            "target_pace": "14:46/km",
+            "split_time": "00:04:18",
+            "cumulative_time": "10:21:56"
+        }
+    ]
+}

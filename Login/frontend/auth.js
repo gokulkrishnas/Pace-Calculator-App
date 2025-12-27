@@ -1,0 +1,252 @@
+/* =======================================
+   CONFIG
+========================================== */
+// const API_BASE = "http://localhost:5000";
+
+// new – nginx will forward /api to login-backend
+const API_BASE = "/api";
+
+
+/* =======================================
+   COOKIE HELPERS (for PHP microservice)
+========================================== */
+function setCookie(name, value, days) {
+    let expires = "";
+    if (days) {
+        const d = new Date();
+        d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
+        expires = "; expires=" + d.toUTCString();
+    }
+    document.cookie = name + "=" + value + expires + "; path=/";
+}
+
+function deleteCookie(name) {
+    document.cookie = name + "=; Max-Age=0; path=/";
+}
+
+/* =======================================
+   MAIN ENTRY — On Page Load
+========================================== */
+document.addEventListener("DOMContentLoaded", () => {
+    setupSignupHandler();
+    setupLoginHandler();
+    checkAuthStatus();
+});
+
+/* =======================================
+   SIGNUP HANDLER
+========================================== */
+function setupSignupHandler() {
+    const signupForm = document.getElementById("signupForm");
+    if (!signupForm) return;
+
+    signupForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const payload = {
+            first_name: document.getElementById("firstName").value.trim(),
+            last_name: document.getElementById("lastName").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            password: document.getElementById("password").value.trim(),
+            mobile: document.getElementById("mobile").value.trim() || null,
+            gender: document.getElementById("gender").value || null,
+            dob: document.getElementById("dob").value || null
+        };
+
+        try {
+            const res = await fetch(`${API_BASE}/signup`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await res.json();
+
+            if (!data.success) {
+                alert(data.message || "Signup failed.");
+                return;
+            }
+
+            alert("Account created successfully! Redirecting to login...");
+            window.location.href = "login.html";
+
+        } catch (err) {
+            console.error("Signup error:", err);
+            alert("Signup failed: could not reach server.");
+        }
+    });
+}
+
+/* =======================================
+   LOGIN HANDLER
+========================================== */
+function setupLoginHandler() {
+    const loginForm = document.getElementById("loginForm");
+    if (!loginForm) return;
+
+    loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value.trim();
+
+        try {
+            const res = await fetch(`${API_BASE}/login`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, password })
+            });
+
+            const data = await res.json();
+
+            if (!data.success) {
+                alert(data.message || "Invalid login.");
+                return;
+            }
+
+            // Save the JWT token (for Python /me endpoint)
+            localStorage.setItem("jwt_token", data.access_token);
+
+            // Save user in localStorage (handy for JS)
+            if (data.user) {
+                localStorage.setItem("eiss_user", JSON.stringify(data.user));
+                // Also store a cookie for the PHP microservice
+                setCookie("eiss_user", encodeURIComponent(JSON.stringify(data.user)), 7);
+            }
+
+            alert("Login successful!");
+            window.location.href = "index.html";
+
+        } catch (err) {
+            console.error("Login error:", err);
+            alert("Login failed: could not reach server.");
+        }
+    });
+}
+
+/* =======================================
+   CHECK AUTH STATUS — Update Navbar
+========================================== */
+async function checkAuthStatus() {
+    const token = localStorage.getItem("jwt_token");
+
+    if (!token) {
+        showLoggedOutUI();
+        return;
+    }
+
+    try {
+        const res = await fetch(`${API_BASE}/me`, {
+            headers: { "Authorization": `Bearer ${token}` }
+        });
+
+        const data = await res.json();
+
+        if (!data.success) {
+            showLoggedOutUI();
+            return;
+        }
+
+        // Keep cookie in sync in case user details changed
+        if (data.user) {
+            localStorage.setItem("eiss_user", JSON.stringify(data.user));
+            setCookie("eiss_user", encodeURIComponent(JSON.stringify(data.user)), 7);
+        }
+
+        showLoggedInUI(data.user);
+
+    } catch (err) {
+        console.error("Auth check failed:", err);
+        showLoggedOutUI();
+    }
+}
+
+/* =======================================
+   UPDATE NAVBAR UI — Logged In
+========================================== */
+function showLoggedInUI(user) {
+  const nav = document.querySelector(".navbar .d-flex.gap-2");
+  if (!nav) return;
+
+  const isAdmin = user.role && user.role.toLowerCase() === "admin";
+
+  // --- Name / Admin area ---
+  let nameBlock = "";
+
+  if (isAdmin) {
+    // Dropdown only for admin; full-size button (no btn-sm)
+    nameBlock = `
+      <div class="dropdown me-2">
+        <button class="btn btn-outline-light dropdown-toggle" type="button"
+                id="adminMenu"
+                data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="bi bi-person-circle me-1"></i>
+          ${user.first_name?.toUpperCase() || ""} ${user.last_name?.toUpperCase() || ""}
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminMenu">
+          <li>
+            <a class="dropdown-item" href="/pace/admin/import_events.php">
+              Import Events
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="/pace/admin/gpx_upload.php">
+              Parse GPX
+            </a>
+          </li>
+        </ul>
+      </div>
+    `;
+  } else {
+    // Normal user: just the name text (same as before)
+    nameBlock = `
+      <span class="text-light me-2">
+        <i class="bi bi-person-circle"></i>
+        ${user.first_name?.toUpperCase() || ""} ${user.last_name?.toUpperCase() || ""}
+      </span>
+    `;
+  }
+
+  // --- Keep My Details & Logout exactly as earlier (full-size buttons) ---
+  nav.innerHTML = `
+    ${nameBlock}
+    <a class="btn btn-outline-light" href="/profile.html">My Details</a>
+    <button class="btn btn-brand" onclick="logout()">Logout</button>
+  `;
+}
+
+
+
+/* =======================================
+   UPDATE NAVBAR UI — Logged Out
+========================================== */
+function showLoggedOutUI() {
+    const nav = document.querySelector(".navbar .d-flex.gap-2");
+    if (!nav) return;
+
+    // Clear any saved auth info
+    localStorage.removeItem("eiss_user");
+    deleteCookie("eiss_user");
+
+    nav.innerHTML = `
+        <a class="btn btn-outline-light" href="login.html">Login</a>
+        <a class="btn btn-brand" href="signup.html">Sign Up</a>
+    `;
+}
+
+/* =======================================
+   LOGOUT
+========================================== */
+function logout() {
+    localStorage.removeItem("jwt_token");
+    localStorage.removeItem("eiss_user");
+    deleteCookie("eiss_user");
+
+    // Always redirect to login frontend home
+    window.location.href = "/";
+}
+
+function deleteCookie(name) {
+    document.cookie = `${name}=; Max-Age=0; path=/; SameSite=Lax`;
+}
+

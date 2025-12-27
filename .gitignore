@@ -1,0 +1,8 @@
+# Ignore uploaded GPX files
+Pace_Calculator/uploads/gpx/*
+# Environment files
+.env
+Login/backend/.env
+
+# Docker leftovers
+*.log

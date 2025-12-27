@@ -1,0 +1,1249 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EISC Pace Calculator - Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/styles.css" rel="stylesheet">
+  <link href="header.html">
+</head>
+
+<body class="bg-body text-body">
+  <div class="bg-glow"></div>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark border-bottom border-secondary bg-nav-opaque">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+          <i class="bi bi-runner me-2" aria-hidden="true"></i>
+          <span><span class="text-brand">EISS</span> Pace Calculator</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"
+          aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMain">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="my-events.html">Events</a></li>
+            <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+            <li class="nav-item"><a class="nav-link" href="training.html">Training</a></li>
+          </ul>
+
+          <div class="d-flex gap-2">
+            <a class="btn btn-outline-light" href="login.html" aria-label="Login">Login</a>
+            <a class="btn btn-brand" href="signup.html" aria-label="Sign up">Sign Up</a>
+          </div>
+
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Banner Section -->
+  <section class="hero-banner"
+    style="position: relative; background-image: url('assets/hero-image.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; min-height: 100vh; overflow: hidden;">
+
+    <!-- Add overlay div -->
+    <div
+      style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.646); z-index: 0;">
+    </div>
+
+    <div class="container hero-content">
+      <div class="text-center">
+        <i class="bi bi-lightning-charge-fill hero-icon-large"></i>
+        <h1 class="hero-title">
+          Elevation-Intelligent<br>Race Pacing
+        </h1>
+        <p class="hero-subtitle">
+          Transform your race strategy with AI-powered, elevation-adjusted pace planning for the world's top marathons.
+          Get personalized km-by-km guidance tailored to your fitness level.
+        </p>
+
+        <!-- Feature Pills -->
+        <div class="feature-pills">
+          <div class="feature-pill">
+            <i class="bi bi-graph-up"></i>
+            Elevation Analysis
+          </div>
+          <div class="feature-pill">
+            <i class="bi bi-speedometer2"></i>
+            Smart Pacing
+          </div>
+          <div class="feature-pill">
+            <i class="bi bi-pin-map-fill"></i>
+            30+ Global Events
+          </div>
+          <div class="feature-pill">
+            <i class="bi bi-trophy-fill"></i>
+            PR Optimized
+          </div>
+        </div>
+
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <a class="btn btn-brand btn-lg px-5" href="signup.html">
+            <i class="bi bi-rocket-takeoff me-2"></i>Get Started Free
+          </a>
+          <a class="btn btn-outline-light btn-lg px-5" href="#events-section">
+            <i class="bi bi-collection me-2"></i>Browse Events
+          </a>
+        </div>
+
+        <div class="scroll-indicator mt-4">
+          <i class="bi bi-chevron-down"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="py-4">
+    <!-- Stats Section -->
+      <!-- Stats Section with Video Background -->
+      <section class="stats-video-section">
+        <!-- Add video element -->
+        <video autoplay muted loop playsinline class="stats-bg-video">
+          <source src="assets/runner-video.mp4" type="video/mp4">
+        </video>
+
+        <!-- Add overlay for text readability -->
+        <div class="stats-video-overlay"></div>
+
+        <!-- Centered stats content -->
+        <div class="stats-content-wrapper">
+          <div class="container">
+            <div class="stats-section">
+              <div class="row">
+                <div class="col-6 col-md-3">
+                  <div class="stat-item">
+                    <span class="stat-number">30+</span>
+                    <span class="stat-label">World Marathons</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="stat-item">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Race Distances</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Elevation Aware</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="stat-item">
+                    <span class="stat-number">AI</span>
+                    <span class="stat-label">Powered Insights</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Additional suggested content -->
+              <div class="stats-cta-section">
+                <h3 class="stats-tagline">Trusted by Runners Worldwide</h3>
+                <p class="stats-description">Join thousands of athletes who've achieved their personal best with
+                  elevation-intelligent pacing</p>
+                <div class="stats-badges">
+                  <div class="trust-badge">
+                    <i class="bi bi-shield-check"></i>
+                    <span>Race Verified</span>
+                  </div>
+                  <div class="trust-badge">
+                    <i class="bi bi-award"></i>
+                    <span>Expert Approved</span>
+                  </div>
+                  <div class="trust-badge">
+                    <i class="bi bi-graph-up-arrow"></i>
+                    <span>Performance Proven</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    <section class="container mb-5"></section>
+      <!-- Events Section -->
+      <section class="container" id="events-section">
+        <!-- Section Header -->
+        <div class="section-header">
+          <h2 class="section-title-main">
+            <i class="bi bi-globe-americas me-2"></i>
+            Featured Marathon Events
+          </h2>
+          <p class="section-subtitle">
+            Select from the world's most prestigious marathons and get your personalized elevation-adjusted pacing
+            strategy
+          </p>
+        </div>
+
+        <!-- Search/Filter Section -->
+        <div class="filter-section">
+          <div class="search-wrapper">
+            <i class="bi bi-search search-icon"></i>
+            <input type="text" class="form-control search-input" placeholder="Search marathons by city or country...">
+          </div>
+        </div>
+
+        <!-- Original Header with CTA -->
+        <div class="row mb-4 align-items-center">
+          <div class="col">
+            <h1 class="display-6 fw-bold text-center text-md-start">
+              <span class="text-brand">EISC</span> Pace Calculator
+            </h1>
+            <p class="text-secondary mb-0">Elevation‑Intelligent Race Pacing. Pick an event to generate your km‑by‑km
+              plan.</p>
+          </div>
+          <div class="col-auto d-none d-md-block">
+            <a class="btn btn-outline-light" href="signup.html"><i class="bi bi-person-plus me-2"></i>Create account</a>
+          </div>
+        </div>
+
+        <!-- Event Cards Grid -->
+        <div class="row g-3">
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Tokyo Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Tokyo, Japan
+                    </div>
+                  </div>
+                  <span class="badge index-badge">01</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>02 Mar 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Tokyo Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Boston Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Boston, USA
+                    </div>
+                  </div>
+                  <span class="badge index-badge">02</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>21 Apr 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Boston Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">London Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>London, UK
+                    </div>
+                  </div>
+                  <span class="badge index-badge">03</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>27 Apr 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for London Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Berlin Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Berlin, Germany
+                    </div>
+                  </div>
+                  <span class="badge index-badge">04</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>28 Sep 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Berlin Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Chicago Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Chicago, USA
+                    </div>
+                  </div>
+                  <span class="badge index-badge">05</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>12 Oct 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Chicago Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">New York City Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>New York, USA
+                    </div>
+                  </div>
+                  <span class="badge index-badge">06</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>02 Nov 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100"
+                    aria-label="Calculate pace for New York City Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Sydney Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Sydney, Australia
+                    </div>
+                  </div>
+                  <span class="badge index-badge">07</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>31 Aug 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Sydney Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Paris Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Paris, France
+                    </div>
+                  </div>
+                  <span class="badge index-badge">08</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>13 Apr 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Paris Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Valencia Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Valencia, Spain
+                    </div>
+                  </div>
+                  <span class="badge index-badge">09</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>07 Dec 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Valencia Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Amsterdam Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Amsterdam, Netherlands
+                    </div>
+                  </div>
+                  <span class="badge index-badge">10</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>19 Oct 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Amsterdam Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Rotterdam Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Rotterdam, Netherlands
+                    </div>
+                  </div>
+                  <span class="badge index-badge">11</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>13 Apr 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Rotterdam Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Athens Authentic Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Athens, Greece
+                    </div>
+                  </div>
+                  <span class="badge index-badge">12</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>09 Nov 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100"
+                    aria-label="Calculate pace for Athens Authentic Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Barcelona Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Barcelona, Spain
+                    </div>
+                  </div>
+                  <span class="badge index-badge">13</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>16 Mar 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Barcelona Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Rome Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Rome, Italy
+                    </div>
+                  </div>
+                  <span class="badge index-badge">14</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>30 Mar 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Rome Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Vienna City Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Vienna, Austria
+                    </div>
+                  </div>
+                  <span class="badge index-badge">15</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>06 Apr 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Vienna City Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Prague Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Prague, Czechia
+                    </div>
+                  </div>
+                  <span class="badge index-badge">16</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>04 May 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Prague Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Hamburg Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Hamburg, Germany
+                    </div>
+                  </div>
+                  <span class="badge index-badge">17</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>27 Apr 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Hamburg Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Copenhagen Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Copenhagen, Denmark
+                    </div>
+                  </div>
+                  <span class="badge index-badge">18</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>18 May 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Copenhagen Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Stockholm Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Stockholm, Sweden
+                    </div>
+                  </div>
+                  <span class="badge index-badge">19</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>31 May 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Stockholm Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Reykjavik Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Reykjavik, Iceland
+                    </div>
+                  </div>
+                  <span class="badge index-badge">20</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>23 Aug 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Reykjavik Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Dublin Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Dublin, Ireland
+                    </div>
+                  </div>
+                  <span class="badge index-badge">21</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>26 Oct 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Dublin Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Edinburgh Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Edinburgh, UK
+                    </div>
+                  </div>
+                  <span class="badge index-badge">22</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>25 May 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Edinburgh Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Zurich Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Zurich, Switzerland
+                    </div>
+                  </div>
+                  <span class="badge index-badge">23</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>13 Apr 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Zurich Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Lisbon Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Lisbon, Portugal
+                    </div>
+                  </div>
+                  <span class="badge index-badge">24</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>12 Oct 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Lisbon Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Istanbul Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Istanbul, Türkiye
+                    </div>
+                  </div>
+                  <span class="badge index-badge">25</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>09 Nov 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Istanbul Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Dubai Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Dubai, UAE
+                    </div>
+                  </div>
+                  <span class="badge index-badge">26</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>12 Jan 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Dubai Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Singapore Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Singapore
+                    </div>
+                  </div>
+                  <span class="badge index-badge">27</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>07 Dec 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Singapore Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Seoul Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Seoul, South Korea
+                    </div>
+                  </div>
+                  <span class="badge index-badge">28</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>16 Mar 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Seoul Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Hong Kong Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Hong Kong SAR
+                    </div>
+                  </div>
+                  <span class="badge index-badge">29</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>09 Feb 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Hong Kong Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="card h-100 bg-card border-secondary-subtle shadow-eisc">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-3">
+                  <div class="card-title-wrapper">
+                    <h5 class="card-title text-light mb-1">Mumbai Marathon</h5>
+                    <div class="text-secondary small">
+                      <i class="bi bi-geo-alt-fill location-icon me-1"></i>Mumbai, India
+                    </div>
+                  </div>
+                  <span class="badge index-badge">30</span>
+                </div>
+                <div class="mt-3 d-flex align-items-center text-secondary">
+                  <i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>
+                  <span>19 Jan 2025</span>
+                </div>
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+                  <span class="chip">42K</span>
+                  <span class="chip">21K</span>
+                  <span class="chip">10K</span>
+                  <span class="chip">5K</span>
+                </div>
+                <div class="mt-auto pt-3">
+                  <a href="login.html" class="btn btn-brand w-100" aria-label="Calculate pace for Mumbai Marathon">
+                    <i class="bi bi-calculator me-2"></i>Calculate Pace
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+  </main>
+
+  <footer class="border-top border-secondary py-4 bg-nav-opaque">
+    <div class="container small text-secondary d-flex flex-wrap justify-content-between align-items-center">
+      <div>&copy; 2025 EISC Pace Calculator – Elevation‑Intelligent Race Pacing</div>
+      <div class="d-flex gap-3">
+        <a class="link-secondary" href="#">Privacy</a>
+        <a class="link-secondary" href="#">Terms</a>
+        <a class="link-secondary" href="#">Support</a>
+      </div>
+    </div>
+  </footer>
+<!-- EISC AI Chatbot -->
+<div id="chatbot-container">
+  <button id="chatbot-toggle" class="chatbot-btn">
+    <i class="bi bi-lightning-charge-fill"></i>
+  </button>
+
+  <div id="chatbot-window" class="chatbot-window shadow-eisc">
+    <div class="chatbot-header">
+      <i class="bi bi-lightning-charge-fill me-2 text-brand"></i>
+      EISC AI Assistant
+      <button class="chatbot-close"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="chatbot-messages" id="chatbot-messages">
+      <div class="bot-message">⚡ Hi! I'm your EISC AI Assistant. Ask me about pacing, marathons, or elevation planning.</div>
+    </div>
+    <div class="chatbot-input-area">
+      <input type="text" id="chatbot-input" placeholder="Ask something..." />
+      <button id="chatbot-send"><i class="bi bi-send-fill"></i></button>
+    </div>
+  </div>
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Simple search functionality
+    document.querySelector('.search-input')?.addEventListener('input', function (e) {
+      const searchTerm = e.target.value.toLowerCase();
+      const cards = document.querySelectorAll('.card');
+
+      cards.forEach(card => {
+        const title = card.querySelector('.card-title').textContent.toLowerCase();
+        const location = card.querySelector('.text-secondary.small').textContent.toLowerCase();
+
+        if (title.includes(searchTerm) || location.includes(searchTerm)) {
+          card.closest('.col-12').style.display = '';
+        } else {
+          card.closest('.col-12').style.display = 'none';
+        }
+      });
+    });
+  const toggleBtn = document.getElementById('chatbot-toggle');
+  const chatbotWindow = document.getElementById('chatbot-window');
+  const closeBtn = document.querySelector('.chatbot-close');
+  const sendBtn = document.getElementById('chatbot-send');
+  const input = document.getElementById('chatbot-input');
+  const messages = document.getElementById('chatbot-messages');
+
+  toggleBtn.addEventListener('click', () => {
+    chatbotWindow.style.display = 'block';
+    toggleBtn.style.display = 'none';
+  });
+
+  closeBtn.addEventListener('click', () => {
+    chatbotWindow.style.display = 'none';
+    toggleBtn.style.display = 'block';
+  });
+
+  sendBtn.addEventListener('click', sendMessage);
+  input.addEventListener('keypress', e => {
+    if (e.key === 'Enter') sendMessage();
+  });
+
+  function sendMessage() {
+    const text = input.value.trim();
+    if (!text) return;
+    addMessage(text, 'user');
+    input.value = '';
+    
+    setTimeout(() => {
+      const reply = generateBotReply(text);
+      addMessage(reply, 'bot');
+    }, 600);
+  }
+
+  function addMessage(msg, sender) {
+    const div = document.createElement('div');
+    div.classList.add(`${sender}-message`);
+    div.textContent = msg;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function generateBotReply(inputText) {
+    inputText = inputText.toLowerCase();
+    if (inputText.includes('pace')) return "Your pace depends on your distance and elevation. Try using the pace calculator!";
+    if (inputText.includes('marathon')) return "We currently feature over 30 marathons — check them out in the events section!";
+    if (inputText.includes('ai')) return "Yes! EISC uses AI to adapt pacing to terrain and elevation for smarter running strategies.";
+    return "I'm here to help you with pacing, events, or AI insights — what would you like to know?";
+  }
+  </script>
+</body>
+
+</html>
