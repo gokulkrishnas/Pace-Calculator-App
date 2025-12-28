@@ -69,5 +69,5 @@ This project is developed collaboratively as part of a university group project.
 
 ---
 
-## 📄 License
+## License
 This project is intended for **educational purposes only**.
