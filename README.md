@@ -1,12 +1,12 @@
 # EISS Pace Calculator Platform
 
-## 📌 Project Overview
+## Project Overview
 This repository contains a **microservices-based web platform** developed as part of a university group project.
 The platform helps runners plan races and training using elevation-aware pacing, AI assistance, and personalized insights.
 
 ---
 
-## 🎯 Key Features
+## Key Features
 - Elevation-intelligent race pace calculation  
 - Secure user authentication (login & signup)  
 - AI-powered chatbot for running and training queries  
@@ -15,7 +15,7 @@ The platform helps runners plan races and training using elevation-aware pacing,
 
 ---
 
-## 🧩 Microservices Architecture
+## Microservices Architecture
 The system follows a **containerized microservices architecture**, where each service is independently developed and deployed.
 
 ### Core Microservices
@@ -30,7 +30,7 @@ Each microservice communicates via REST APIs and runs in its own Docker containe
 
 ---
 
-## 🐳 Containerization & Infrastructure
+## Containerization & Infrastructure
 - All microservices are **containerized using Docker**
 - Services are orchestrated using **Docker Compose**
 - A centralized **AWS RDS database** is used for persistent data storage
@@ -38,7 +38,7 @@ Each microservice communicates via REST APIs and runs in its own Docker containe
 
 ---
 
-## 🛠️ Tech Stack (High-Level)
+## Tech Stack (High-Level)
 - **Frontend:** HTML, CSS, JavaScript, Bootstrap  
 - **Backend:** Python (Flask-based microservices)  
 - **Containerization:** Docker, Docker Compose  
@@ -47,7 +47,7 @@ Each microservice communicates via REST APIs and runs in its own Docker containe
 
 ---
 
-## ▶️ Running the Project (Basic)
+## Running the Project (Basic)
 Detailed setup instructions will be added later.
 
 General steps:
@@ -58,13 +58,13 @@ General steps:
 
 ---
 
-## 📅 Project Status
-🚧 **In Development**  
+## Project Status
+**In Development**  
 Further documentation, screenshots, and deployment details will be added.
 
 ---
 
-## 👥 Team
+## Team
 This project is developed collaboratively as part of a university group project.
 
 ---
