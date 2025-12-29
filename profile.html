@@ -1,0 +1,1393 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> My Profile Dashboard - EISS Pace Calculator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/styles.css" rel="stylesheet">
+  <style>
+    /* Profile Dashboard Custom Styles */
+    .profile-avatar-section {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .profile-avatar-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    .profile-avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      border: 3px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 30px rgba(0, 217, 255, 0.2);
+    }
+
+    .profile-avatar:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px rgba(0, 217, 255, 0.3);
+    }
+
+    .avatar-edit-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: var(--brand);
+      color: #000;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      border: 2px solid #000;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.3s ease;
+    }
+
+    .avatar-edit-badge:hover {
+      transform: scale(1.1);
+      background: var(--brand-2);
+    }
+
+    /* Avatar Options Modal */
+    .avatar-options-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      backdrop-filter: blur(5px);
+    }
+
+    .avatar-options-modal.show {
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .avatar-options-content {
+      background: rgba(13, 13, 13, 0.95);
+      border: 1px solid rgba(0, 217, 255, 0.3);
+      border-radius: 16px;
+      padding: 2rem;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .avatar-options-title {
+      color: var(--brand);
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .avatar-options-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .avatar-option-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .avatar-option-btn:hover {
+      background: rgba(0, 217, 255, 0.1);
+      border-color: var(--brand);
+      transform: translateY(-2px);
+    }
+
+    .avatar-option-btn.upload {
+      background: rgba(0, 217, 255, 0.15);
+      border-color: var(--brand);
+    }
+
+    .avatar-option-btn.remove {
+      background: rgba(255, 107, 107, 0.1);
+      border-color: #ff6b6b;
+      color: #ff6b6b;
+    }
+
+    .avatar-option-btn.remove:hover {
+      background: rgba(255, 107, 107, 0.2);
+    }
+
+    .avatar-option-btn i {
+      font-size: 1.2rem;
+    }
+
+    .avatar-options-cancel {
+      color: rgba(255, 255, 255, 0.5);
+      background: none;
+      border: none;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
+    }
+
+    .avatar-options-cancel:hover {
+      color: #ffffff;
+    }
+
+    .stat-card-profile {
+      background: rgba(26, 29, 46, 0.6);
+      border: 1px solid rgba(0, 217, 255, 0.2);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card-profile::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--brand), var(--brand-2));
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .stat-card-profile:hover::before {
+      transform: scaleX(1);
+    }
+
+    .stat-card-profile:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 217, 255, 0.15);
+      border-color: var(--brand);
+    }
+
+    .stat-number-profile {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label-profile {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* Greeting in Profile Header */
+    .profile-header-greeting {
+      font-size: 1.1rem;
+      color: var(--brand);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      animation: fadeIn 1s ease-out;
+    }
+
+    .profile-header-greeting i {
+      font-size: 1.2rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Right-aligned greeting */
+    .text-end .profile-header-greeting {
+      text-align: right;
+      justify-content: flex-end;
+    }
+
+    .text-end .profile-header-greeting i {
+      order: 2;
+      margin-left: 0.5rem;
+      margin-right: 0;
+    }
+
+    /* Tabs Styling */
+    .profile-tabs {
+      border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+      margin-bottom: 2rem;
+    }
+
+    .profile-tab-btn {
+      padding: 1rem 2rem;
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.6);
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .profile-tab-btn:hover {
+      color: var(--brand);
+    }
+
+    .profile-tab-btn.active {
+      color: var(--brand);
+    }
+
+    .profile-tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--brand), var(--brand-2));
+      border-radius: 3px 3px 0 0;
+    }
+
+    .tab-pane {
+      display: none;
+      animation: fadeInUp 0.5s ease-out;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    /* Race History Table */
+    .table-race-profile {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .table-race-profile th {
+      background: rgba(26, 29, 46, 0.8);
+      color: var(--brand);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      padding: 1rem;
+      border-bottom: 2px solid rgba(0, 217, 255, 0.3);
+    }
+
+    .table-race-profile td {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .table-race-profile tbody tr {
+      transition: all 0.3s ease;
+    }
+
+    .table-race-profile tbody tr:hover {
+      background: rgba(0, 217, 255, 0.05);
+      transform: translateX(5px);
+    }
+
+    .pace-best {
+      color: #ffd700;
+      font-weight: 700;
+    }
+
+    /* Achievements Grid - ALL LOCKED */
+    .achievement-card-profile {
+      background: rgba(26, 29, 46, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      opacity: 0.7;
+      filter: grayscale(80%);
+    }
+
+    .achievement-card-profile::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #666, #999);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .achievement-card-profile:hover::before {
+      transform: scaleX(1);
+    }
+
+    .achievement-card-profile:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      border-color: rgba(255, 255, 255, 0.2);
+      opacity: 0.9;
+    }
+
+    .achievement-icon-profile {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      display: block;
+      opacity: 0.6;
+    }
+
+    .achievement-title-profile {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .achievement-desc-profile {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.4);
+      line-height: 1.4;
+    }
+
+    .achievement-locked {
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Edit Form */
+    .profile-form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .profile-form-label {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .profile-form-input {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+
+    .profile-form-input:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .country-select-wrapper {
+      position: relative;
+    }
+
+    .country-dropdown-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .country-dropdown-btn:hover {
+      border-color: rgba(0, 217, 255, 0.3);
+    }
+
+    .country-dropdown-list {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      max-height: 300px;
+      overflow-y: auto;
+      background: rgba(13, 13, 13, 0.95);
+      border: 1px solid rgba(0, 217, 255, 0.3);
+      border-radius: 10px;
+      margin-top: 5px;
+      z-index: 1000;
+      display: none;
+      backdrop-filter: blur(10px);
+    }
+
+    .country-dropdown-list.show {
+      display: block;
+      animation: fadeInUp 0.3s ease-out;
+    }
+
+    .country-item {
+      padding: 0.8rem 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .country-item:hover {
+      background: rgba(0, 217, 255, 0.1);
+      color: var(--brand);
+    }
+
+    .country-item:last-child {
+      border-bottom: none;
+    }
+
+    /* No Data States */
+    .no-data-message {
+      text-align: center;
+      padding: 3rem;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .no-data-message i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    /* Toast Notification */
+    .custom-toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: rgba(0, 217, 255, 0.9);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 9999;
+      animation: slideIn 0.3s ease;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(100px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .stat-number-profile {
+        font-size: 2rem;
+      }
+
+      .profile-tab-btn {
+        padding: 0.8rem 1.2rem;
+        font-size: 0.9rem;
+      }
+
+      .achievement-card-profile {
+        padding: 1.5rem 1rem;
+      }
+
+      .achievement-icon-profile {
+        font-size: 2.5rem;
+      }
+      
+      .profile-avatar {
+        width: 120px;
+        height: 120px;
+        font-size: 3rem;
+      }
+      
+      .avatar-options-content {
+        padding: 1.5rem;
+        margin: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-body text-body">
+  <div class="bg-glow"></div>
+
+  <!-- Avatar Options Modal -->
+  <div class="avatar-options-modal" id="avatar-options-modal">
+    <div class="avatar-options-content">
+      <h3 class="avatar-options-title">Profile Picture</h3>
+      <div class="avatar-options-buttons">
+        <button class="avatar-option-btn upload" onclick="openFilePicker()">
+          <i class="bi bi-camera-fill"></i>
+          <span id="upload-option-text">Upload New Photo</span>
+        </button>
+        <button class="avatar-option-btn remove" onclick="removeAvatar()" id="remove-option-btn">
+          <i class="bi bi-trash-fill"></i>
+          <span>Remove Current Photo</span>
+        </button>
+      </div>
+      <button class="avatar-options-cancel" onclick="closeAvatarOptions()">
+        Cancel
+      </button>
+    </div>
+  </div>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark border-bottom border-secondary bg-nav-opaque">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+          <i class="bi bi-runner me-2" aria-hidden="true"></i>
+          <span><span class="text-brand">EISS</span> Pace Calculator</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"
+          aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMain">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class='nav-item'><a class='nav-link' href='my-events.html'>My Events</a></li>
+            <li class='nav-item'><a class='nav-link active' href='profile.html'>Profile</a></li>
+            <li class="nav-item"><a class="nav-link" href="training.html">Training</a></li>
+          </ul>
+
+          <ul class="navbar-nav ms-auto">
+            <!-- User Dropdown -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userMenu" role="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-person-circle me-2"></i> <span id="nav-user-name">Account</span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person-badge me-2"></i>Profile Dashboard</a></li>
+                <li><a class="dropdown-item" href="my-events.html"><i class="bi bi-calendar-event me-2"></i>My Events</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#" id="logout-btn"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="py-4">
+    <section class="container" aria-labelledby="profileTitle">
+      <!-- Header Section with Greeting -->
+      <div class="row mb-4 align-items-center">
+        <div class="col">
+          <h1 id="profileTitle" class="h3 text-brand"><i class="bi bi-person-badge me-2"></i>My Profile Dashboard</h1>
+          <p class="text-secondary">Manage your account, track your progress, and view your achievements</p>
+        </div>
+        <div class="col-auto">
+          <div class="profile-header-greeting text-end" id="profile-greeting">
+            <i class="bi bi-sun"></i> Good Morning!
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Overview Card -->
+      <div class="card bg-card border-secondary-subtle shadow-eisc mb-4">
+        <div class="card-body p-4">
+          <div class="row align-items-center">
+            <div class="col-md-3 text-center mb-4 mb-md-0">
+              <!-- Profile Picture Section - CLEAN DESIGN -->
+              <div class="profile-avatar-section">
+                <div class="profile-avatar-wrapper">
+                  <!-- Click anywhere on avatar to open options -->
+                  <div class="profile-avatar" id="profile-avatar" onclick="openAvatarOptions()">
+                    <!-- Avatar content updated by JavaScript -->
+                  </div>
+                  <!-- Camera badge for visual hint -->
+                  <div class="avatar-edit-badge" onclick="openAvatarOptions()" title="Change Photo">
+                    <i class="bi bi-camera-fill"></i>
+                  </div>
+                </div>
+                
+                <!-- Hidden file input -->
+                <input type="file" id="avatar-input" accept="image/*" style="display:none" onchange="handleAvatarUpload(event)">
+                
+                <!-- NO BUTTONS BELOW AVATAR - Clean design -->
+              </div>
+              
+              <h3 class="h5 mt-3 mb-1" id="profile-fullname">Loading...</h3>
+              <p class="text-secondary small" id="profile-email">Loading...</p>
+            </div>
+            
+            <div class="col-md-9">
+              <div class="row g-3">
+                <div class="col-6 col-md-3">
+                  <div class="stat-card-profile">
+                    <span class="stat-number-profile" id="stat-total-races">0</span>
+                    <span class="stat-label-profile">Total Races</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="stat-card-profile">
+                    <span class="stat-number-profile text-warning" id="stat-best-pace">--:--</span>
+                    <span class="stat-label-profile">Best Pace</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="stat-card-profile">
+                    <span class="stat-number-profile text-success" id="stat-avg-pace">--:--</span>
+                    <span class="stat-label-profile">Avg Pace</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="stat-card-profile">
+                    <span class="stat-number-profile" id="stat-achievements">0</span>
+                    <span class="stat-label-profile">Achievements</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4">
+                <button class="btn btn-brand me-2" onclick="switchTab('edit')">
+                  <i class="bi bi-pencil-square me-2"></i>Edit Profile
+                </button>
+                <button class="btn btn-outline-light" onclick="switchTab('history')">
+                  <i class="bi bi-clock-history me-2"></i>View History
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs Navigation -->
+      <div class="profile-tabs">
+        <button class="profile-tab-btn active" onclick="switchTab('overview')">
+          <i class="bi bi-person me-2"></i>Overview
+        </button>
+        <button class="profile-tab-btn" onclick="switchTab('history')">
+          <i class="bi bi-clock-history me-2"></i>Race History
+        </button>
+        <button class="profile-tab-btn" onclick="switchTab('achievements')">
+          <i class="bi bi-trophy me-2"></i>Achievements
+        </button>
+        <button class="profile-tab-btn" onclick="switchTab('edit')">
+          <i class="bi bi-pencil-square me-2"></i>Edit Profile
+        </button>
+      </div>
+
+      <!-- Tab Content -->
+      <div class="tab-content">
+
+        <!-- Overview Tab -->
+        <div class="tab-pane active" id="tab-overview">
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="card bg-card border-secondary-subtle shadow-eisc h-100">
+                <div class="card-body p-4">
+                  <h3 class="h5 mb-3"><i class="bi bi-person-badge me-2"></i>Personal Information</h3>
+                  <dl class="row mb-0">
+                    <dt class="col-sm-4 text-secondary">Full Name</dt>
+                    <dd class="col-sm-8" id="overview-fullname">-</dd>
+                    <dt class="col-sm-4 text-secondary">Email</dt>
+                    <dd class="col-sm-8" id="overview-email">-</dd>
+                    <dt class="col-sm-4 text-secondary">Mobile</dt>
+                    <dd class="col-sm-8" id="overview-mobile">-</dd>
+                    <dt class="col-sm-4 text-secondary">Gender</dt>
+                    <dd class="col-sm-8" id="overview-gender">-</dd>
+                    <dt class="col-sm-4 text-secondary">Date of Birth</dt>
+                    <dd class="col-sm-8" id="overview-dob">-</dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="card bg-card border-secondary-subtle shadow-eisc h-100">
+                <div class="card-body p-4">
+                  <h3 class="h5 mb-3"><i class="bi bi-lightning-charge me-2"></i>Quick Actions</h3>
+                  <div class="d-grid gap-2">
+                    <a class="btn btn-brand" href="my-events.html">
+                      <i class="bi bi-calendar-event me-2"></i>View My Events
+                    </a>
+                    <a class="btn btn-outline-light" href="index.html">
+                      <i class="bi bi-flag me-2"></i>Find a Marathon
+                    </a>
+                    <button class="btn btn-outline-light" onclick="switchTab('achievements')">
+                      <i class="bi bi-trophy me-2"></i>View Achievements
+                    </button>
+                  </div>
+                  <div class="mt-4 pt-3 border-top border-secondary">
+                    <h4 class="h6 mb-2 text-secondary">Account Status</h4>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span>Active Since</span>
+                      <span class="badge rounded-pill text-bg-success" id="account-since">Today</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Race History Tab -->
+        <div class="tab-pane" id="tab-history">
+          <div class="card bg-card border-secondary-subtle shadow-eisc">
+            <div class="card-body p-4">
+              <h3 class="h5 mb-3"><i class="bi bi-clock-history me-2"></i>Race History</h3>
+              <div class="table-responsive">
+                <table class="table-race-profile">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Race</th>
+                      <th>Time</th>
+                      <th>Pace (/km)</th>
+                      <th>Place</th>
+                      <th>Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody id="race-history-body">
+                    <!-- Race history will be loaded here -->
+                  </tbody>
+                </table>
+              </div>
+              <div class="no-data-message" id="no-history-message" style="display: none;">
+                <i class="bi bi-flag"></i>
+                <p class="mt-3">No races recorded yet.<br>Start crushing some PBs!</p>
+                <a href="index.html" class="btn btn-outline-light mt-3">
+                  <i class="bi bi-flag me-2"></i>Find a Race
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Achievements Tab - ALL LOCKED -->
+        <div class="tab-pane" id="tab-achievements">
+          <div class="card bg-card border-secondary-subtle shadow-eisc">
+            <div class="card-body p-4">
+              <h3 class="h5 mb-3"><i class="bi bi-trophy me-2"></i>Achievements</h3>
+              <p class="text-secondary mb-4">Complete races and hit milestones to unlock achievements!</p>
+              <div class="row g-3" id="achievements-container">
+                <!-- Achievements will be loaded here - ALL LOCKED -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edit Profile Tab -->
+        <div class="tab-pane" id="tab-edit">
+          <div class="card bg-card border-secondary-subtle shadow-eisc">
+            <div class="card-body p-4">
+              <h3 class="h5 mb-4"><i class="bi bi-pencil-square me-2"></i>Edit Profile</h3>
+              <form id="profile-edit-form" onsubmit="return false;">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div class="profile-form-group">
+                      <label class="profile-form-label">First Name</label>
+                      <input type="text" class="profile-form-input" id="edit-firstname" placeholder="Enter first name"
+                        required>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="profile-form-group">
+                      <label class="profile-form-label">Last Name</label>
+                      <input type="text" class="profile-form-input" id="edit-lastname" placeholder="Enter last name"
+                        required>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="profile-form-group">
+                      <label class="profile-form-label">Email Address</label>
+                      <input type="email" class="profile-form-input" id="edit-email" placeholder="Enter email address"
+                        required readonly>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="profile-form-group">
+                      <label class="profile-form-label">Mobile Number</label>
+                      <div class="row g-2">
+                        <div class="col-4">
+                          <div class="country-select-wrapper">
+                            <div class="country-dropdown-btn" onclick="toggleCountryDropdown()">
+                              <span id="selected-country-flag">🇬🇧</span>
+                              <span id="selected-country-code" class="ms-2">+44</span>
+                              <i class="bi bi-chevron-down ms-2"></i>
+                            </div>
+                            <div class="country-dropdown-list" id="country-dropdown">
+                              <input type="text" class="profile-form-input mb-2" placeholder="Search country..."
+                                id="country-search" style="border:none; border-bottom:1px solid rgba(255,255,255,0.1);">
+                              <div id="country-list"></div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-8">
+                          <input type="tel" class="profile-form-input" id="edit-phone" placeholder="Phone number"
+                            required>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="profile-form-group">
+                      <label class="profile-form-label">Gender</label>
+                      <select class="profile-form-input" id="edit-gender">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                        <option value="Prefer not to say">Prefer not to say</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="profile-form-group">
+                      <label class="profile-form-label">Date of Birth</label>
+                      <input type="date" class="profile-form-input" id="edit-dob" required>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-4 pt-3 border-top border-secondary d-flex gap-2 justify-content-end">
+                  <button type="button" class="btn btn-outline-secondary" onclick="switchTab('overview')">
+                    <i class="bi bi-x-circle me-2"></i>Cancel
+                  </button>
+                  <button type="button" class="btn btn-success" onclick="saveProfile()">
+                    <i class="bi bi-check-circle me-2"></i>Save Changes
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-top border-secondary py-4 bg-nav-opaque">
+    <div class="container small text-secondary d-flex flex-wrap justify-content-between align-items-center">
+      <div>&copy; 2026 EISS Pace Calculator – Elevation‑Intelligent Race Pacing</div>
+      <div class="d-flex gap-3">
+        <a class="link-secondary" href="#">Privacy</a>
+        <a class="link-secondary" href="#">Terms</a>
+        <a class="link-secondary" href="#">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Profile Dashboard Script -->
+  <script>
+    // Sample data
+    const COUNTRIES = [
+      { name: "United Kingdom", code: "+44", flag: "🇬🇧" },
+      { name: "United States", code: "+1", flag: "🇺🇸" },
+      { name: "India", code: "+91", flag: "🇮🇳" },
+      { name: "Canada", code: "+1", flag: "🇨🇦" },
+      { name: "Australia", code: "+61", flag: "🇦🇺" },
+      { name: "Germany", code: "+49", flag: "🇩🇪" },
+      { name: "France", code: "+33", flag: "🇫🇷" },
+      { name: "Japan", code: "+81", flag: "🇯🇵" },
+      { name: "China", code: "+86", flag: "🇨🇳" },
+      { name: "UAE", code: "+971", flag: "🇦🇪" }
+    ];
+
+    // ALL ACHIEVEMENTS LOCKED
+    const ACHIEVEMENTS = [
+      { id: 1, title: "First Run", desc: "Complete your first race", icon: "🏃", unlocked: false },
+      { id: 2, title: "5K Finisher", desc: "Complete a 5K race", icon: "🏅", unlocked: false },
+      { id: 3, title: "10K Crusher", desc: "Complete a 10K race", icon: "🔥", unlocked: false },
+      { id: 4, title: "Half Marathon", desc: "Finish a half marathon", icon: "🏆", unlocked: false },
+      { id: 5, title: "Marathon Warrior", desc: "Complete a full marathon", icon: "🦁", unlocked: false },
+      { id: 6, title: "Sub-4 Hour Marathon", desc: "Marathon under 4 hours", icon: "⚡", unlocked: false },
+      { id: 7, title: "1000 KM Club", desc: "Run total 1000 km", icon: "🌍", unlocked: false },
+      { id: 8, title: "Pace Master", desc: "Average pace under 4:30", icon: "👑", unlocked: false },
+      { id: 9, title: "Streak King", desc: "7 races in 7 days", icon: "🔥", unlocked: false },
+      { id: 10, title: "Century", desc: "100 races completed", icon: "💯", unlocked: false },
+      { id: 11, title: "Speed Demon", desc: "Pace under 3:30/km", icon: "🚀", unlocked: false },
+      { id: 12, title: "Consistent Runner", desc: "50 races in a year", icon: "⏰", unlocked: false }
+    ];
+
+    // Default user data
+    let userData = {
+      firstname: "VM",
+      lastname: "",
+      email: "abc@example.com",
+      phone: "7123 456789",
+      countryCode: "+44",
+      countryFlag: "🇬🇧",
+      gender: "Female",
+      dob: "1990-05-15",
+      avatar: null,
+      joinedDate: new Date().toISOString().split('T')[0]
+    };
+
+    let raceHistory = [];
+    let achievements = [...ACHIEVEMENTS];
+
+    // Load data from localStorage if available
+    function loadData() {
+      try {
+        const savedUser = localStorage.getItem('eisc_user_data');
+        const savedRaces = localStorage.getItem('eisc_race_history');
+        const savedAchievements = localStorage.getItem('eisc_achievements');
+
+        if (savedUser) userData = JSON.parse(savedUser);
+        if (savedRaces) raceHistory = JSON.parse(savedRaces);
+        if (savedAchievements) achievements = JSON.parse(savedAchievements);
+      } catch (e) {
+        console.log("No saved data found, using defaults");
+      }
+    }
+
+    // Save data to localStorage
+    function saveData() {
+      localStorage.setItem('eisc_user_data', JSON.stringify(userData));
+      localStorage.setItem('eisc_race_history', JSON.stringify(raceHistory));
+      localStorage.setItem('eisc_achievements', JSON.stringify(achievements));
+    }
+
+    // Update dynamic greeting in profile header
+    function updateGreeting() {
+        const greeting = document.getElementById('profile-greeting');
+        const now = new Date();
+        const hour = now.getHours();
+        const firstName = userData.firstname || "Runner";
+        
+        let timeOfDay = "Day";
+        let icon = "bi-sun";
+        
+        if (hour < 12) {
+            timeOfDay = "Morning";
+            icon = "bi-sun";
+        } else if (hour < 17) {
+            timeOfDay = "Afternoon";
+            icon = "bi-sun";
+        } else {
+            timeOfDay = "Evening";
+            icon = "bi-moon";
+        }
+        
+        greeting.innerHTML = `<i class="bi ${icon}"></i> Good ${timeOfDay}, ${firstName}!`;
+    }
+
+    // Open avatar options modal
+    function openAvatarOptions() {
+      const modal = document.getElementById('avatar-options-modal');
+      modal.classList.add('show');
+      
+      // Update modal text based on whether user has photo
+      const uploadText = document.getElementById('upload-option-text');
+      const removeBtn = document.getElementById('remove-option-btn');
+      
+      if (userData.avatar) {
+        uploadText.textContent = 'Change Photo';
+        removeBtn.style.display = 'flex';
+      } else {
+        uploadText.textContent = 'Upload Photo';
+        removeBtn.style.display = 'none';
+      }
+    }
+
+    // Close avatar options modal
+    function closeAvatarOptions() {
+      const modal = document.getElementById('avatar-options-modal');
+      modal.classList.remove('show');
+    }
+
+    // Open file picker
+    function openFilePicker() {
+      closeAvatarOptions(); // Close modal first
+      document.getElementById('avatar-input').click();
+    }
+
+    // Show toast notification
+    function showToast(message, type = 'info') {
+      // Remove existing toast
+      const existingToast = document.querySelector('.custom-toast');
+      if (existingToast) existingToast.remove();
+      
+      const toast = document.createElement('div');
+      toast.className = 'custom-toast';
+      toast.innerHTML = `
+        <i class="bi ${type === 'success' ? 'bi-check-circle' : 'bi-info-circle'}"></i>
+        <span>${message}</span>
+        <button onclick="this.parentElement.remove()" style="background:none;border:none;color:white;margin-left:10px;">
+          <i class="bi bi-x"></i>
+        </button>
+      `;
+      
+      document.body.appendChild(toast);
+      
+      // Auto remove after 3 seconds
+      setTimeout(() => {
+        if (toast.parentElement) {
+          toast.remove();
+        }
+      }, 3000);
+    }
+
+    // Initialize the page
+    function initProfilePage() {
+      loadData();
+      renderProfile();
+      renderRaceHistory();
+      renderAchievements();
+      initCountryDropdown();
+      updateGreeting();
+
+      // Set max date for DOB (today)
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('edit-dob').max = today;
+      
+      // Close modal when clicking outside
+      document.getElementById('avatar-options-modal').addEventListener('click', function(e) {
+        if (e.target === this) {
+          closeAvatarOptions();
+        }
+      });
+      
+      // Close modal with Escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          closeAvatarOptions();
+        }
+      });
+    }
+
+    // Render profile data
+    function renderProfile() {
+      const avatar = document.getElementById('profile-avatar');
+      
+      // Update avatar
+      if (userData.avatar) {
+        avatar.style.backgroundImage = `url(${userData.avatar})`;
+        avatar.innerHTML = '';
+      } else {
+        avatar.style.backgroundImage = 'none';
+        const initials = userData.firstname ? userData.firstname[0].toUpperCase() : '?';
+        avatar.innerHTML = `<span style="color: #ffffff;">${initials}</span>`;
+      }
+
+      // Update text fields
+      const fullname = `${userData.firstname} ${userData.lastname}`.trim() || "User";
+      document.getElementById('profile-fullname').textContent = fullname;
+      document.getElementById('nav-user-name').textContent = userData.firstname || "Account";
+      document.getElementById('profile-email').textContent = userData.email;
+      document.getElementById('overview-fullname').textContent = fullname;
+      document.getElementById('overview-email').textContent = userData.email;
+      document.getElementById('overview-mobile').textContent = `${userData.countryCode} ${userData.phone}`;
+      document.getElementById('overview-gender').textContent = userData.gender;
+      document.getElementById('overview-dob').textContent = userData.dob;
+      document.getElementById('account-since').textContent = formatDate(userData.joinedDate);
+
+      // Update stats
+      document.getElementById('stat-total-races').textContent = raceHistory.length;
+      document.getElementById('stat-best-pace').textContent = calculateBestPace() || '--:--';
+      document.getElementById('stat-avg-pace').textContent = calculateAvgPace() || '--:--';
+      document.getElementById('stat-achievements').textContent = achievements.filter(a => a.unlocked).length;
+
+      // Update edit form
+      document.getElementById('edit-firstname').value = userData.firstname || '';
+      document.getElementById('edit-lastname').value = userData.lastname || '';
+      document.getElementById('edit-email').value = userData.email || '';
+      document.getElementById('edit-phone').value = userData.phone || '';
+      document.getElementById('edit-gender').value = userData.gender || 'Male';
+      document.getElementById('edit-dob').value = userData.dob || '';
+      document.getElementById('selected-country-flag').textContent = userData.countryFlag || '🇬🇧';
+      document.getElementById('selected-country-code').textContent = userData.countryCode || '+44';
+      
+      // Update greeting
+      updateGreeting();
+    }
+
+    // Handle avatar upload
+    function handleAvatarUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        alert('Please select an image file (JPEG, PNG, GIF, WebP)');
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        alert('Image size should be less than 5MB');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        userData.avatar = e.target.result;
+        saveData();
+        renderProfile();
+        showToast('Profile picture updated successfully!');
+      };
+      reader.readAsDataURL(file);
+      
+      // Reset file input
+      event.target.value = '';
+    }
+
+    // Remove avatar
+    function removeAvatar() {
+      if (confirm('Are you sure you want to remove your profile picture?')) {
+        userData.avatar = null;
+        saveData();
+        renderProfile();
+        showToast('Profile picture removed');
+        closeAvatarOptions();
+      }
+    }
+
+    // Render race history
+    function renderRaceHistory() {
+      const tbody = document.getElementById('race-history-body');
+      const noHistoryMsg = document.getElementById('no-history-message');
+
+      if (raceHistory.length === 0) {
+        tbody.innerHTML = '';
+        noHistoryMsg.style.display = 'block';
+        return;
+      }
+
+      noHistoryMsg.style.display = 'none';
+      const bestPace = calculateBestPace();
+
+      tbody.innerHTML = raceHistory.map(race => `
+        <tr>
+          <td>${race.date || 'N/A'}</td>
+          <td>${race.name || 'Untitled Race'}</td>
+          <td>${race.time || '--:--'}</td>
+          <td class="${race.pace === bestPace ? 'pace-best' : ''}">${race.pace || '--:--'}/km</td>
+          <td>${race.place || '-'}</td>
+          <td class="text-secondary">${race.notes || '-'}</td>
+        </tr>
+      `).join('');
+    }
+
+    // Render achievements - ALL LOCKED
+    function renderAchievements() {
+      const container = document.getElementById('achievements-container');
+
+      container.innerHTML = achievements.map(achievement => `
+        <div class="col-6 col-md-3">
+          <div class="achievement-card-profile">
+            <div class="achievement-icon-profile">${achievement.icon}</div>
+            <div class="achievement-title-profile">${achievement.title}</div>
+            <div class="achievement-desc-profile">${achievement.desc}</div>
+            <div class="achievement-locked">
+              <i class="bi bi-lock"></i> Locked
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Initialize country dropdown
+    function initCountryDropdown() {
+      const container = document.getElementById('country-list');
+      container.innerHTML = COUNTRIES.map(country => `
+        <div class="country-item" onclick="selectCountry('${country.flag}', '${country.code}')">
+          ${country.flag} ${country.code} - ${country.name}
+        </div>
+      `).join('');
+    }
+
+    // Toggle country dropdown
+    function toggleCountryDropdown() {
+      const dropdown = document.getElementById('country-dropdown');
+      dropdown.classList.toggle('show');
+    }
+
+    // Select country
+    function selectCountry(flag, code) {
+      userData.countryFlag = flag;
+      userData.countryCode = code;
+      document.getElementById('selected-country-flag').textContent = flag;
+      document.getElementById('selected-country-code').textContent = code;
+      document.getElementById('country-dropdown').classList.remove('show');
+    }
+
+    // Switch tabs
+    function switchTab(tabName) {
+      // Update tab buttons
+      document.querySelectorAll('.profile-tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      // Update tab content
+      document.querySelectorAll('.tab-pane').forEach(pane => {
+        pane.classList.remove('active');
+      });
+
+      // Activate selected tab
+      const tabBtn = Array.from(document.querySelectorAll('.profile-tab-btn')).find(btn =>
+        btn.textContent.includes(tabName.charAt(0).toUpperCase() + tabName.slice(1)) ||
+        btn.textContent.includes(tabName)
+      );
+
+      if (tabBtn) tabBtn.classList.add('active');
+      document.getElementById(`tab-${tabName}`).classList.add('active');
+    }
+
+    // Save profile
+    function saveProfile() {
+      userData.firstname = document.getElementById('edit-firstname').value.trim();
+      userData.lastname = document.getElementById('edit-lastname').value.trim();
+      userData.email = document.getElementById('edit-email').value.trim();
+      userData.phone = document.getElementById('edit-phone').value.trim();
+      userData.gender = document.getElementById('edit-gender').value;
+      userData.dob = document.getElementById('edit-dob').value;
+
+      // Validate date
+      if (userData.dob > new Date().toISOString().split('T')[0]) {
+        alert('Date of birth cannot be in the future');
+        return;
+      }
+
+      saveData();
+      renderProfile();
+      switchTab('overview');
+      showToast('Profile updated successfully!');
+    }
+
+    // Calculate best pace
+    function calculateBestPace() {
+      if (raceHistory.length === 0) return null;
+      const paces = raceHistory.map(r => r.pace).filter(p => p);
+      if (paces.length === 0) return null;
+      return paces.sort((a, b) => a.localeCompare(b))[0];
+    }
+
+    // Calculate average pace
+    function calculateAvgPace() {
+      if (raceHistory.length === 0) return null;
+      const paces = raceHistory.map(r => r.pace).filter(p => p);
+      if (paces.length === 0) return null;
+
+      let totalSeconds = 0;
+      paces.forEach(pace => {
+        const [min, sec] = pace.split(':').map(Number);
+        totalSeconds += (min * 60) + sec;
+      });
+
+      const avgSeconds = Math.round(totalSeconds / paces.length);
+      const min = Math.floor(avgSeconds / 60);
+      const sec = (avgSeconds % 60).toString().padStart(2, '0');
+      return `${min}:${sec}`;
+    }
+
+    // Format date
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+      return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    // Logout
+    document.getElementById('logout-btn').addEventListener('click', function () {
+      if (confirm('Are you sure you want to logout?')) {
+        localStorage.removeItem('pacepro_logged_in');
+        window.location.href = 'index.html';
+      }
+    });
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', initProfilePage);
+
+    // Close country dropdown when clicking outside
+    document.addEventListener('click', function (event) {
+      const dropdown = document.getElementById('country-dropdown');
+      const button = document.querySelector('.country-dropdown-btn');
+      if (!button.contains(event.target) && !dropdown.contains(event.target)) {
+        dropdown.classList.remove('show');
+      }
+    });
+
+    // Search countries
+    document.getElementById('country-search')?.addEventListener('input', function (e) {
+      const searchTerm = e.target.value.toLowerCase();
+      const items = document.querySelectorAll('.country-item');
+      
+      items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        item.style.display = text.includes(searchTerm) ? '' : 'none';
+      });
+    });
+
+    // Add sample race data if empty (for demo)
+    if (raceHistory.length === 0) {
+      raceHistory = [
+        { date: '2024-03-15', name: 'London Marathon', time: '3:45:22', pace: '5:20', place: '1,234', notes: 'Great race!' },
+        { date: '2024-02-10', name: 'Berlin Half Marathon', time: '1:52:18', pace: '5:18', place: '567', notes: 'PB!' },
+        { date: '2023-12-05', name: 'Tokyo 10K', time: '0:48:30', pace: '4:51', place: '89', notes: 'Winter run' }
+      ];
+      saveData();
+    }
+  </script>
+</body>
+
+</html>
