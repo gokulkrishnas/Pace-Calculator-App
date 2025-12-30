@@ -8,11 +8,27 @@ import psycopg2
 import psycopg2.extras
 import os
 from datetime import timedelta
+from flask_mail import Mail, Message
+import secrets
+import string
+
+from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
+from flask_mail import Mail, Message
 
 
 app = Flask(__name__)
 app.config["JWT_SECRET_KEY"] = os.getenv("JWT_SECRET_KEY", "super-secret-key")
 app.config["JWT_ACCESS_TOKEN_EXPIRES"] = timedelta(days=7)
+
+serializer = URLSafeTimedSerializer(app.config["JWT_SECRET_KEY"])
+app.config["MAIL_SERVER"] = os.getenv("MAIL_SERVER")
+app.config["MAIL_PORT"] = int(os.getenv("MAIL_PORT", 587))
+app.config["MAIL_USE_TLS"] = os.getenv("MAIL_USE_TLS", "true").lower() == "true"
+app.config["MAIL_USERNAME"] = os.getenv("MAIL_USERNAME")
+app.config["MAIL_PASSWORD"] = os.getenv("MAIL_PASSWORD")
+app.config["MAIL_DEFAULT_SENDER"] = os.getenv("MAIL_DEFAULT_SENDER")
+
+mail = Mail(app)
 
 bcrypt = Bcrypt(app)
 jwt = JWTManager(app)
@@ -164,7 +180,7 @@ def me():
 
 
 # ============================================
-#   LOGOUT (Client-Side Only)
+#   LOGOUT
 # ============================================
 @app.get("/logout")
 def logout():
@@ -179,6 +195,105 @@ def logout():
 def root():
     return jsonify({"message": "Backend is running"})
 
+# ============================================
+#  PASSWORD RESET
+# ============================================
+@app.post("/forgot-password")
+def forgot_password():
+    data = request.json
+    email = data.get("email")
+
+    if not email:
+        # Always respond the same way for security.
+        return jsonify({"message": "If the email exists, a reset link has been sent."})
+
+    conn = get_db()
+    cur = conn.cursor()
+
+    cur.execute(
+        "SELECT id FROM users_table WHERE email = %s",
+        (email,)
+    )
+    user = cur.fetchone()
+    cur.close()
+    conn.close()
+
+    if not user:
+        print("EMAIL NOT FOUND IN DB")
+        return jsonify({"message": "If the email exists, a reset link has been sent."})
+
+    token = serializer.dumps(email, salt="password-reset")
+
+    frontend_url = os.getenv("FRONTEND_URL", "http://localhost:8080").rstrip("/")
+    reset_link = f"{frontend_url}/reset-password.html?token={token}"
+
+    print("RESET URL:", reset_link)
+
+    msg = Message(
+        subject="Reset your password",
+        recipients=[email],
+        body=f"""
+            Hello,
+
+            You requested a password reset.
+
+            Click the link below to set a new password:
+
+            {reset_link}
+
+            This link will expire in 30 minutes.
+
+            If you did not request this, please ignore this email.
+
+            — EISC Pace Calculator
+            """
+    )
+
+    try:
+        print("ATTEMPTING TO SEND EMAIL...")
+        mail.send(msg)
+        print("EMAIL SENT SUCCESSFULLY")
+        return jsonify({"message": "If the email exists, a reset link has been sent."})
+    except Exception as e:
+        print("EMAIL FAILED:", str(e))
+        return jsonify({"success": False, "message": "Failed to send reset email."}), 500
+
+# ============================================
+#  RESET PASSWORD
+# ============================================
+@app.post("/reset-password")
+def reset_password():
+    data = request.json
+    token = data.get("token")
+    new_password = data.get("password")
+
+    if not token or not new_password:
+        return jsonify({"success": False, "message": "Invalid request"}), 400
+
+    try:
+        email = serializer.loads(
+            token,
+            salt="password-reset",
+            max_age=1800  # 30 minutes
+        )
+    except SignatureExpired:
+        return jsonify({"success": False, "message": "Reset link expired"}), 400
+    except BadSignature:
+        return jsonify({"success": False, "message": "Invalid reset link"}), 400
+
+    hashed = bcrypt.generate_password_hash(new_password).decode("utf-8")
+
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute(
+        "UPDATE users_table SET password_hash = %s WHERE email = %s",
+        (hashed, email)
+    )
+    conn.commit()
+    cur.close()
+    conn.close()
+
+    return jsonify({"success": True})
 
 # ============================================
 #   START SERVER

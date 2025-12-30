@@ -16,6 +16,13 @@ services:
       DB_PASS: "eisspassword"
       DB_NAME: "postgres"
 
+      MAIL_SERVER: smtp.gmail.com
+      MAIL_PORT: 587
+      MAIL_USE_TLS: "true"
+      MAIL_USERNAME: noreply.eiss@gmail.com
+      MAIL_PASSWORD: xvdfbxvdmmacxouh
+      MAIL_DEFAULT_SENDER: noreply.eiss@gmail.com
+
     networks:
       - appnet
 

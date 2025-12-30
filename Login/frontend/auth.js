@@ -1,25 +1,27 @@
-/* =======================================
+/* =========================================
    CONFIG
-========================================== */
+========================================= */
 const API_BASE = "http://localhost:5000";
 
-/* =======================================
-   MAIN ENTRY — On Page Load
-========================================== */
+/* =========================================
+   PAGE LOAD
+========================================= */
 document.addEventListener("DOMContentLoaded", () => {
     setupSignupHandler();
     setupLoginHandler();
+    setupForgotPasswordHandler();
+    setupResetPasswordHandler();
     checkAuthStatus();
 });
 
-/* =======================================
-   SIGNUP HANDLER
-========================================== */
+/* =========================================
+   SIGNUP
+========================================= */
 function setupSignupHandler() {
-    const signupForm = document.getElementById("signupForm");
-    if (!signupForm) return;
+    const form = document.getElementById("signupForm");
+    if (!form) return;
 
-    signupForm.addEventListener("submit", async (e) => {
+    form.addEventListener("submit", async (e) => {
         e.preventDefault();
 
         const payload = {
@@ -56,17 +58,16 @@ function setupSignupHandler() {
     });
 }
 
-/* =======================================
-   LOGIN HANDLER
-========================================== */
+/* =========================================
+   LOGIN
+========================================= */
 function setupLoginHandler() {
-    const loginForm = document.getElementById("loginForm");
-    if (!loginForm) return;
+    const form = document.getElementById("loginForm");
+    if (!form) return;
 
-    loginForm.addEventListener("submit", async (e) => {
+    form.addEventListener("submit", async (e) => {
         e.preventDefault();
 
-        // These IDs MUST match login.html
         const email = document.getElementById("loginEmail").value.trim();
         const password = document.getElementById("loginPassword").value.trim();
 
@@ -80,14 +81,11 @@ function setupLoginHandler() {
             const data = await res.json();
 
             if (!data.success) {
-                alert(data.message || "Invalid login.");
+                alert(data.message || "Invalid login credentials.");
                 return;
             }
 
-            // Save the JWT token
             localStorage.setItem("jwt_token", data.access_token);
-
-            alert("Login successful!");
             window.location.href = "index.html";
 
         } catch (err) {
@@ -97,12 +95,11 @@ function setupLoginHandler() {
     });
 }
 
-/* =======================================
-   CHECK AUTH STATUS — Update Navbar
-========================================== */
+/* =========================================
+   AUTH STATUS / NAVBAR UPDATE
+========================================= */
 async function checkAuthStatus() {
     const token = localStorage.getItem("jwt_token");
-
     if (!token) {
         showLoggedOutUI();
         return;
@@ -113,13 +110,9 @@ async function checkAuthStatus() {
             headers: { "Authorization": `Bearer ${token}` }
         });
 
+        if (!res.ok) throw new Error("Unauthorized");
+
         const data = await res.json();
-
-        if (!data.success) {
-            showLoggedOutUI();
-            return;
-        }
-
         showLoggedInUI(data.user);
 
     } catch (err) {
@@ -128,9 +121,6 @@ async function checkAuthStatus() {
     }
 }
 
-/* =======================================
-   UPDATE NAVBAR UI — Logged In
-========================================== */
 function showLoggedInUI(user) {
     const nav = document.querySelector(".navbar .d-flex.gap-2");
     if (!nav) return;
@@ -144,9 +134,6 @@ function showLoggedInUI(user) {
     `;
 }
 
-/* =======================================
-   UPDATE NAVBAR UI — Logged Out
-========================================== */
 function showLoggedOutUI() {
     const nav = document.querySelector(".navbar .d-flex.gap-2");
     if (!nav) return;
@@ -157,10 +144,75 @@ function showLoggedOutUI() {
     `;
 }
 
-/* =======================================
-   LOGOUT
-========================================== */
 function logout() {
     localStorage.removeItem("jwt_token");
     window.location.href = "index.html";
+}
+
+/* =========================================
+   FORGOT PASSWORD (EMAIL LINK)
+========================================= */
+function setupForgotPasswordHandler() {
+    const form = document.getElementById("forgotForm");
+    if (!form) return;
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const email = document.getElementById("forgotEmail").value.trim();
+
+        try {
+            const res = await fetch(`${API_BASE}/forgot-password`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email })
+            });
+
+            const data = await res.json().catch(() => ({}));
+            alert(data.message || "If the email exists, a reset link has been sent.");
+            window.location.href = "login.html";
+
+        } catch (err) {
+            console.error("Forgot password error:", err);
+            alert("Could not process request.");
+        }
+    });
+}
+
+/* =========================================
+   RESET PASSWORD (TOKEN)
+========================================= */
+function setupResetPasswordHandler() {
+    const form = document.getElementById("resetForm");
+    if (!form) return;
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const params = new URLSearchParams(window.location.search);
+        const token = params.get("token");
+        const password = document.getElementById("newPassword").value.trim();
+
+        try {
+            const res = await fetch(`${API_BASE}/reset-password`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ token, password })
+            });
+
+            const data = await res.json();
+
+            if (!data.success) {
+                alert(data.message || "Password reset failed.");
+                return;
+            }
+
+            alert("Password updated successfully. Please log in.");
+            window.location.href = "login.html";
+
+        } catch (err) {
+            console.error("Reset password error:", err);
+            alert("Could not reset password.");
+        }
+    });
 }
