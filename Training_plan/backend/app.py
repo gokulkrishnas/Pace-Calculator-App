@@ -1,6 +1,5 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-from flask_jwt_extended import JWTManager, jwt_required, get_jwt_identity
 from dotenv import load_dotenv
 import psycopg2
 import psycopg2.extras
@@ -11,9 +10,25 @@ load_dotenv()
 
 app = Flask(__name__)
 
-# Must match Login backend secret so tokens validate here too
-app.config["JWT_SECRET_KEY"] = os.getenv("JWT_SECRET_KEY", "super-secret-key")
-jwt = JWTManager(app)
+
+def get_request_user():
+    email = request.headers.get("X-User-Email")
+
+    if not email:
+        return None, (jsonify({
+            "success": False,
+            "message": "User email missing"
+        }), 401)
+
+    user = get_user_by_email(email)
+    if not user:
+        return None, (jsonify({
+            "success": False,
+            "message": "User not found"
+        }), 404)
+
+    return user, None
+
 
 CORS(
     app,
@@ -337,15 +352,16 @@ def build_weekly_schedule(training_days: int, cross: str, terrain: str):
 # API: LIST MARATHONS (DB)
 # =========================
 @app.get("/api/training/marathons")
-@jwt_required()
 def list_marathons():
-    email = get_jwt_identity()
-    user = get_user_by_email(email)
-    if not user:
-        return jsonify({"success": False, "message": "User not found"}), 404
+    user, error = get_request_user()
+    if error:
+        return error
 
+
+    # 3️⃣ Fetch marathons
     conn = get_db()
     cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+
     try:
         cur.execute("""
             SELECT id, name, venue, city, country_code, event_date, race_categories
@@ -368,23 +384,29 @@ def list_marathons():
                 "venue": r.get("venue") or "",
                 "city": r.get("city") or "",
                 "country_code": r.get("country_code") or "",
-                "event_date": r["event_date"].strftime("%Y-%m-%d") if r.get("event_date") else "",
+                "event_date": (
+                    r["event_date"].strftime("%Y-%m-%d")
+                    if r.get("event_date") else ""
+                ),
                 "terrain": infer_terrain_from_event(r),
             })
 
-    return jsonify({"success": True, "marathons": marathons})
+    return jsonify({
+        "success": True,
+        "marathons": marathons
+    })
+
 
 
 # =========================
 # API: GENERATE PLAN (CALCULATED)
 # =========================
 @app.post("/api/training/generate")
-@jwt_required()
 def generate_plan():
-    email = get_jwt_identity()
-    user = get_user_by_email(email)
-    if not user:
-        return jsonify({"success": False, "message": "User not found"}), 404
+    user, error = get_request_user()
+    if error:
+        return error
+
 
     data = request.get_json(silent=True) or {}
     event_id = data.get("event_id")
@@ -453,14 +475,13 @@ def generate_plan():
 # API: CHECK SAVED
 # =========================
 @app.get("/api/training/saved")
-@jwt_required()
 def get_saved():
     ensure_training_table()
 
-    email = get_jwt_identity()
-    user = get_user_by_email(email)
-    if not user:
-        return jsonify({"success": False, "message": "User not found"}), 404
+
+    user, error = get_request_user()
+    if error:
+        return error
 
     conn = get_db()
     cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
@@ -483,14 +504,13 @@ def get_saved():
 # API: SAVE (UPSERT / overwrite)
 # =========================
 @app.post("/api/training/save")
-@jwt_required()
 def save_plan():
     ensure_training_table()
 
-    email = get_jwt_identity()
-    user = get_user_by_email(email)
-    if not user:
-        return jsonify({"success": False, "message": "User not found"}), 404
+
+    user, error = get_request_user()
+    if error:
+        return error
 
     payload = request.get_json(silent=True) or {}
     plan = payload.get("plan")
@@ -545,15 +565,13 @@ def save_plan():
 # API: DELETE SAVED
 # =========================
 @app.delete("/api/training/delete")
-@jwt_required()
 def delete_saved():
     ensure_training_table()
 
-    email = get_jwt_identity()
-    user = get_user_by_email(email)
-    if not user:
-        return jsonify({"success": False, "message": "User not found"}), 404
-
+    user, error = get_request_user()
+    if error:
+        return error
+    
     conn = get_db()
     cur = conn.cursor()
     try:
@@ -572,3 +590,8 @@ def delete_saved():
 @app.get("/health")
 def health():
     return jsonify({"success": True, "message": "Training Plan backend running"})
+
+print("🔥 TRAINING BACKEND APP.PY LOADED 🔥")
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)

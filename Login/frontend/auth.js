@@ -111,6 +111,7 @@ function setupLoginHandler() {
             if (data.user) {
                 localStorage.setItem("eiss_user", JSON.stringify(data.user));
                 // Also store a cookie for the PHP microservice
+                localStorage.setItem("user_email", data.user.email);
                 setCookie("eiss_user", encodeURIComponent(JSON.stringify(data.user)), 7);
             }
 
@@ -150,6 +151,7 @@ async function checkAuthStatus() {
         // Keep cookie in sync in case user details changed
         if (data.user) {
             localStorage.setItem("eiss_user", JSON.stringify(data.user));
+            localStorage.setItem("user_email", data.user.email);
             setCookie("eiss_user", encodeURIComponent(JSON.stringify(data.user)), 7);
         }
 

@@ -14,7 +14,7 @@ services:
       - eiss-net
 
   # ===========================
-  # Login + Events frontend (static HTML/JS/CSS)
+  # Login + Events frontend
   # ===========================
   auth-frontend:
     build:
@@ -28,7 +28,7 @@ services:
       - auth-backend
 
   # ===========================
-  # Pace Calculator (PHP + Apache)
+  # Pace Calculator
   # ===========================
   pace-calculator:
     build:
@@ -40,7 +40,7 @@ services:
       - eiss-net
 
   # ===========================
-  # PDF Converter (PHP + Apache)
+  # PDF Converter
   # ===========================
   pdf-converter:
     image: php:8.2-apache
@@ -53,7 +53,7 @@ services:
       - eiss-net
 
   # ===========================
-  # Chatbot frontend (static nginx)
+  # Chatbot frontend
   # ===========================
   chatbot:
     build:
@@ -65,7 +65,7 @@ services:
       - eiss-net
 
   # ===========================
-  # 🆕 Training Plan backend (Flask / Python)
+  # Training Plan backend
   # ===========================
   training-plan-backend:
     build:
@@ -73,20 +73,28 @@ services:
     container_name: training-plan-backend
     expose:
       - "5000"
-    environment:
-      DB_HOST: eiss-project-db.chms2auquqh2.eu-north-1.rds.amazonaws.com
-      DB_PORT: 5432
-      DB_NAME: eiss_db
-      DB_USER: eiss_user
-      DB_PASS: password123
+    env_file:
+      - ./Training_Plan/backend/.env
     networks:
       - eiss-net
     depends_on:
       - auth-backend
 
+  # ===========================
+  # Training Plan frontend
+  # ===========================
+  training-frontend:
+    image: nginx:alpine
+    container_name: training-frontend
+    volumes:
+      - ./Training_Plan/frontend:/usr/share/nginx/html:ro
+    expose:
+      - "80"
+    networks:
+      - eiss-net
 
   # ===========================
-  # NGINX reverse proxy (public entry point)
+  # Public NGINX reverse proxy
   # ===========================
   nginx:
     image: nginx:alpine
@@ -101,6 +109,8 @@ services:
       - pace-calculator
       - pdf-converter
       - chatbot
+      - training-plan-backend
+      - training-frontend
     networks:
       - eiss-net
 
