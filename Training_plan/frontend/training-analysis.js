@@ -284,5 +284,13 @@ deleteSavedPlanBtn?.addEventListener("click", async () => {
 // INIT
 // =====================================================
 document.addEventListener("DOMContentLoaded", () => {
-  loadMarathons().catch((err) => alert(err.message));
+  const email = getUserEmail();
+
+  if (!email) {
+    alert("Please log in to access training plans.");
+    window.location.href = "/login.html";
+    return;
+  }
+
+  loadMarathons().catch(err => alert(err.message));
 });

@@ -240,13 +240,14 @@ function showLoggedOutUI() {
    LOGOUT
 ========================================== */
 function logout() {
-    localStorage.removeItem("jwt_token");
-    localStorage.removeItem("eiss_user");
-    deleteCookie("eiss_user");
+    localStorage.removeItem("jwt_token");  // Remove JWT token
+    localStorage.removeItem("eiss_user");  // Remove user data
+    localStorage.removeItem("user_email"); // Remove user email
 
     // Always redirect to login frontend home
-    window.location.href = "/";
+    window.location.href = "/login.html";
 }
+
 
 function deleteCookie(name) {
     document.cookie = `${name}=; Max-Age=0; path=/; SameSite=Lax`;

@@ -246,6 +246,7 @@ def list_events():
 # ============================================
 @app.get("/logout")
 def logout():
+    
     # Actual logout is handled client-side by removing JWT token
     return jsonify({"success": True})
 
