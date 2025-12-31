@@ -12,12 +12,15 @@ def (page_name):
     except Exception as e:
         abort(404)
 
-@app.route("/", methods=['POST'])
+@app.route("/", methods=['GET', 'POST'])
 def load_main_page():
     # https://www.geeksforgeeks.org/python/json-load-in-python/
-    with open('pace_payload.json', 'r') as f:
-    # Parsing the JSON file into a Python dictionary
-        json_data = json.load(f)
+    
+    json_data = {}
+    
+    if request.method ==  "POST":
+        json_data = request.get_json()
+
     return render_template("pace_tracker_printing_page.html", data = json_data)
 
 if __name__ == "__main__":
