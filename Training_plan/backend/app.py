@@ -17,20 +17,11 @@ jwt = JWTManager(app)
 
 CORS(
     app,
-    origins=[
-        "http://localhost",
-        "http://localhost:8080",
-        "http://localhost:80",
-        "http://127.0.0.1",
-        "http://127.0.0.1:8080",
-        "http://127.0.0.1:80",
-    ],
+    origins="*",
     supports_credentials=True,
     allow_headers=["Content-Type", "Authorization"],
     methods=["GET", "POST", "DELETE", "OPTIONS"],
 )
-
-
 
 # =========================
 # DB CONNECTION (same as Login)
@@ -346,12 +337,12 @@ def build_weekly_schedule(training_days: int, cross: str, terrain: str):
 # API: LIST MARATHONS (DB)
 # =========================
 @app.get("/api/training/marathons")
-# @jwt_required()
+@jwt_required()
 def list_marathons():
-    # email = get_jwt_identity()
-    # user = get_user_by_email(email)
-    # if not user:
-    #     return jsonify({"success": False, "message": "User not found"}), 404
+    email = get_jwt_identity()
+    user = get_user_by_email(email)
+    if not user:
+        return jsonify({"success": False, "message": "User not found"}), 404
 
     conn = get_db()
     cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
@@ -581,6 +572,3 @@ def delete_saved():
 @app.get("/health")
 def health():
     return jsonify({"success": True, "message": "Training Plan backend running"})
-
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=os.getenv("FLASK_DEBUG", "False") == "True")

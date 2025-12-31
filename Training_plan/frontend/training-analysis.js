@@ -1,16 +1,13 @@
 // =====================================================
 // API endpoints (use relative paths behind nginx)
 // =====================================================
-const TRAINING_BASE_URL = "http://localhost:5001";
-
 const API = {
-  MARATHONS: `${TRAINING_BASE_URL}/api/training/marathons`,
-  GENERATE:  `${TRAINING_BASE_URL}/api/training/generate`,
-  GET_SAVED: `${TRAINING_BASE_URL}/api/training/saved`,
-  SAVE:      `${TRAINING_BASE_URL}/api/training/save`,
-  DELETE:    `${TRAINING_BASE_URL}/api/training/delete`,
+  MARATHONS: "/api/training/marathons",
+  GENERATE: "/api/training/generate",
+  GET_SAVED: "/api/training/saved",
+  SAVE: "/api/training/save",
+  DELETE: "/api/training/delete",
 };
-
 
 let currentPlan = null;
 
@@ -227,13 +224,10 @@ function renderSavedPlanModal(savedRow) {
 async function loadMarathons() {
   const token = getToken();
   if (!token) {
-    // authWarning.classList.remove("d-none");
-    // marathonSelect.innerHTML = `<option value="" selected disabled>Please login first</option>`;
-    // return;
-    authWarning?.classList.add("d-none");
-
+    authWarning.classList.remove("d-none");
+    marathonSelect.innerHTML = `<option value="" selected disabled>Please login first</option>`;
+    return;
   }
-  console.log("TOKEN:", getToken());
 
   const data = await apiFetch(API.MARATHONS, { method: "GET" });
 
