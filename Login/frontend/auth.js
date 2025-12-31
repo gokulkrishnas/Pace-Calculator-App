@@ -30,7 +30,10 @@ function deleteCookie(name) {
 document.addEventListener("DOMContentLoaded", () => {
     setupSignupHandler();
     setupLoginHandler();
+    setupForgotPasswordHandler();
+    setupResetPasswordHandler();
     checkAuthStatus();
+
 });
 
 /* =======================================
@@ -233,6 +236,76 @@ function showLoggedOutUI() {
         <a class="btn btn-brand" href="signup.html">Sign Up</a>
     `;
 }
+
+
+/* =========================================
+   FORGOT PASSWORD (EMAIL LINK)
+========================================= */
+function setupForgotPasswordHandler() {
+    const form = document.getElementById("forgotForm");
+    if (!form) return;
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const email = document.getElementById("forgotEmail").value.trim();
+
+        try {
+            const res = await fetch(`${API_BASE}/forgot-password`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email })
+            });
+
+            const data = await res.json().catch(() => ({}));
+            alert(data.message || "If the email exists, a reset link has been sent.");
+            window.location.href = "login.html";
+
+        } catch (err) {
+            console.error("Forgot password error:", err);
+            alert("Could not process request.");
+        }
+    });
+}
+
+/* =========================================
+   RESET PASSWORD (TOKEN)
+========================================= */
+function setupResetPasswordHandler() {
+    const form = document.getElementById("resetForm");
+    if (!form) return;
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const params = new URLSearchParams(window.location.search);
+        const token = params.get("token");
+        const password = document.getElementById("newPassword").value.trim();
+
+        try {
+            const res = await fetch(`${API_BASE}/reset-password`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ token, password })
+            });
+
+            const data = await res.json();
+
+            if (!data.success) {
+                alert(data.message || "Password reset failed.");
+                return;
+            }
+
+            alert("Password updated successfully. Please log in.");
+            window.location.href = "login.html";
+
+        } catch (err) {
+            console.error("Reset password error:", err);
+            alert("Could not reset password.");
+        }
+    });
+}
+
 
 /* =======================================
    LOGOUT

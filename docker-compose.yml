@@ -8,6 +8,14 @@ services:
     container_name: auth-backend
     env_file:
       - ./Login/backend/.env
+    environment:
+      MAIL_SERVER: smtp.gmail.com
+      MAIL_PORT: 587
+      MAIL_USE_TLS: "true"
+      MAIL_USERNAME: noreply.eiss@gmail.com
+      MAIL_PASSWORD: xvdfbxvdmmacxouh
+      MAIL_DEFAULT_SENDER: noreply.eiss@gmail.com
+
     expose:
       - "5000"
     networks:
@@ -27,6 +35,7 @@ services:
     depends_on:
       - auth-backend
 
+  
   # ===========================
   # Pace Calculator (PHP + Apache)
   # ===========================
