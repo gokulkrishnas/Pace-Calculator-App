@@ -188,9 +188,9 @@ $cat_label = $cat ? niceCat($cat) : '—';
           <li class="nav-item">
             <a class="nav-link" href="/index.html">Home</a>
           </li>
-          <li class="nav-item">
+          <!-- <li class="nav-item">
             <a class="nav-link" href="/my-events.html">Events</a>
-          </li>
+          </li> -->
           <li class="nav-item">
             <a class="nav-link" href="/profile.html">Profile</a>
           </li>

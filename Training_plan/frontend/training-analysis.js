@@ -12,23 +12,29 @@ const API = {
 let currentPlan = null;
 
 // =====================================================
-// Token helper (matches common patterns in your project)
+// Token helper (UPDATED to match your login auth.js)
 // =====================================================
 function getToken() {
   return (
+    localStorage.getItem("jwt_token") ||   // ✅ add this
     localStorage.getItem("access_token") ||
     localStorage.getItem("token") ||
     localStorage.getItem("jwt") ||
+    sessionStorage.getItem("jwt_token") || // ✅ add this
     sessionStorage.getItem("access_token") ||
     sessionStorage.getItem("token") ||
     sessionStorage.getItem("jwt")
   );
 }
 
+
+
+
 function authHeaders() {
   const token = getToken();
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
+
 
 async function apiFetch(url, options = {}) {
   const res = await fetch(url, {

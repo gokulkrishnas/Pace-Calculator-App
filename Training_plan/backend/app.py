@@ -572,3 +572,8 @@ def delete_saved():
 @app.get("/health")
 def health():
     return jsonify({"success": True, "message": "Training Plan backend running"})
+
+if __name__ == "__main__":
+    ensure_training_table()
+    app.run(host="0.0.0.0", port=5000, debug=True)
+
