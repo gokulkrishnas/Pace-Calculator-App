@@ -133,6 +133,7 @@ services:
       - chatbot
       - training-plan-backend
       - training-frontend
+      - profile-backend
     networks:
       - eiss-net
 
