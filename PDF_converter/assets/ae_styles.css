@@ -1,0 +1,18 @@
+:root {
+}
+
+.primary-table {
+	padding: 0.5rem;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.table-section {
+	position: relative;
+	align-content: center;
+}
+
+.pace-pdf-viewer {
+	position: relative;
+	align-content: center;
+}

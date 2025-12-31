@@ -4,7 +4,7 @@ import os
 app = Flask(__name__)
 
 @app.route("/<page_name>", methods=['GET'])
-def hello(page_name):
+def load_other_page(page_name):
     try: #can also have a list of pages and check if in the list
         return render_template(page_name) # Render a different web page
         # redirect(url_for("change_page")) do when important and needs own func

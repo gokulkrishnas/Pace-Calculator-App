@@ -35,7 +35,7 @@ if (!is_dir($dir)) {
 // Unique id + filename
 $id = bin2hex(random_bytes(8));
 $ts = date('Ymd_His');
-$filename = "pace_payload_{$ts}_{$id}.json";
+$filename = "pace_payload.json";
 $path = $dir . '/' . $filename;
 
 // Save pretty JSON (easy for other student to read)
