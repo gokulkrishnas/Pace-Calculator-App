@@ -398,7 +398,7 @@ $cat_label = $cat ? niceCat($cat) : '—';
 
 
 // ===== PDF Converter endpoint (same server) =====
-const PDF_CONVERTER_ENDPOINT = '/PDF_converter/receive_pace_payload.php';
+const PDF_CONVERTER_ENDPOINT = '/PDF_converter/api/pace-payload';
 
 async function sendPayloadToPdfConverter(payload){
   try {

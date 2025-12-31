@@ -43,14 +43,15 @@ services:
   # PDF Converter (PHP + Apache)
   # ===========================
   pdf-converter:
-    image: php:8.2-apache
+    build:
+      context: ./PDF_converter
     container_name: pdf-converter
-    volumes:
-      - ./PDF_converter:/var/www/html/PDF_converter
     expose:
-      - "80"
+      - "5002"
     networks:
       - eiss-net
+
+
 
   # ===========================
   # Chatbot frontend (static nginx)

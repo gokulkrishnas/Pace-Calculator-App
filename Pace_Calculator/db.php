@@ -1,11 +1,11 @@
 <?php
 // db.php — PostgreSQL connection for RDS / Docker / Local use
 
-$DB_HOST    = getenv('DB_HOST')    ?: 'eiss-project-db.chms2auquqh2.eu-north-1.rds.amazonaws.com';  // Replace with your actual RDS endpoint
+$DB_HOST    = getenv('DB_HOST')    ?: 'eiss-database.cpu0yoyaol10.eu-north-1.rds.amazonaws.com';  // Replace with your actual RDS endpoint
 $DB_PORT    = getenv('DB_PORT')    ?: '5432';
-$DB_NAME    = getenv('DB_NAME')    ?: 'eiss_db';
-$DB_USER    = getenv('DB_USER')    ?: 'eiss_user';
-$DB_PASS    = getenv('DB_PASS')    ?: 'password123';               // Replace with your RDS password
+$DB_NAME    = getenv('DB_NAME')    ?: 'postgres';
+$DB_USER    = getenv('DB_USER')    ?: 'eiss_postgres_db';
+$DB_PASS    = getenv('DB_PASS')    ?: 'eisspassword';               // Replace with your RDS password
 
 $dsn = "pgsql:host={$DB_HOST};port={$DB_PORT};dbname={$DB_NAME};";
 $options = [

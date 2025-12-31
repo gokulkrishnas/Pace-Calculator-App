@@ -1,0 +1,30 @@
+services:
+  training-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: training-backend
+    environment:
+      FLASK_DEBUG: "True"
+      PYTHONUNBUFFERED: "1"
+
+      # Auth / JWT
+      JWT_SECRET_KEY: dev-jwt-secret
+      FRONTEND_URL: http://localhost:8080
+
+      # PostgreSQL (AWS RDS)
+      DB_HOST: eiss-database.cpu0yoyaol10.eu-north-1.rds.amazonaws.com
+      DB_PORT: "5432"
+      DB_NAME: postgres
+      DB_USER: eiss_postgres_db
+      DB_PASS: eisspassword
+
+    ports:
+      - "5001:5000"
+    networks:
+      - eiss-net
+    restart: unless-stopped
+
+networks:
+  eiss-net:
+    driver: bridge

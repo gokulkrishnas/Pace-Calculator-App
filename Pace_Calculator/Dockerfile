@@ -35,6 +35,12 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www/html
 COPY . /var/www/html
 
+
+# ✅ Create upload dirs + set permissions for PHP (www-data)
+RUN mkdir -p /var/www/html/admin/uploads/gpx \
+ && chown -R www-data:www-data /var/www/html/admin/uploads \
+ && chmod -R 775 /var/www/html/admin/uploads
+ 
 # Install PHP deps
 RUN composer install --no-dev --prefer-dist --no-interaction
 
