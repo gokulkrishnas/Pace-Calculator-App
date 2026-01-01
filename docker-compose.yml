@@ -93,6 +93,26 @@ services:
     networks:
       - eiss-net
 
+  # ================
+  # PROFILE BACKEND 
+  # ================
+  profile-backend:
+    build:
+      context: ./Profile/backend
+    container_name: profile-backend
+    env_file:
+      - ./Profile/backend/.env
+    expose:
+      - "5001"
+    networks:
+      - eiss-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5001/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
   # ===========================
   # Public NGINX reverse proxy
   # ===========================
@@ -100,7 +120,7 @@ services:
     image: nginx:alpine
     container_name: eiss-nginx
     ports:
-      - "8080:80"
+      - "80:80"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
@@ -111,9 +131,12 @@ services:
       - chatbot
       - training-plan-backend
       - training-frontend
+      - profile-backend
     networks:
       - eiss-net
 
 networks:
   eiss-net:
     driver: bridge
+
+
