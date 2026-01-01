@@ -5,12 +5,15 @@ import psycopg2
 import psycopg2.extras
 import os
 from datetime import datetime, date
+from math import ceil
 
 load_dotenv()
 
 app = Flask(__name__)
 
-
+# =========================
+# AUTH / USER
+# =========================
 def get_request_user():
     email = request.headers.get("X-User-Email")
 
@@ -29,7 +32,6 @@ def get_request_user():
 
     return user, None
 
-
 CORS(
     app,
     origins="*",
@@ -38,9 +40,6 @@ CORS(
     methods=["GET", "POST", "DELETE", "OPTIONS"],
 )
 
-# =========================
-# DB CONNECTION (same as Login)
-# =========================
 def get_db():
     return psycopg2.connect(
         host=os.getenv("DB_HOST"),
@@ -50,10 +49,6 @@ def get_db():
         port=os.getenv("DB_PORT", 5432)
     )
 
-
-# =========================
-# CREATE TABLE (one plan per user)
-# =========================
 def ensure_training_table():
     conn = get_db()
     cur = conn.cursor()
@@ -80,10 +75,6 @@ def ensure_training_table():
         cur.close()
         conn.close()
 
-
-# =========================
-# USER LOOKUP (JWT identity is email)
-# =========================
 def get_user_by_email(email: str):
     conn = get_db()
     cur = conn.cursor(cursor_factory=psycopg2.extras.DictCursor)
@@ -99,10 +90,6 @@ def get_user_by_email(email: str):
         cur.close()
         conn.close()
 
-
-# =========================
-# EVENT HELPERS
-# =========================
 def parse_categories(pg_value):
     if not pg_value:
         return []
@@ -111,14 +98,11 @@ def parse_categories(pg_value):
     s = str(pg_value).strip("{}")
     return [c.strip().lower().replace('"', '') for c in s.split(",") if c.strip()]
 
-
 def is_marathon_event(row):
     cats = parse_categories(row.get("race_categories"))
     return ("marathon" in cats) or ("42k" in cats) or ("42km" in cats)
 
-
 def infer_terrain_from_event(row):
-    # No dummy DB fields required: inference from text. Replace later if you add a terrain column.
     name = (row.get("name") or "").lower()
     venue = (row.get("venue") or "").lower()
     city = (row.get("city") or "").lower()
@@ -132,23 +116,13 @@ def infer_terrain_from_event(row):
         return "flat"
     return "mixed"
 
-
 def days_until_race(event_date: date | None) -> int | None:
     if not event_date:
         return None
     today = date.today()
     return (event_date - today).days
 
-
-# =========================
-# CALCULATION ENGINE
-# =========================
 def compute_peak_mileage(training_days: int, cross: str, terrain: str) -> int:
-    """
-    Peak weekly mileage depends on training_days, cross-training preference,
-    and terrain stress. This drives the 16-week progression calculations.
-    """
-    # Base peak by days/week
     if training_days >= 6:
         peak = 60
     elif training_days == 5:
@@ -158,7 +132,6 @@ def compute_peak_mileage(training_days: int, cross: str, terrain: str) -> int:
     else:
         peak = 35
 
-    # Cross training can reduce running peak (still training, less run volume)
     cross = (cross or "none").lower()
     if cross == "high":
         peak -= 8
@@ -167,113 +140,120 @@ def compute_peak_mileage(training_days: int, cross: str, terrain: str) -> int:
     elif cross == "low":
         peak -= 2
 
-    # Hilly courses are more stressful: slightly reduce run volume target
     if terrain == "hilly":
         peak -= 3
 
     return max(peak, 28)
 
+def weekly_phase_indexed(num_weeks: int, week: int) -> str:
 
-def mileage_for_week(week: int, peak: int) -> int:
-    """
-    Smooth ramp: build -> peak -> taper.
-    Weeks 1-4 base, 5-8 build, 9-12 peak, 13-15 taper, 16 race.
-    """
-    if week <= 4:
-        # start ~60% peak and ramp
-        return int(round(peak * (0.60 + (week - 1) * 0.05)))
-    if week <= 8:
-        return int(round(peak * (0.80 + (week - 5) * 0.03)))
-    if week <= 11:
-        return int(round(peak * (0.95 + (week - 9) * 0.02)))
-    if week == 12:
-        # recovery week
-        return int(round(peak * 0.70))
-    if week == 13:
-        return int(round(peak * 0.85))
-    if week == 14:
-        return int(round(peak * 0.70))
-    if week == 15:
-        return int(round(peak * 0.55))
-    # week 16 race week mileage is minimal
-    return 18
+    if num_weeks <= 1:
+        return "race"
+    if num_weeks <= 3:
+        if week < num_weeks:
+            return "taper"
+        return "race"
 
+    base_weeks = max(1, int(round(num_weeks * 0.25)))
+    build_weeks = max(1, int(round(num_weeks * 0.25)))
+    peak_weeks = max(1, int(round(num_weeks * 0.25)))
+    taper_weeks = max(1, num_weeks - (base_weeks + build_weeks + peak_weeks + 1))
 
-def long_run_for_week(week: int, weekly_miles: int) -> str:
-    if week == 16:
+    if taper_weeks < 1:
+        taper_weeks = 1
+
+    total_alloc = base_weeks + build_weeks + peak_weeks + taper_weeks + 1
+    if total_alloc > num_weeks:
+        overflow = total_alloc - num_weeks
+        for bucket in ("peak", "build", "base"):
+            if overflow <= 0:
+                break
+            if bucket == "peak" and peak_weeks > 1:
+                take = min(overflow, peak_weeks - 1)
+                peak_weeks -= take
+                overflow -= take
+            elif bucket == "build" and build_weeks > 1 and overflow > 0:
+                take = min(overflow, build_weeks - 1)
+                build_weeks -= take
+                overflow -= take
+            elif bucket == "base" and base_weeks > 1 and overflow > 0:
+                take = min(overflow, base_weeks - 1)
+                base_weeks -= take
+                overflow -= take
+
+        taper_weeks = max(1, num_weeks - (base_weeks + build_weeks + peak_weeks + 1))
+
+    base_end = base_weeks
+    build_end = base_end + build_weeks
+    peak_end = build_end + peak_weeks
+    taper_end = peak_end + taper_weeks
+    race_week = num_weeks
+
+    if week == race_week:
+        return "race"
+    if week <= base_end:
+        return "base"
+    if week <= build_end:
+        return "build"
+    if week <= peak_end:
+        return "peak"
+    if week <= taper_end:
+        return "taper"
+    return "taper" if week < race_week else "race"
+
+def mileage_for_phase(phase: str, peak: int) -> int:
+    if phase == "base":
+        return int(round(peak * 0.60))
+    if phase == "build":
+        return int(round(peak * 0.80))
+    if phase == "peak":
+        return int(round(peak * 0.95))
+    if phase == "taper":
+        return int(round(peak * 0.65))
+    if phase == "race":
+        return 18
+    return int(round(peak * 0.70))
+
+def long_run_for_phase(phase: str, weekly_miles: int, is_race_week: bool) -> str:
+    if is_race_week:
         return "RACE DAY"
-    # Long run is a fraction of weekly mileage with a sensible cap
     lr = int(round(weekly_miles * 0.38))
     lr = max(lr, 10)
     lr = min(lr, 22)
-    # In taper, reduce long run
-    if week == 14:
+    if phase == "taper":
         lr = min(lr, 14)
-    if week == 15:
-        lr = min(lr, 10)
     return f"{lr} miles"
 
-
-def key_workout_for_week(week: int, terrain: str) -> str:
-    if week <= 3:
+def key_workout_for_phase(phase: str, terrain: str, is_race_week: bool) -> str:
+    if is_race_week:
+        return "26.2 miles"
+    if phase == "base":
         return "Easy mileage + strides"
-    if week == 4:
-        return "Progression run"
-    if 5 <= week <= 7:
+    if phase == "build":
         return "Tempo run" if terrain != "hilly" else "Hill repeats"
-    if week == 8:
-        return "Reduced intensity (recovery)"
-    if 9 <= week <= 11:
+    if phase == "peak":
         return "Marathon pace blocks"
-    if week == 12:
-        return "Reduced intensity (recovery)"
-    if week == 13:
-        return "Marathon simulation"
-    if week == 14:
+    if phase == "taper":
         return "Short tempo + easy"
-    if week == 15:
-        return "Sharpening intervals"
-    return "26.2 miles"
+    return "Easy mileage"
 
-
-def focus_for_week(week: int) -> str:
-    if week <= 4:
+def focus_for_phase(phase: str, is_race_week: bool) -> str:
+    if is_race_week:
+        return "Race Week!"
+    if phase == "base":
         return "Base Building"
-    if week <= 8:
+    if phase == "build":
         return "Build Phase"
-    if week <= 11:
+    if phase == "peak":
         return "Peak Training"
-    if week == 12:
-        return "Recovery Week"
-    if week <= 15:
+    if phase == "taper":
         return "Taper"
-    return "Race Week!"
-
-
-def build_16_week_progression(training_days: int, cross: str, terrain: str):
-    peak = compute_peak_mileage(training_days, cross, terrain)
-    progression = []
-    for week in range(1, 17):
-        w_miles = mileage_for_week(week, peak)
-        progression.append({
-            "week": week,
-            "focus": focus_for_week(week),
-            "mileage": w_miles,
-            "longRun": long_run_for_week(week, w_miles),
-            "keyWorkout": key_workout_for_week(week, terrain)
-        })
-    return progression
-
+    return "Training"
 
 def build_weekly_schedule(training_days: int, cross: str, terrain: str):
-    """
-    7-day schedule. Training days determine how many run sessions are active.
-    Cross training preference chooses how many cross sessions and where.
-    """
     days = training_days
     cross = (cross or "none").lower()
 
-    # Determine how many run days:
     if days >= 6:
         run_days = 6
     elif days == 5:
@@ -283,7 +263,6 @@ def build_weekly_schedule(training_days: int, cross: str, terrain: str):
     else:
         run_days = 3
 
-    # Determine cross sessions
     cross_sessions = 0
     if cross == "low":
         cross_sessions = 1
@@ -292,11 +271,8 @@ def build_weekly_schedule(training_days: int, cross: str, terrain: str):
     elif cross == "high":
         cross_sessions = 3
 
-    # Base workout types
     quality_type = "Hill Repeats" if terrain == "hilly" else ("Intervals" if terrain == "flat" else "Tempo Run")
 
-    # Build a week template with priorities
-    # We'll fill slots in order: long, quality, easy, recovery, easy, etc.
     run_workouts = [
         {"type": "Long Run", "distance": "10–16 miles", "pace": "Easy", "details": "Endurance focus"},
         {"type": quality_type, "distance": "6–8 miles", "pace": "Moderate/Hard", "details": "Quality session"},
@@ -306,20 +282,15 @@ def build_weekly_schedule(training_days: int, cross: str, terrain: str):
         {"type": "Easy Run", "distance": "3–5 miles", "pace": "Easy", "details": "Short easy run"},
     ]
 
-    # Fixed day order preference
     days_of_week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
-    # Place long run on Saturday, quality on Thursday, recovery on Sunday
     schedule = {d: {"day": d, "type": "Rest", "distance": "-", "pace": "-", "details": "Rest / mobility"} for d in days_of_week}
 
-    # Assign runs
-    # Always: long Saturday
     schedule["Saturday"] = {"day": "Saturday", **run_workouts[0]}
-    # Always: quality Thursday
     schedule["Thursday"] = {"day": "Thursday", **run_workouts[1]}
-    # Fill remaining run slots
-    remaining_run_slots = run_days - 2  # already placed long + quality
-    run_fill_days = ["Tuesday", "Sunday", "Monday", "Friday", "Wednesday"]  # preferred order
+
+    remaining_run_slots = run_days - 2
+    run_fill_days = ["Tuesday", "Sunday", "Monday", "Friday", "Wednesday"]
     idx = 2
     for d in run_fill_days:
         if remaining_run_slots <= 0:
@@ -329,7 +300,6 @@ def build_weekly_schedule(training_days: int, cross: str, terrain: str):
             idx += 1
             remaining_run_slots -= 1
 
-    # Assign cross training on remaining rest days
     cross_fill_days = ["Wednesday", "Monday", "Friday", "Sunday", "Tuesday"]
     for d in cross_fill_days:
         if cross_sessions <= 0:
@@ -344,21 +314,37 @@ def build_weekly_schedule(training_days: int, cross: str, terrain: str):
             }
             cross_sessions -= 1
 
-    # Return in day order
     return [schedule[d] for d in days_of_week]
 
+def build_dynamic_progression(training_days: int, cross: str, terrain: str, days_to_race: int):
+    if days_to_race is None or days_to_race <= 0:
+        num_weeks = 1
+    else:
+        num_weeks = max(1, ceil(days_to_race / 7))
 
-# =========================
-# API: LIST MARATHONS (DB)
-# =========================
+    peak = compute_peak_mileage(training_days, cross, terrain)
+    progression = []
+
+    for week in range(1, num_weeks + 1):
+        phase = weekly_phase_indexed(num_weeks, week)
+        is_race_week = (week == num_weeks)
+        weekly_miles = mileage_for_phase(phase, peak)
+        progression.append({
+            "week": week,
+            "focus": focus_for_phase(phase, is_race_week),
+            "mileage": weekly_miles,
+            "longRun": long_run_for_phase(phase, weekly_miles, is_race_week),
+            "keyWorkout": key_workout_for_phase(phase, terrain, is_race_week)
+        })
+
+    return progression
+
 @app.get("/api/training/marathons")
 def list_marathons():
     user, error = get_request_user()
     if error:
         return error
 
-
-    # 3️⃣ Fetch marathons
     conn = get_db()
     cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
 
@@ -368,6 +354,7 @@ def list_marathons():
             FROM public.events
             WHERE is_deleted = false
               AND status = 'published'
+              AND event_date >= CURRENT_DATE
             ORDER BY event_date ASC NULLS LAST, id ASC
         """)
         rows = cur.fetchall()
@@ -396,17 +383,11 @@ def list_marathons():
         "marathons": marathons
     })
 
-
-
-# =========================
-# API: GENERATE PLAN (CALCULATED)
-# =========================
 @app.post("/api/training/generate")
 def generate_plan():
     user, error = get_request_user()
     if error:
         return error
-
 
     data = request.get_json(silent=True) or {}
     event_id = data.get("event_id")
@@ -416,7 +397,6 @@ def generate_plan():
     if not event_id:
         return jsonify({"success": False, "message": "event_id is required"}), 400
 
-    # Defaults if omitted
     training_days = int(training_days) if training_days in [3, 4, 5, 6] else 5
     cross_training = (cross_training or "none").lower()
 
@@ -439,13 +419,18 @@ def generate_plan():
     if not ev or not is_marathon_event(ev):
         return jsonify({"success": False, "message": "Invalid marathon event"}), 400
 
+    if not ev.get("event_date"):
+        return jsonify({"success": False, "message": "Event date missing"}), 400
+
     terrain = infer_terrain_from_event(ev)
     dtr = days_until_race(ev.get("event_date"))
 
-    weekly_schedule = build_weekly_schedule(training_days, cross_training, terrain)
-    progression = build_16_week_progression(training_days, cross_training, terrain)
+    if dtr is None or dtr <= 0:
+        return jsonify({"success": False, "message": "Event must be in the future"}), 400
 
-    # Helpful metadata for UI
+    weekly_schedule = build_weekly_schedule(training_days, cross_training, terrain)
+    progression = build_dynamic_progression(training_days, cross_training, terrain, dtr)
+
     meta = {
         "daysToRace": dtr,
         "trainingDays": training_days,
@@ -470,14 +455,9 @@ def generate_plan():
 
     return jsonify({"success": True, "plan": plan})
 
-
-# =========================
-# API: CHECK SAVED
-# =========================
 @app.get("/api/training/saved")
 def get_saved():
     ensure_training_table()
-
 
     user, error = get_request_user()
     if error:
@@ -499,14 +479,9 @@ def get_saved():
 
     return jsonify({"success": True, "exists": bool(row), "saved": row})
 
-
-# =========================
-# API: SAVE (UPSERT / overwrite)
-# =========================
 @app.post("/api/training/save")
 def save_plan():
     ensure_training_table()
-
 
     user, error = get_request_user()
     if error:
@@ -560,10 +535,6 @@ def save_plan():
 
     return jsonify({"success": True, "message": "Saved"})
 
-
-# =========================
-# API: DELETE SAVED
-# =========================
 @app.delete("/api/training/delete")
 def delete_saved():
     ensure_training_table()
@@ -571,7 +542,7 @@ def delete_saved():
     user, error = get_request_user()
     if error:
         return error
-    
+
     conn = get_db()
     cur = conn.cursor()
     try:
@@ -583,15 +554,9 @@ def delete_saved():
 
     return jsonify({"success": True, "message": "Deleted"})
 
-
-# =========================
-# HEALTH CHECK
-# =========================
 @app.get("/health")
 def health():
     return jsonify({"success": True, "message": "Training Plan backend running"})
-
-print("🔥 TRAINING BACKEND APP.PY LOADED 🔥")
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)

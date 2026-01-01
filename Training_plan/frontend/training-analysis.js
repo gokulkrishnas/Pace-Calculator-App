@@ -1,6 +1,3 @@
-// =====================================================
-// CONFIG
-// =====================================================
 const API = {
   MARATHONS: "/api/training/marathons",
   GENERATE: "/api/training/generate",
@@ -13,10 +10,7 @@ function getUserEmail() {
   return localStorage.getItem("user_email");
 }
 
-
 let currentPlan = null;
-
-
 
 async function apiFetch(url, options = {}) {
   const email = getUserEmail();
@@ -46,10 +40,6 @@ async function apiFetch(url, options = {}) {
   return data;
 }
 
-
-// =====================================================
-// DOM ELEMENTS (SAFE LOOKUPS)
-// =====================================================
 const el = (id) => document.getElementById(id);
 
 const authWarning = el("authWarning");
@@ -66,7 +56,6 @@ const progressionBody = el("trainingProgression");
 
 const daysToRaceEl = el("daysToRace");
 const peakMileageEl = el("peakMileage");
-const terrainBadgeEl = el("terrainBadge");
 
 const savePlanBtn = el("savePlanBtn");
 const viewSavedPlanBtn = el("viewSavedPlanBtn");
@@ -84,9 +73,6 @@ const savedPlanModal =
 const overrideModal =
   overrideModalEl ? new bootstrap.Modal(overrideModalEl) : null;
 
-// =====================================================
-// RENDER HELPERS
-// =====================================================
 function renderSummary(plan) {
   daysToRaceEl.textContent =
     typeof plan.meta?.daysToRace === "number"
@@ -97,8 +83,38 @@ function renderSummary(plan) {
     plan.meta?.peakMileage
       ? `${plan.meta.peakMileage} mi/week`
       : "—";
+}
 
-  terrainBadgeEl.textContent = plan.event?.terrain || "—";
+function renderWeeklyTableBody(weekly_schedule) {
+  return (weekly_schedule || [])
+    .map(
+      (d) => `
+      <tr>
+        <td><strong>${d.day}</strong></td>
+        <td>${d.type}</td>
+        <td>${d.distance}</td>
+        <td>${d.pace}</td>
+        <td>${d.details}</td>
+      </tr>
+    `
+    )
+    .join("");
+}
+
+function renderProgressionTableBody(progression) {
+  return (progression || [])
+    .map(
+      (w) => `
+      <tr>
+        <td><strong>Week ${w.week}</strong></td>
+        <td>${w.focus}</td>
+        <td>${w.mileage} miles</td>
+        <td>${w.longRun}</td>
+        <td>${w.keyWorkout}</td>
+      </tr>
+    `
+    )
+    .join("");
 }
 
 function renderGeneratedPlan(plan) {
@@ -116,65 +132,62 @@ function renderGeneratedPlan(plan) {
 
   renderSummary(plan);
 
-  weeklyScheduleBody.innerHTML = plan.weekly_schedule
-    .map(
-      (d) => `
-      <tr>
-        <td><strong>${d.day}</strong></td>
-        <td>${d.type}</td>
-        <td>${d.distance}</td>
-        <td>${d.pace}</td>
-        <td>${d.details}</td>
-      </tr>
-    `
-    )
-    .join("");
-
-  progressionBody.innerHTML = plan.progression
-    .map(
-      (w) => `
-      <tr>
-        <td><strong>Week ${w.week}</strong></td>
-        <td>${w.focus}</td>
-        <td>${w.mileage} miles</td>
-        <td>${w.longRun}</td>
-        <td>${w.keyWorkout}</td>
-      </tr>
-    `
-    )
-    .join("");
+  weeklyScheduleBody.innerHTML = renderWeeklyTableBody(plan.weekly_schedule);
+  progressionBody.innerHTML = renderProgressionTableBody(plan.progression);
 
   resultsContainer.style.display = "block";
   resultsContainer.scrollIntoView({ behavior: "smooth" });
 }
 
-function renderSavedPlanModal(saved) {
+function renderSavedPlanModal(savedRow) {
+  const weeklyRows = renderWeeklyTableBody(savedRow.weekly_schedule);
+  const progressionRows = renderProgressionTableBody(savedRow.progression);
+
   savedPlanModalBody.innerHTML = `
     <h5 class="mb-3">Saved Training Plan</h5>
 
-    <p><strong>Event ID:</strong> ${saved.event_id}</p>
-    <p><strong>Training Days:</strong> ${saved.training_days ?? "-"}</p>
-    <p><strong>Cross Training:</strong> ${saved.cross_training ?? "None"}</p>
+    <p><strong>Event ID:</strong> ${savedRow.event_id}</p>
+    <p><strong>Training Days:</strong> ${savedRow.training_days ?? "-"}</p>
+    <p><strong>Cross Training:</strong> ${savedRow.cross_training ?? "None"}</p>
 
     <h6 class="mt-4">Weekly Schedule</h6>
-    <pre class="bg-dark text-light p-3 rounded">${JSON.stringify(
-      saved.weekly_schedule,
-      null,
-      2
-    )}</pre>
+    <div class="table-responsive">
+      <table class="table table-dark table-hover table-sm">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Workout</th>
+            <th>Distance</th>
+            <th>Intensity</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${weeklyRows}
+        </tbody>
+      </table>
+    </div>
 
     <h6 class="mt-4">Progression</h6>
-    <pre class="bg-dark text-light p-3 rounded">${JSON.stringify(
-      saved.progression,
-      null,
-      2
-    )}</pre>
+    <div class="table-responsive">
+      <table class="table table-dark table-hover table-sm">
+        <thead>
+          <tr>
+            <th>Week</th>
+            <th>Focus</th>
+            <th>Mileage</th>
+            <th>Long Run</th>
+            <th>Key Workout</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${progressionRows}
+        </tbody>
+      </table>
+    </div>
   `;
 }
 
-// =====================================================
-// LOAD MARATHONS
-// =====================================================
 async function loadMarathons() {
   if (!getUserEmail()) {
     authWarning?.classList.remove("d-none");
@@ -182,7 +195,6 @@ async function loadMarathons() {
       `<option disabled selected>Please log in first</option>`;
     return;
   }
-
 
   const data = await apiFetch(API.MARATHONS);
 
@@ -203,9 +215,6 @@ async function loadMarathons() {
   });
 }
 
-// =====================================================
-// GENERATE PLAN
-// =====================================================
 trainingForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -228,9 +237,6 @@ trainingForm?.addEventListener("submit", async (e) => {
   }
 });
 
-// =====================================================
-// SAVE / OVERRIDE
-// =====================================================
 savePlanBtn?.addEventListener("click", async () => {
   if (!currentPlan) return alert("Generate a plan first.");
 
@@ -258,14 +264,35 @@ confirmOverrideBtn?.addEventListener("click", async () => {
   alert("Saved plan updated!");
 });
 
-// =====================================================
-// VIEW / DELETE SAVED PLAN
-// =====================================================
 async function openSavedPlan() {
   const saved = await apiFetch(API.GET_SAVED);
   if (!saved.exists) return alert("No saved plan found.");
 
-  renderSavedPlanModal(saved.saved);
+  const savedRow = saved.saved;
+
+  const reconstructedPlan = {
+    event: {
+      id: savedRow.event_id,
+      name: "Saved event",
+      venue: "",
+      city: "",
+      country_code: "",
+      event_date: "",
+      terrain: savedRow.terrain || "mixed",
+    },
+    meta: {
+      trainingDays: savedRow.training_days,
+      crossTraining: savedRow.cross_training,
+      daysToRace: null,
+      peakMileage: null,
+    },
+    weekly_schedule: savedRow.weekly_schedule || [],
+    progression: savedRow.progression || [],
+  };
+
+  renderGeneratedPlan(reconstructedPlan);
+
+  renderSavedPlanModal(savedRow);
   savedPlanModal?.show();
 }
 
@@ -280,9 +307,6 @@ deleteSavedPlanBtn?.addEventListener("click", async () => {
   alert("Saved plan deleted.");
 });
 
-// =====================================================
-// INIT
-// =====================================================
 document.addEventListener("DOMContentLoaded", () => {
   const email = getUserEmail();
 
