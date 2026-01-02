@@ -15,7 +15,6 @@ services:
       MAIL_USERNAME: noreply.eiss@gmail.com
       MAIL_PASSWORD: xvdfbxvdmmacxouh
       MAIL_DEFAULT_SENDER: noreply.eiss@gmail.com
-
     expose:
       - "5000"
     networks:
@@ -35,7 +34,6 @@ services:
     depends_on:
       - auth-backend
 
-  
   # ===========================
   # Pace Calculator (PHP + Apache)
   # ===========================
@@ -60,7 +58,6 @@ services:
     networks:
       - eiss-net
 
-
   # ===========================
   # Training Plan backend
   # ===========================
@@ -79,19 +76,48 @@ services:
 
   # ===========================
   # Training Plan frontend
+  # ✅ IMPORTANT: keep folder name casing consistent
   # ===========================
   training-frontend:
     image: nginx:alpine
     container_name: training-frontend
     volumes:
-      - ./Training_plan/frontend:/usr/share/nginx/html:ro
-      - ./Training_plan/frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./Training_Plan/frontend:/usr/share/nginx/html:ro
+      - ./Training_Plan/frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
     expose:
       - "80"
     networks:
       - eiss-net
 
+  # ===========================
+  # Profile backend
+  # ===========================
+  profile-backend:
+    build:
+      context: ./Profile/backend
+    container_name: profile-backend
+    env_file:
+      - ./Profile/backend/.env
+    expose:
+      - "5000"
+    networks:
+      - eiss-net
 
+  # ===========================
+  # Profile frontend (static)
+  # ===========================
+  profile-frontend:
+    image: nginx:alpine
+    container_name: profile-frontend
+    volumes:
+      - ./Profile/frontend:/usr/share/nginx/html:ro
+      - ./Profile/frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    expose:
+      - "80"
+    networks:
+      - eiss-net
+    depends_on:
+      - profile-backend
 
   # ===========================
   # Chatbot frontend (static nginx)
@@ -122,8 +148,9 @@ services:
       - pdf-converter
       - training-plan-backend
       - training-frontend
+      - profile-backend
+      - profile-frontend
       - chatbot
-      
     networks:
       - eiss-net
 

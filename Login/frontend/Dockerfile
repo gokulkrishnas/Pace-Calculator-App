@@ -1,7 +1,7 @@
-FROM nginx:alpine
+    FROM nginx:alpine
 
-WORKDIR /usr/share/nginx/html
+    WORKDIR /usr/share/nginx/html
 
-COPY . .
+    COPY . .
 
-EXPOSE 80
+    EXPOSE 80
