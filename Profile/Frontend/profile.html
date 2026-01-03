@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Profile Dashboard - EISS Pace Calculator</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/styles.css" rel="stylesheet">
+  <style>
+    body{ background:#0e0f13; color:#e7e9ee; }
+    .card{ background:#16191f; border:1px solid #232733; }
+    .monospace{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace; }
+    .elevation-indicator.uphill{ color:#ffd166; }
+    .elevation-indicator.downhill{ color:#72e1d1; }
+    .elevation-indicator.flat{ color:#a6accd; }
+    .table thead th{ position:sticky; top:0; background:#0f1218; }
+    .badge-cat{ background:#24324a; border:1px solid #38527a; }
+    .warn{ background:#241b1b; border:1px solid #6b2a2a; }
+    .readonly{ background:#1b1f27; color:#c8cbd4; }
+/* ==============================
+   Root Variables
+============================== */
+:root {
+    --brand-color: #6c63ff;
+    --bg-dark: #0f1117;
+    --bg-card: #171a23;
+    --border-color: #2a2f3a;
+    --text-muted: rgba(255, 255, 255, 0.6);
+}
+
+/* ==============================
+   Base Layout
+============================== */
+body {
+    background-color: var(--bg-dark);
+    color: #ffffff;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.bg-glow {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at top, rgba(108, 99, 255, 0.15), transparent 60%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ==============================
+   Navbar
+============================== */
+.bg-nav-opaque {
+    background-color: rgba(15, 17, 23, 0.9);
+    backdrop-filter: blur(6px);
+}
+
+.navbar-brand {
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.navbar-brand i {
+    font-size: 1.2rem;
+}
+
+.navbar-brand:hover {
+    opacity: 0.9;
+}
+
+/* ==============================
+   Cards
+============================== */
+.bg-card {
+    background-color: var(--bg-card);
+    border-radius: 12px;
+}
+
+.card {
+    animation: fadeInUp 0.4s ease;
+}
+
+/* ==============================
+   Brand Text & Buttons
+============================== */
+.text-brand {
+    color: var(--brand-color);
+}
+
+.btn-brand {
+    background-color: var(--brand-color);
+    color: #ffffff;
+    border: none;
+}
+
+.btn-brand:hover {
+    background-color: #5a52e6;
+    color: #ffffff;
+}
+
+.btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-outline-light:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ==============================
+   Forms
+============================== */
+.form-control,
+.form-select {
+    background-color: #0f1117;
+    color: #ffffff;
+    border-color: var(--border-color);
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #0f1117;
+    color: #ffffff;
+    border-color: var(--brand-color);
+    box-shadow: none;
+}
+
+.input-group-text {
+    background-color: #0f1117;
+    border-color: var(--border-color);
+}
+
+/* ==============================
+   Tables
+============================== */
+.table-dark {
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: rgba(255, 255, 255, 0.03);
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.05);
+}
+
+.table-dark thead th {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table-dark tbody td {
+    border-top: 1px solid var(--border-color);
+}
+
+/* ==============================
+   Footer
+============================== */
+.footer {
+    background-color: rgba(15, 17, 23, 0.9);
+}
+
+/* ==============================
+   Accessibility
+============================== */
+:focus-visible {
+    outline: 2px solid var(--brand-color);
+    outline-offset: 2px;
+}
+
+/* ==============================
+   Animations
+============================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+    
+  </style>
+</head>
+
+<body class="bg-body text-body">
+  <div class="bg-glow"></div>
+
+  <!-- Avatar Options Modal -->
+  <div class="avatar-options-modal" id="avatar-options-modal">
+    <div class="avatar-options-content">
+      <h3 class="avatar-options-title">Profile Picture</h3>
+      <div class="avatar-options-buttons">
+        <button class="avatar-option-btn upload" onclick="openFilePicker()">
+          <i class="bi bi-camera-fill"></i>
+          <span id="upload-option-text">Upload New Photo</span>
+        </button>
+        <button class="avatar-option-btn remove" onclick="removeAvatar()" id="remove-option-btn">
+          <i class="bi bi-trash-fill"></i>
+          <span>Remove Current Photo</span>
+        </button>
+      </div>
+      <button class="avatar-options-cancel" onclick="closeAvatarOptions()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Navbar (kept same as you shared; just fix links to work under /profile/) -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark border-bottom border-secondary bg-nav-opaque" style="min-height:72px;padding-top:12px;padding-bottom:12px; position:relative; z-index:99999;">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="/">
+          <i class="bi bi-runner me-2" aria-hidden="true"></i>
+          <span><span class="text-brand">Pace</span>Calculator</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"
+                aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMain">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="/">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/profile/">Profile</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/training/">Training</a>
+            </li>
+          </ul>
+
+
+          <div class="d-flex gap-2">
+            <a class="btn btn-outline-light" href="login.html" aria-label="Login">Login</a>
+            <a class="btn btn-brand" href="signup.html" aria-label="Sign up">Sign Up</a>
+          </div>
+          <div class="d-flex gap-2 align-items-center" id="navAuthArea">
+             <!-- Filled dynamically by auth.js -->
+           </div>
+
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="py-4">
+    <section class="container" aria-labelledby="profileTitle">
+
+      <!-- Header Section with Greeting -->
+      <div class="row mb-4 align-items-center">
+        <div class="col">
+          <h1 id="profileTitle" class="h3 text-brand"><i class="bi bi-person-badge me-2"></i>My Profile Dashboard</h1>
+          <p class="text-secondary">Manage your account, track your progress, and view your achievements</p>
+        </div>
+        <div class="col-auto">
+          <div class="profile-header-greeting text-end" id="profile-greeting">
+            <i class="bi bi-sun"></i> Good Morning!
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Overview Card -->
+      <div class="card bg-card border-secondary-subtle shadow-eisc mb-4">
+        <div class="card-body p-4">
+          <div class="row align-items-center">
+            <div class="col-md-3 text-center mb-4 mb-md-0">
+
+              <div class="profile-avatar-section">
+                <div class="profile-avatar-wrapper">
+                  <div class="profile-avatar" id="profile-avatar" onclick="openAvatarOptions()"></div>
+                  <div class="avatar-edit-badge" onclick="openAvatarOptions()" title="Change Photo">
+                    <i class="bi bi-camera-fill"></i>
+                  </div>
+                </div>
+
+                <input type="file" id="avatar-input" accept="image/*" style="display:none" onchange="handleAvatarUpload(event)">
+              </div>
+
+              <h3 class="h5 mt-3 mb-1" id="profile-fullname">Loading...</h3>
+              <p class="text-secondary small" id="profile-email">Loading...</p>
+            </div>
+
+            <div class="col-md-9">
+              <div class="row g-3">
+                <div class="col-6 col-md-3">
+                  <div class="stat-card-profile">
+                    <span class="stat-number-profile" id="stat-total-races">0</span>
+                    <span class="stat-label-profile">Total Races</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="stat-card-profile">
+                    <span class="stat-number-profile text-warning" id="stat-best-pace">--:--</span>
+                    <span class="stat-label-profile">Best Pace</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3">
+                  <div class="stat-card-profile">
+                    <span class="stat-number-profile text-success" id="stat-avg-pace">--:--</span>
+                    <span class="stat-label-profile">Avg Pace</span>
+                  </div>
+                </div>
+                <!-- <div class="col-6 col-md-3">
+                  <div class="stat-card-profile">
+                    <span class="stat-number-profile" id="stat-achievements">0</span>
+                    <span class="stat-label-profile">Calculations</span>
+                  </div>
+                </div> -->
+              </div>
+
+              <div class="mt-4">
+                <button class="btn btn-brand me-2" onclick="switchTab('edit')">
+                  <i class="bi bi-pencil-square me-2"></i>Edit Profile
+                </button>
+                <button class="btn btn-outline-light" onclick="switchTab('history')">
+                  <i class="bi bi-clock-history me-2"></i>View History
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs Navigation -->
+      <div class="profile-tabs">
+        <button class="profile-tab-btn active" onclick="switchTab('overview')"><i class="bi bi-person me-2"></i>Overview</button>
+        <button class="profile-tab-btn" onclick="switchTab('history')"><i class="bi bi-clock-history me-2"></i>Race History</button>
+        <button class="profile-tab-btn" onclick="switchTab('edit')"><i class="bi bi-pencil-square me-2"></i>Edit Profile</button>
+      </div>
+
+      <div class="tab-content">
+
+        <!-- Overview -->
+        <div class="tab-pane active" id="tab-overview">
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="card bg-card border-secondary-subtle shadow-eisc h-100">
+                <div class="card-body p-4">
+                  <h3 class="h5 mb-3"><i class="bi bi-person-badge me-2"></i>Personal Information</h3>
+                  <dl class="row mb-0">
+                    <dt class="col-sm-4 text-secondary">Full Name</dt>
+                    <dd class="col-sm-8" id="overview-fullname">-</dd>
+
+                    <dt class="col-sm-4 text-secondary">Email</dt>
+                    <dd class="col-sm-8" id="overview-email">-</dd>
+
+                    <dt class="col-sm-4 text-secondary">Mobile</dt>
+                    <dd class="col-sm-8" id="overview-mobile">-</dd>
+
+                    <dt class="col-sm-4 text-secondary">Gender</dt>
+                    <dd class="col-sm-8" id="overview-gender">-</dd>
+
+                    <dt class="col-sm-4 text-secondary">Date of Birth</dt>
+                    <dd class="col-sm-8" id="overview-dob">-</dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="card bg-card border-secondary-subtle shadow-eisc h-100">
+                <div class="card-body p-4">
+                  <h3 class="h5 mb-3"><i class="bi bi-lightning-charge me-2"></i>Quick Actions</h3>
+                  <div class="d-grid gap-2">
+                    <!-- <a class="btn btn-brand" href="/my-events.html"><i class="bi bi-calendar-event me-2"></i>View My Events</a> -->
+                    <a class="btn btn-outline-light" href="/"><i class="bi bi-flag me-2"></i>Find a Marathon</a>
+                  </div>
+
+                  <div class="mt-4 pt-3 border-top border-secondary">
+                    <h4 class="h6 mb-2 text-secondary">Account Status</h4>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span>Active Since</span>
+                      <span class="badge rounded-pill text-bg-success" id="account-since">Today</span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- History (from pace_calculations) -->
+        <div class="tab-pane" id="tab-history">
+          <div class="card bg-card border-secondary-subtle shadow-eisc">
+            <div class="card-body p-4">
+              <h3 class="h5 mb-3"><i class="bi bi-clock-history me-2"></i>Race History (Pace Calculations)</h3>
+
+              <div class="table-responsive">
+                <table class="table-race-profile">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Race</th>
+                      <th>Predicted Time</th>
+                      <th>Pace (/km)</th>
+                      <th>Temp</th>
+                      <th>Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody id="race-history-body"></tbody>
+                </table>
+              </div>
+
+              <div class="no-data-message" id="no-history-message" style="display:none;">
+                <i class="bi bi-flag"></i>
+                <p class="mt-3">No pace calculations found yet.<br>Try calculating a pace first!</p>
+                <a href="/pace/" class="btn btn-outline-light mt-3">
+                  <i class="bi bi-speedometer2 me-2"></i>Go to Pace Calculator
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Edit -->
+        <div class="tab-pane" id="tab-edit">
+          <div class="card bg-card border-secondary-subtle shadow-eisc">
+            <div class="card-body p-4">
+              <h3 class="h5 mb-4"><i class="bi bi-pencil-square me-2"></i>Edit Profile</h3>
+              <form id="profile-edit-form" onsubmit="return false;">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div class="profile-form-group">
+                      <label class="profile-form-label">First Name</label>
+                      <input type="text" class="profile-form-input" id="edit-firstname" required>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="profile-form-group">
+                      <label class="profile-form-label">Last Name</label>
+                      <input type="text" class="profile-form-input" id="edit-lastname" required>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="profile-form-group">
+                      <label class="profile-form-label">Email Address</label>
+                      <input type="email" class="profile-form-input" id="edit-email" readonly>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="profile-form-group">
+                      <label class="profile-form-label">Mobile Number</label>
+                      <input type="tel" class="profile-form-input" id="edit-phone" placeholder="Phone number">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="profile-form-group">
+                      <label class="profile-form-label">Gender</label>
+                      <select class="profile-form-input" id="edit-gender">
+                        <option value="">--</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                        <option value="Prefer not to say">Prefer not to say</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="profile-form-group">
+                      <label class="profile-form-label">Date of Birth</label>
+                      <input type="date" class="profile-form-input" id="edit-dob">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-top border-secondary d-flex gap-2 justify-content-end">
+                  <button type="button" class="btn btn-outline-secondary" onclick="switchTab('overview')">
+                    <i class="bi bi-x-circle me-2"></i>Cancel
+                  </button>
+                  <button type="button" class="btn btn-success" onclick="saveProfile()">
+                    <i class="bi bi-check-circle me-2"></i>Save Changes
+                  </button>
+                </div>
+
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-top border-secondary py-4 bg-nav-opaque">
+    <div class="container small text-secondary d-flex flex-wrap justify-content-between align-items-center">
+      <div>&copy; 2026 EISS Pace Calculator – Elevation-Intelligent Race Pacing</div>
+      <div class="d-flex gap-3">
+        <a class="link-secondary" href="#">Privacy</a>
+        <a class="link-secondary" href="#">Terms</a>
+        <a class="link-secondary" href="#">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="profile.js"></script>
+
+  <!-- Optional: your main auth.js if you want navbar auto update (same style as other pages) -->
+  <script src="/auth.js"></script>
+
+</body>
+</html>
