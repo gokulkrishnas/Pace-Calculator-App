@@ -37,35 +37,63 @@ async function sendMessage() {
   appendMessage('user', message);
   input.value = '';
 
-  // Typing animation
+  // typing dots (short wait)
   const typingDiv = document.createElement('div');
   typingDiv.className = 'bot-message typing';
   typingDiv.innerHTML = `<span></span><span></span><span></span>`;
   messages.appendChild(typingDiv);
   messages.scrollTop = messages.scrollHeight;
 
+  let loaderShown = false;
+
+  // show overlay only if slow (>5s)
+  const loaderTimer = setTimeout(() => {
+    loaderOverlay.classList.remove('hidden');
+    loaderShown = true;
+  }, 5000);
+
   try {
-    // ✅ Send JSON in FastAPI format
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 60000);
+
     const res = await fetch(HF_API, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: message })
+      body: JSON.stringify({ text: message }),
+      signal: controller.signal
     });
 
-    const data = await res.json();
-    messages.removeChild(typingDiv);
+    clearTimeout(timeout);
+    clearTimeout(loaderTimer);
 
-    // ✅ Handle FastAPI response
-    if (data && data.response) {
+    const data = await res.json();
+
+    if (typingDiv.parentNode) messages.removeChild(typingDiv);
+    loaderOverlay.classList.add('hidden');
+
+    if (data?.response) {
       appendMessage('bot', data.response);
     } else {
-      appendMessage('bot', "⚠️ Unexpected response format. Please try again.");
-      console.log(data);
+      appendMessage('bot', "⚠️ Unexpected response from AI.");
     }
+
   } catch (err) {
-    messages.removeChild(typingDiv);
-    appendMessage('bot', "⚠️ Error connecting to the AI service. Please try again.");
-    console.error(err);
+    clearTimeout(loaderTimer);
+    loaderOverlay.classList.add('hidden');
+
+    if (typingDiv.parentNode) messages.removeChild(typingDiv);
+
+    if (err.name === "AbortError") {
+      appendMessage(
+        'bot',
+        "⚠️ The AI is taking too long to respond. Please try again shortly."
+      );
+    } else {
+      appendMessage(
+        'bot',
+        "⚠️ Unable to connect to the AI service."
+      );
+    }
   }
 }
 
