@@ -848,3 +848,58 @@ body {
   transform: scale(1.2);
   color: #84a9ff;
 }
+
+/* ===== Full Chatbot Loading Overlay ===== */
+.chatbot-loader {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 22, 40, 0.92);
+  backdrop-filter: blur(6px);
+  z-index: 2000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.chatbot-loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-card {
+  text-align: center;
+  padding: 28px 30px;
+  border-radius: 18px;
+  background: linear-gradient(
+    165deg,
+    rgba(60, 90, 170, 0.25),
+    rgba(30, 40, 90, 0.35)
+  );
+  border: 1px solid rgba(130, 180, 255, 0.25);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+  color: #f2f6ff;
+  max-width: 240px;
+}
+
+.loader-card img {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 14px;
+}
+
+.loader-card h4 {
+  margin: 6px 0 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.loader-card p {
+  font-size: 0.85rem;
+  opacity: 0.85;
+  line-height: 1.4;
+}
+
