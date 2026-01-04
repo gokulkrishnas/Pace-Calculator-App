@@ -79,20 +79,11 @@ function catsToArray($pgArray){
       </button>
 
       <div class="collapse navbar-collapse" id="navMain">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item">
-            <a class="nav-link" href="/index.html">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/my-events.html">Events</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/profile.html">Profile</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/training.html">Training</a>
-          </li>
-        </ul>
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                      <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                      <li class="nav-item"><a class="nav-link" href="/profile/">Profile</a></li>
+                      <li class="nav-item"><a class="nav-link active" href="/training/">Training</a></li>
+          </ul>
 
         <!-- auth.js will rewrite this -->
         <div class="d-flex gap-2">
