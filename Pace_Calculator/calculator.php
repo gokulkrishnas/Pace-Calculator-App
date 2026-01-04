@@ -396,31 +396,6 @@ $cat_label = $cat ? niceCat($cat) : '—';
 
 
 // ===== PDF Converter endpoint (same server) =====
-const PDF_CONVERTER_ENDPOINT = '/PDF_converter/api/pace-payload';
-
-async function sendPayloadToPdfConverter(payload){
-  try {
-    const res = await fetch(PDF_CONVERTER_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-
-    // If converter returns non-JSON or fails, don't break calculator
-    const data = await res.json().catch(() => null);
-
-    if (!res.ok || !data || !data.success) {
-      console.warn('PDF_converter payload save failed:', data || res.status);
-      return null;
-    }
-
-    console.log('✅ PDF_converter payload saved:', data);
-    return data; // {success:true, id, file}
-  } catch (err) {
-    console.warn('PDF_converter not reachable:', err);
-    return null;
-  }
-}
 
 // ---------- Category picker -> reload ----------
 document.getElementById('catPicker')?.addEventListener('change', (e)=>{
@@ -591,7 +566,7 @@ emailBtn.disabled = false;
 pdfBtn.onclick = async () => {
   if (!lastPdfPayload) return;
 
-  const res = await fetch('generate_pace_pdf.php', {
+  const res = await fetch('/PDF_converter/generate_pace_pdf.php', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(lastPdfPayload)
