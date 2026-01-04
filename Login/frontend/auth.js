@@ -28,6 +28,7 @@ function deleteCookie(name) {
    MAIN ENTRY — On Page Load
 ========================================== */
 document.addEventListener("DOMContentLoaded", () => {
+    setupPasswordVisibilityToggles();
     setupSignupHandler();
     setupLoginHandler();
     setupForgotPasswordHandler();
@@ -35,6 +36,41 @@ document.addEventListener("DOMContentLoaded", () => {
     checkAuthStatus();
 
 });
+
+/* =========================================
+   PASSWORD VISIBILITY TOGGLES
+========================================= */
+function setupPasswordVisibilityToggles() {
+    const pairs = [
+        { toggleId: "togglePwd", inputId: "password" },
+        { toggleId: "togglePwd2", inputId: "loginPassword" }
+    ];
+
+    pairs.forEach(({ toggleId, inputId }) => {
+        const btn = document.getElementById(toggleId);
+        const input = document.getElementById(inputId);
+        if (!btn || !input) return;
+
+        // Ensure button accessibility defaults
+        if (!btn.hasAttribute("aria-label")) btn.setAttribute("aria-label", "Show password");
+        btn.setAttribute("aria-pressed", "false");
+
+        btn.addEventListener("click", () => {
+            const willShow = input.type === "password";
+            input.type = willShow ? "text" : "password";
+
+            const icon = btn.querySelector("i");
+            if (icon) {
+                // Bootstrap Icons: bi-eye (hidden) <-> bi-eye-slash (visible)
+                icon.classList.toggle("bi-eye", !willShow);
+                icon.classList.toggle("bi-eye-slash", willShow);
+            }
+
+            btn.setAttribute("aria-label", willShow ? "Hide password" : "Show password");
+            btn.setAttribute("aria-pressed", willShow ? "true" : "false");
+        });
+    });
+}
 
 /* =======================================
    SIGNUP HANDLER
@@ -55,6 +91,46 @@ function setupSignupHandler() {
             gender: document.getElementById("gender").value || null,
             dob: document.getElementById("dob").value || null
         };
+
+        // ===== SIGNUP VALIDATION =====
+        if (!payload.first_name) {
+            alert("First name is required.");
+            return;
+        }
+
+        if (!payload.last_name) {
+            alert("Last name is required.");
+            return;
+        }
+
+        if (!payload.email || !isValidEmail(payload.email)) {
+            alert("Please enter a valid email address.");
+            return;
+        }
+
+        if (!payload.password || !isStrongPassword(payload.password)) {
+            alert(
+                "Password must be at least 8 characters and include uppercase, lowercase, and a number."
+            );
+            return;
+        }
+
+        if (payload.mobile && !isValidPhone(payload.mobile)) {
+            alert("Mobile number must be a valid UK mobile number with country code (e.g. +447911123456).");
+            return;
+        }
+
+        if (!payload.dob) {
+            alert("Date of birth is required.");
+            return;
+        }
+
+        if (new Date(payload.dob) > new Date()) {
+            alert("Date of birth cannot be in the future.");
+            return;
+        }
+
+
 
         try {
             const res = await fetch(`${API_BASE}/signup`, {
@@ -92,6 +168,17 @@ function setupLoginHandler() {
 
         const email = document.getElementById("loginEmail").value.trim();
         const password = document.getElementById("loginPassword").value.trim();
+
+        // ===== LOGIN VALIDATION =====
+        if (!email || !isValidEmail(email)) {
+            alert("Please enter a valid email address.");
+            return;
+        }
+
+        if (!password) {
+            alert("Password is required.");
+            return;
+        }
 
         try {
             const res = await fetch(`${API_BASE}/login`, {
@@ -321,5 +408,27 @@ function logout() {
 
 function deleteCookie(name) {
     document.cookie = `${name}=; Max-Age=0; path=/; SameSite=Lax`;
+}
+
+
+/* =========================================
+   VALIDATION HELPERS
+========================================= */
+function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function isStrongPassword(password) {
+    return (
+        password.length >= 8 &&
+        /[A-Z]/.test(password) &&
+        /[a-z]/.test(password) &&
+        /[0-9]/.test(password)
+    );
+}
+
+function isValidPhone(phone) {
+    // UK mobile numbers with country code (+44 or 44), starting with 7
+    return /^(?:\+44|44)7\d{9}$/.test(phone);
 }
 
