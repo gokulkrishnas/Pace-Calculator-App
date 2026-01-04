@@ -54,7 +54,7 @@ services:
       context: ./PDF_converter
     container_name: pdf-converter
     expose:
-      - "5002"
+      - "80"
     networks:
       - eiss-net
 
