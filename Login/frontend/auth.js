@@ -71,7 +71,7 @@ function setupSignupHandler() {
             }
 
             alert("Account created successfully! Redirecting to login...");
-            window.location.href = "login.html";
+            window.location.href = "/login.html";
 
         } catch (err) {
             console.error("Signup error:", err);
@@ -232,8 +232,8 @@ function showLoggedOutUI() {
     deleteCookie("eiss_user");
 
     nav.innerHTML = `
-        <a class="btn btn-outline-light" href="login.html">Login</a>
-        <a class="btn btn-brand" href="signup.html">Sign Up</a>
+        <a class="btn btn-outline-light" href="/login.html">Login</a>
+        <a class="btn btn-brand" href="/signup.html">Sign Up</a>
     `;
 }
 
@@ -259,7 +259,7 @@ function setupForgotPasswordHandler() {
 
             const data = await res.json().catch(() => ({}));
             alert(data.message || "If the email exists, a reset link has been sent.");
-            window.location.href = "login.html";
+            window.location.href = "/login.html";
 
         } catch (err) {
             console.error("Forgot password error:", err);
@@ -297,7 +297,7 @@ function setupResetPasswordHandler() {
             }
 
             alert("Password updated successfully. Please log in.");
-            window.location.href = "login.html";
+            window.location.href = "/login.html";
 
         } catch (err) {
             console.error("Reset password error:", err);
