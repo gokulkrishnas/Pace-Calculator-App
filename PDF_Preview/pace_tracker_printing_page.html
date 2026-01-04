@@ -56,7 +56,14 @@
 				<div id="pdfPreview">
 					<!--<iframe class="pace-pdf-viewer" src="produce_pdf/pace_display.html" title="Pace Target Preview"></iframe>-->
 				</div>
-				
+				<script>
+					const json_data = JSON.parse({{data}});
+					let table_code = ""
+					for (let row in json_data.rows) {
+						table_code += "<tr><td>" + row.km + "</td><td>" + row.split_time + "</td></tr>";
+					}
+					document.getElementById("pdfPreview").innerHTML = table_code
+				</script>
 			</section>
 			<section>
 				<a id="conversionBtn" class="btn btn-brand btn-lg px-5" href=""> <!--Add more classes to centre button-->
