@@ -63,12 +63,12 @@ services:
   # ===========================
   training-plan-backend:
     build:
-      context: ./Training_Plan
+      context: ./Training_plan
     container_name: training-plan-backend
     expose:
       - "5000"
     env_file:
-      - ./Training_Plan/backend/.env
+      - ./Training_plan/backend/.env
     networks:
       - eiss-net
     depends_on:
@@ -82,8 +82,8 @@ services:
     image: nginx:alpine
     container_name: training-frontend
     volumes:
-      - ./Training_Plan/frontend:/usr/share/nginx/html:ro
-      - ./Training_Plan/frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./Training_plan/frontend:/usr/share/nginx/html:ro
+      - ./Training_plan/frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
     expose:
       - "80"
     networks:
@@ -94,10 +94,10 @@ services:
   # ===========================
   profile-backend:
     build:
-      context: ./Profile/backend
+      context: ./Profile/Backend
     container_name: profile-backend
     env_file:
-      - ./Profile/backend/.env
+      - ./Profile/Backend/.env
     expose:
       - "5000"
     networks:
@@ -110,8 +110,8 @@ services:
     image: nginx:alpine
     container_name: profile-frontend
     volumes:
-      - ./Profile/frontend:/usr/share/nginx/html:ro
-      - ./Profile/frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./Profile/Frontend:/usr/share/nginx/html:ro
+      - ./Profile/Frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
     expose:
       - "80"
     networks:
