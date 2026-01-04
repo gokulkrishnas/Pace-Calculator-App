@@ -1,12 +1,24 @@
-FROM python:3.12-slim
+FROM php:8.2-apache
 
-WORKDIR /app
-ENV PYTHONUNBUFFERED=1
+# Enable Apache rewrite (optional but useful)
+RUN a2enmod rewrite
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# Install system deps needed by dompdf
+RUN apt-get update && apt-get install -y \
+    git unzip libzip-dev libpng-dev libjpeg-dev libfreetype6-dev \
+    && docker-php-ext-install zip \
+    && rm -rf /var/lib/apt/lists/*
 
-COPY app.py .
+# Install Composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-EXPOSE 5000
-CMD ["python", "app.py"]
+WORKDIR /var/www/html
+
+# Copy all PDF_converter files (php + composer.json etc.)
+COPY . /var/www/html/
+
+# If you have composer.json for dompdf, install vendor/
+# (safe even if no composer.json, but will fail if missing)
+RUN if [ -f composer.json ]; then composer install --no-interaction --no-dev --prefer-dist; fi
+
+EXPOSE 80
