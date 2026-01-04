@@ -1,27 +1,26 @@
 from flask import Flask, abort
-import os
-import json
+import os, sys
+from weasyprint import HTML, CSS
+import datetime
 
-app = Flask(__name__)
-
-@app.route("/<page_name>", methods=['GET'])
-def (page_name):
-    try: #can also have a list of pages and check if in the list
-        return render_template(page_name) # Render a different web page
-        # redirect(url_for("change_page")) do when important and needs own func
-    except Exception as e:
-        abort(404)
-
-@app.route("/", methods=['GET', 'POST'])
-def load_main_page():
+@app.route("/", methods=['POST']) # From preview webpage
+def convert_html_string():
     # https://www.geeksforgeeks.org/python/json-load-in-python/
     
-    json_data = {}
+    html_text = request.get_data() # Uncritically trust the HTML code
     
-    if request.method ==  "POST":
-        json_data = request.get_json()
-
-    return render_template("pace_tracker_printing_page.html", data = json_data)
+    # make a file name here
+    date_time_str = datetime.strptime(datetime.datetime.now(), "%Y-%m-%d-%H:%M:%S")
+    random_extra = ''.join(random.choices(string.ascii_letters + string.digits, k=6))
+    tracker_html = date_time_str + random_extra
+    
+    cwd = os.getcwd()
+    PDF_output_path = cwd + "/PDFOutput/" + tracker_html + ".pdf"
+    HTML(string=html_text).write_pdf(PDF_output_path, stylesheets=[CSS("styles.css"), CSS("ae_styles.css")])
+    
+    with open(PDF_output_path) as f:
+        return f
+    
 
 if __name__ == "__main__":
     app.run(port=80, debug=True) # host='0.0.0.0' ?
