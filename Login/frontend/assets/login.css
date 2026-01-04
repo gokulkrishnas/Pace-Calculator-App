@@ -1,0 +1,18 @@
+/* ============================
+   LOGIN PAGE LAYOUT (DOCKER-SAFE)
+============================ */
+
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100svh;
+}
+
+main {
+  display: flex;
+  align-items: center;
+}
+
+footer {
+  margin: 0;
+}
