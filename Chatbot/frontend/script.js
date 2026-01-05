@@ -5,6 +5,8 @@ const closeBtn = document.querySelector('.chatbot-close');
 const sendBtn = document.getElementById('chatbot-send');
 const input = document.getElementById('chatbot-input');
 const messages = document.getElementById('chatbot-messages');
+const loaderOverlay = document.getElementById('chatbot-loader');
+
 
 // ✅ Hugging Face FastAPI endpoint
 const HF_API = "https://afzal12345-pace-chatbot.hf.space/predict";
