@@ -286,7 +286,7 @@ def forgot_password():
 
     token = serializer.dumps(email, salt="password-reset")
 
-    frontend_url = os.getenv("FRONTEND_URL", "http://localhost:80").rstrip("/")
+    frontend_url = os.getenv("FRONTEND_URL", "http://group2-web.com3033.csee-systems.com").rstrip("/")
     reset_link = f"{frontend_url}/reset-password.html?token={token}"
 
     print("RESET URL:", reset_link)
@@ -307,7 +307,7 @@ def forgot_password():
 
             If you did not request this, please ignore this email.
 
-            — EISC Pace Calculator
+            — Pace Calculator Team
             """
     )
 
