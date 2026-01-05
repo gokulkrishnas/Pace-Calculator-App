@@ -185,7 +185,7 @@ if (!empty($_FILES['csv']['tmp_name'])) {
     <div class="container">
       <a class="navbar-brand fw-bold d-flex align-items-center" href="/index.html">
         <i class="bi bi-runner me-2" aria-hidden="true"></i>
-        <span><span class="text-brand"></span> Pace Calculator</span>
+        <span><span class="text-brand">Pace</span>Calculator</span>
       </a>
 
       <button class="navbar-toggler" type="button"
