@@ -116,7 +116,7 @@ function setupSignupHandler() {
         }
 
         if (payload.mobile && !isValidPhone(payload.mobile)) {
-            alert("Mobile number must be a valid UK mobile number with country code (e.g. +447911123456).");
+            alert("Mobile number must be a valid UK mobile number starting with 7 along with country code (e.g. +447911123456).");
             return;
         }
 
