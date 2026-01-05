@@ -171,7 +171,7 @@ $cat_label = $cat ? niceCat($cat) : '—';
     <div class="container">
       <a class="navbar-brand fw-bold d-flex align-items-center" href="/index.html">
         <i class="bi bi-runner me-2" aria-hidden="true"></i>
-        <span><span class="text-brand">EISS</span> Pace Calculator</span>
+        <span><span class="text-brand">Pace</span> Calculator</span>
       </a>
 
       <button class="navbar-toggler" type="button"
@@ -212,7 +212,7 @@ $cat_label = $cat ? niceCat($cat) : '—';
   <header class="mb-3">
     <div class="d-flex flex-wrap align-items-end justify-content-between gap-2">
       <div>
-        <h1 class="h4 mb-1">🏃‍♂️ <?= h($ev_title) ?> — Pace Computation Enginer</h1>
+        <h1 class="h4 mb-1">🏃‍♂️ <?= h($ev_title) ?> — Pace Computation Engine</h1>
         <div class="text-secondary small">
           <?= h($ev_place) ?> • <?= h($ev_date) ?>
         </div>
@@ -380,7 +380,6 @@ $cat_label = $cat ? niceCat($cat) : '—';
             </table>
           </div>
           <div class="mt-3 d-flex justify-content-end gap-2 flex-wrap">
-            <button class="btn btn-outline-light" id="downloadBtn" disabled>📥 Download CSV</button>
             <button class="btn btn-outline-info" id="downloadPdfBtn" disabled>📄 Download PDF</button>
             <button class="btn btn-outline-warning" id="emailPdfBtn" disabled>✉️ Email PDF</button>
           </div>
@@ -393,11 +392,6 @@ $cat_label = $cat ? niceCat($cat) : '—';
  <footer class="border-top border-secondary py-4 bg-nav-opaque">
     <div class="container small text-secondary d-flex flex-wrap justify-content-between align-items-center">
       <div>&copy; 2026 Pace Calculator</div>
-      <!-- <div class="d-flex gap-3">
-        <a class="link-secondary" href="#">Privacy</a>
-        <a class="link-secondary" href="#">Terms</a>
-        <a class="link-secondary" href="#">Support</a>
-      </div> -->
     </div>
   </footer>
 <script>

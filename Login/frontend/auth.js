@@ -300,7 +300,7 @@ function showLoggedInUI(user) {
   // --- Keep My Details & Logout exactly as earlier (full-size buttons) ---
   nav.innerHTML = `
     ${nameBlock}
-    <a class="btn btn-outline-light" href="/profile.html">My Details</a>
+    <a class="btn btn-outline-light" href="/profile/">My Details</a>
     <button class="btn btn-brand" onclick="logout()">Logout</button>
   `;
 }
