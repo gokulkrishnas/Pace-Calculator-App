@@ -177,7 +177,7 @@ def me():
         "mobile": user["mobile"],
         "gender": user["gender"],
         "dob": user["dob"],
-        "role": user["user_role"]   # ✅ IMPORTANT
+        "role": user["user_role"]
     }
     })
 
