@@ -1,4 +1,4 @@
-# EISS Pace Calculator Platform
+# Pace Calculator
 
 ## Project Overview
 This repository contains a **microservices-based web platform** developed as part of a university group project.
@@ -43,18 +43,45 @@ Each microservice communicates via REST APIs and runs in its own Docker containe
 - **Backend:** Python (Flask-based microservices)  
 - **Containerization:** Docker, Docker Compose  
 - **Database:** AWS RDS  
-- **APIs:** REST  
+- **APIs:** REST
+- **Routing** NGINX  
 
 ---
 
-## Running the Project (Basic)
-Detailed setup instructions will be added later.
+## Running the Project
 
-General steps:
-1. Clone the repository  
-2. Configure environment variables  
-3. Run all services using Docker Compose  
-4. Access the application via the frontend service  
+This project is fully containerized using Docker. You only need Docker and Docker Compose installed to run it.
+
+## General Steps
+
+1. Clone the repository
+2. Configure environment variables
+
+## Prerequisites
+
+- Docker
+- Docker Compose
+
+## Running the Project
+
+From the root directory of the project, run the following commands:
+
+docker compose build  
+docker compose up  
+
+These commands will build the Docker images and start all required containers.
+
+## Restarting the Services
+
+If the containers are already running and you want to restart the services, run:
+
+docker compose down  
+
+Then start them again with:
+
+docker compose up  
+
+The application should now be running successfully.
 
 ---
 
