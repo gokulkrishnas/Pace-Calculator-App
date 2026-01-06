@@ -92,8 +92,12 @@ The application should now be running successfully.
 ---
 
 ## Project Status
-**In Development**  
-Further documentation, screenshots, and deployment details will be added.
+**The project has been successfully deployed and is currently live.**  
+
+You can access the deployed application at the following link:
+https://group2-web.com3033.csee-systems.com/
+
+All core services are up and running, and the application can be accessed directly via the above URL.
 
 ---
 
