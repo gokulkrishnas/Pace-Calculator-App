@@ -66,8 +66,10 @@ This project is fully containerized using Docker. You only need Docker and Docke
 
 From the root directory of the project, run the following commands:
 
-docker compose build  
-docker compose up  
+```bash
+docker compose build
+docker compose up
+``` 
 
 These commands will build the Docker images and start all required containers.
 
@@ -75,11 +77,15 @@ These commands will build the Docker images and start all required containers.
 
 If the containers are already running and you want to restart the services, run:
 
+```bash
 docker compose down  
+```
 
 Then start them again with:
 
+```bash
 docker compose up  
+```
 
 The application should now be running successfully.
 
